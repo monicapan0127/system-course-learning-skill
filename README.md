@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.6 Visual Evidence Quality**
+Current version: **v1.7 Daily Guided Review**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -25,6 +25,19 @@ The skill is optimized for:
 - real iteration through `real-use-log.md`
 
 ## What's New
+
+### v1.7: Daily Guided Review
+
+v1.7 turns the course-progress loop into a daily guided review habit. It replaces bare active-recall reminders with low-pressure bilingual review cards that give an answer frame before asking the learner to retrieve.
+
+v1.7 added:
+
+- daily `Course Review Reminder` behavior at 21:30
+- default review load of 1-2 guided concepts per day
+- `review-protocol.md` as the source of truth for daily guided review cards
+- answer frames with `你要覆盖哪几点`, `Key English terms`, mixed Chinese-English retrieval, and one `Simple English` attempt
+- natural feedback language: `对的地方`, `还差一点的地方`, `可以这样理解`, `你自己再改一句`, and `关答案小练习`
+- schedule smoothing in `course-progress.md` so ML3, AB Testing, Product I, and Excel & Visualization do not pile up on one day
 
 ### v1.6: Visual Evidence Quality
 
@@ -207,7 +220,7 @@ Use this after a full lecture, dense walkthrough, or meaningful study session. I
 复习好了
 ```
 
-Use this after finishing due review prompts. It updates review status and schedules the next retrieval.
+Use this after finishing due review prompts. It asks for concept status and schedules the next retrieval.
 
 ```text
 做 weekly review
@@ -219,9 +232,9 @@ Use this for weekly or stage-level triage. It should select and reschedule conce
 检查今天该复习什么
 ```
 
-Use this for a manual due-review check when the automation has not run.
+Use this for a manual due-review check when you do not want to wait for the daily automation.
 
-## How I Use This Weekly
+Recommended daily flow:
 
 1. Before class: create a `Pre-class Navigation Map`, not a full summary.
 2. During class: capture only teacher emphasis, half-understood points, and assignment/project signals.
@@ -229,7 +242,7 @@ Use this for a manual due-review check when the automation has not run.
 4. Before assignment: create an `Assignment Concept Map` or `Project Reading Note`.
 5. After assignment: create a `Reverse Card` and `Mistake / Confusion Diagnosis`.
 6. After a long learning session: say `学完了` so Codex updates `course-progress.md` and writes the next retrieval dates.
-7. After a review session: say `复习好了` so Codex updates concept status and reschedules.
+7. After a review session: say `复习好了` so Codex asks for concept status and reschedules.
 8. Weekly: use `做 weekly review` to triage 5-10 due, shaky, or high-value concepts instead of rereading all slides.
 9. Log workflow friction in `real-use-log.md`; do not use it as the course-progress file.
 
@@ -246,7 +259,9 @@ same day: wrap-up + course-progress
 2-3 weeks later: long-term review only for shaky / high-value concepts
 ```
 
-Codex automation can be configured separately as `Course Review Reminder` to read `course-progress.md` on a schedule, usually Monday / Wednesday / Saturday evening if the learner does not keep the computer open in the morning, and post due review prompts in the thread. This is a Codex thread reminder, not guaranteed phone-level notification.
+Codex automation can be configured separately as `Course Review Reminder` to read `course-progress.md` every day at 21:30 and post 1-2 guided review cards in the thread. This is a Codex thread reminder, not guaranteed phone-level notification.
+
+Daily review cards should follow `review-protocol.md`: give an answer frame and key English terms first, allow Chinese or mixed Chinese-English recall, then ask for one `Simple English` sentence. Full corrected answers come after the learner's attempt, not before.
 
 ## Version Workflow
 
@@ -305,7 +320,7 @@ When energy is low, shrink the workflow immediately:
 
 ```text
 Topic:
-3 retrieval prompts:
+1 guided review prompt:
 Biggest confusion:
 Next tiny action:
 ```

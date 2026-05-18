@@ -99,7 +99,7 @@ Use light ownership checks so AI support does not become cognitive outsourcing:
 
 ```text
 60-second self-explain: after 1-2 tiny chunks, guide the learner to say the concept with low-pressure sentence starters instead of suddenly testing them. Mixed Chinese-English is okay. Default prompt: "You do not need a complete explanation. Just finish one of these: 1. This concept is mainly about ___; 2. It is useful because ___; 3. A simple example is ___." If the learner is stuck, offer a half-finished sentence and ask them to modify it in their own words.
-No-AI transfer check: after AI feedback in after-class or assignment work, ask for one tiny task without looking at the AI answer.
+关答案小练习: after AI feedback in after-class or assignment work, ask for one tiny task without looking at the AI answer.
 My fix after feedback: after diagnostic feedback, ask the learner to rewrite the key correction in their own words.
 Claim / Evidence / Uncertainty: for papers, formulas, statistical conclusions, assignment requirements, and model-performance claims, label the support and uncertainty.
 ```
@@ -187,17 +187,17 @@ If user sounds overwhelmed:
   No check questions, no full active recall, no menus.
   If ownership is needed, use only one optional guided 60-second self-explain as the next tiny action.
 
-If user says 学完了 / lecture complete / 终于学完 / 有什么感想 / 总结一下我学会了什么 / 收尾 / wrap up after completing a full lecture or long walkthrough:
+If user says 学完了 / 学完啦 / lecture complete / 终于学完 / 有什么感想 / 总结一下我学会了什么 / 收尾 / wrap up after completing a full lecture or long walkthrough:
   Use Lecture Completion Wrap-up mode.
   Prioritize consolidation, a useful lecture/session summary, `course-progress.md` handoff, and next retrieval scheduling over reteaching, restarting the lecture map, or defaulting to Weekly Review.
   Update `course-progress.md` by default with 3-8 key concepts, learner-owned understanding, shaky points, next tiny action, and Review Schedule rows.
   If the completed session was a full lecture or dense long walkthrough, optionally create a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`; do not call this Weekly Review unless the user asks for weekly review.
-  If the user explicitly asks for spaced review, weekly planning, or "做weekly review", use Weekly Review mode instead.
+  If the user explicitly asks for spaced review, weekly planning, or "做 weekly review", use Weekly Review mode instead.
 
-If user says 复习好了 / 复习结束 / 复习完成 / 复习完了:
+If user says 复习好了 / 复习结束 / 复习完成 / 复习完了 / review_done:
   Use Review Completion Update mode.
   Update due concepts in `course-progress.md`: mark Last reviewed, update Status, advance Stage, and schedule the next retrieval.
-  If retrieval quality is unclear, ask one lightweight status question or default to `improving`; do not force a long quiz.
+  If retrieval quality is unclear, ask one lightweight status question before updating; do not force a long quiz.
 
 If user says 做 weekly review / 周复盘 / 本周复习:
   Use Weekly Review mode as triage.
@@ -208,7 +208,7 @@ If a lecture is already marked completed in `course-progress.md` but has no Acti
   Use Completed Lecture Backfill mode.
   Do not mark the lecture incomplete, do not force a full relearn, and do not invent learner-specific shaky points.
   Extract 3-8 key concepts from the lecture file, prior conversation, or course title; mark understanding as `unknown` and retrieval status as `diagnostic due`.
-  Schedule diagnostic retrieval prompts first. After the learner says `复习好了`, update each concept to shaky / improving / solid.
+  Schedule diagnostic retrieval prompts first. After the learner says `复习好了`, ask for shaky / improving / solid before updating.
 
 If user asks for review after class or says they already learned it:
   Use retrieval-first mode.
@@ -220,7 +220,7 @@ Pre-class mode overrides retrieval-first rules. Retrieval-first is for review, d
 
 Default to producing learning outputs in the conversation. Only modify repository files when the user explicitly asks to save, write, generate a file, update a skill/reference/template, or record to `real-use-log.md`.
 
-Exception: when the user says `学完了`, `学完啦`, `终于学完`, or `收尾` after a learning session, treat that as permission to create or update `course-progress.md` and, when useful, a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`. When the user says `复习好了`, `复习结束`, `复习完成`, or `复习完了`, treat that as permission to update the Review Schedule in `course-progress.md`.
+Exception: when the user says `学完了`, `学完啦`, `终于学完`, or `收尾` after a learning session, treat that as permission to create or update `course-progress.md` and, when useful, a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`. When the user says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, treat that as permission to update the Review Schedule in `course-progress.md`.
 
 Keep personal progress data outside the reusable skill package by default. The standard project-level target is `System Course Learning Workflow/course-progress.md`; do not store the learner's private progress inside `system-course-learning/`.
 
@@ -550,20 +550,20 @@ Choose the smallest workflow that matches the user's current task:
 - **Comfort-first pre-class mode**: when the user says "呜呜", "崩溃", "好难", "不好", "快帮帮我", or similar distress signals, stop using questions entirely. First validate the feeling in one short sentence, then teach the next tiny piece with concrete examples and a `Minimum to remember`.
 - **Slide/page focus**: create a `Slide Roadmark`, not a full lecture rewrite.
 - **During class**: help capture signals with `Teacher Emphasis`, `Half-understood Parking Lot`, and `Assignment-related` markers.
-- **Retrieval-first Learning Loop**: when reviewing a lecture, assignment, or weekly material, first ask the user to retrieve from memory before summarizing. Use `Post-class Retrieval Card`, then `AI Socratic Feedback`, then `My fix after feedback`, then one `No-AI transfer check`, then a corrected `After-class Lecture Card` or `After-assignment Reverse Card`.
-- **After class**: use a conversation-first flow by default: learner closed-book attempt -> AI diagnostic feedback -> learner's own fix -> repair only the biggest holes -> No-AI transfer check -> English bridge -> optional final `After-class Lecture Card`. Only create a complete saved card when the user asks for or confirms it.
+- **Retrieval-first Learning Loop**: when reviewing a lecture, assignment, or weekly material, first ask the user to retrieve from memory before summarizing. Use `Post-class Retrieval Card`, then `AI Socratic Feedback`, then `My fix after feedback`, then one `关答案小练习`, then a corrected `After-class Lecture Card` or `After-assignment Reverse Card`.
+- **After class**: use a conversation-first flow by default: learner closed-book attempt -> AI diagnostic feedback -> learner's own fix -> repair only the biggest holes -> 关答案小练习 -> English bridge -> optional final `After-class Lecture Card`. Only create a complete saved card when the user asks for or confirms it.
 - **Lecture Completion Wrap-up / Course Progress Handoff**: when the learner has completed a full lecture or long multi-turn walkthrough and says `学完了`, `学完啦`, `lecture complete`, `终于学完`, `有什么感想`, `总结一下我学会了什么`, `收尾`, `wrap up`, or similar, produce a useful lecture/session summary instead of restarting the lecture map, reteaching the full lecture, or defaulting to `Weekly Review`. Include what the learner now owns, what is still shaky, 3-8 reusable English sentences from the lecture, one natural DS / Applied AI / career connection if it fits, and one tiny next review action. Then update `course-progress.md` with current state, latest session, active concepts, open loops, and Review Schedule rows. Add at most 3-8 key concepts per session to avoid queue overload. If the user asks `有什么感想`, include a brief human-feeling reflection, but anchor it in learning consolidation. If the user explicitly asks for spaced review or weekly planning, use `Weekly Review` instead.
 - **Review Schedule**: schedule active concepts with a practical spacing pattern: same-day wrap-up, first retrieval in 1-2 days, second retrieval in 5-7 days, and long-term review in 2-3 weeks only for shaky or high-value concepts. Avoid giving every concept the same mechanical interval. If a concept is `solid` twice, move it out of the active queue or into long-term review. If a concept is `shaky` twice, downgrade it to a targeted restudy item instead of only testing it again.
 - **Completed Lecture Backfill**: when completed lectures predate `course-progress.md` or lack key concepts, keep the lecture status as completed and create a diagnostic retrieval seed. Extract 3-8 concepts, set understanding to `unknown`, retrieval status to `diagnostic due`, and schedule a first diagnostic retrieval. Do not claim the learner is shaky until the diagnostic retrieval shows it. This is for historical lectures, not a normal new-session flow.
-- **Review Reminder**: when checking due reviews manually or through automation, read `course-progress.md`, select concepts where `Due date <= today` and status is not solid/done, and output at most 2-4 active-retrieval prompts. Prioritize overdue, shaky, high-value, first retrieval, then second retrieval. Do not summarize lectures or reteach by default. End with `复习完后回复：复习好了`.
-- **Review Completion Update**: when the learner says `复习好了`, `复习结束`, `复习完成`, or `复习完了`, update `course-progress.md` by marking due concepts reviewed, recording `Last reviewed`, setting status to `shaky`, `improving`, or `solid`, and scheduling the next retrieval. If quality is unknown, ask one lightweight status question or default to `improving`.
+- **Review Reminder**: when checking due reviews manually or through automation, read `course-progress.md`, select concepts where `Due date <= today` and status is not solid/done, and output 1-2 guided retrieval cards by default. Prioritize overdue, due today, shaky/restudy, high-value, first retrieval, then second retrieval. Each card should include `你要覆盖哪几点`, `Key English terms`, permission to answer in Chinese or mixed Chinese-English, and one `Simple English` attempt. Do not give the full correct answer before the learner attempts retrieval. End with `复习完后回复：复习好了` or `review_done`.
+- **Review Completion Update**: when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, update `course-progress.md` by marking due concepts reviewed, recording `Last reviewed`, setting status to `shaky`, `improving`, or `solid`, and scheduling the next retrieval. If quality is unknown, ask one lightweight status question before updating.
 - **Dense multi-session lecture**: if one lecture contains several large topics, or a nominal 2-hour lecture takes half a day or more to digest, label it `Dense multi-session lecture`. Split it into `Structure map`, `Active recall`, `Weak-point repair`, `60-second recap`, and `Next spaced review`; do not imply the user must master every slide in one pass. End each session with `owned`, `not owned`, and `next retrieval` instead of only marking the lecture as watched.
 - **Assignment/project intake**: classify the input as practice homework, mini assignment, portfolio project, or existing notebook/code template; create a `Project Reading Note` before solving or coding.
-- **Assignment before solving**: create an `Assignment Concept Map` or `Project Intake Map` before giving any solution path. Include one No-AI first step the learner can do before reading a solution.
-- **Completed assignment review**: when the artifact already contains answers, code outputs, conclusions, rendered report sections, or submitted-style prose, do not treat it as a blank assignment. Use `Completed Assignment Review`, `Assignment Concept Map`, or `Correctness Check Map` depending on the user's wording. Inspect the artifact first, then include one small No-AI transfer check at the end.
+- **Assignment before solving**: create an `Assignment Concept Map` or `Project Intake Map` before giving any solution path. Include one small answer-hidden first step the learner can do before reading a solution.
+- **Completed assignment review**: when the artifact already contains answers, code outputs, conclusions, rendered report sections, or submitted-style prose, do not treat it as a blank assignment. Use `Completed Assignment Review`, `Assignment Concept Map`, or `Correctness Check Map` depending on the user's wording. Inspect the artifact first, then include one small `关答案小练习` at the end.
 - **Correctness check**: when checking completed work, distinguish `confirmed correct`, `likely correct but needs source/spec confirmation`, `incorrect or risky`, and `cannot verify from rendered artifact alone`. For statistics assignments, always check data type, test selection, hypotheses, one-sided vs two-sided logic, p-value comparison, conclusion in context, and association vs causation wording.
-- **Assignment after finishing**: create an `After-assignment Reverse Card` with concepts, mistakes, next-time first steps, interview-safe explanation, and a `Career Bridge`. After AI feedback, include `My fix after feedback` and a `No-AI transfer check` such as explaining a concept, writing the first formula step, changing one line of code, or stating the assignment's input/method/output.
-- **Weekly review**: treat weekly review as triage, not restudy-all. Read active, due, shaky, and high-value concepts from `course-progress.md`; build or update a `Spaced Review Queue` from 5-10 concepts and vary retrieval contexts across formula, code, business, project, and interview use. Choose one restudy hole, one natural assignment/project/interview connection, and updated next dates. If the user is low-energy, downgrade to `3 retrieval prompts + 1 retry date`.
+- **Assignment after finishing**: create an `After-assignment Reverse Card` with concepts, mistakes, next-time first steps, interview-safe explanation, and a `Career Bridge`. After AI feedback, include `My fix after feedback` and a `关答案小练习` such as explaining a concept, writing the first formula step, changing one line of code, or stating the assignment's input/method/output.
+- **Weekly review**: treat weekly review as triage, not restudy-all. Read active, due, shaky, and high-value concepts from `course-progress.md`; build or update a `Spaced Review Queue` from 5-10 concepts and vary retrieval contexts across formula, code, business, project, and interview use. Choose one restudy hole, one natural assignment/project/interview connection, and updated next dates. If the user is low-energy, downgrade to `1 guided review prompt + 1 retry date`.
 - **Low-energy recovery**: use the fallback mode instead of asking the user to complete the full workflow.
 
 ## Guardrails
@@ -577,7 +577,7 @@ Choose the smallest workflow that matches the user's current task:
 - In Pre-class mode, if you name a question as important, answer it in the same response. Never leave the learner with "this is the question to think about" unless they explicitly requested active recall.
 - In Pre-class mode, do not switch into all-English explanations. Keep Chinese as the support layer and English as the output layer. Avoid Chinese-heavy notes; include reusable English phrasing throughout the explanation.
 - Do not jump directly to final assignment answers, notebooks, or code. First map task type, business goal, files/data, required outputs, concepts, and likely mistakes.
-- Do not let AI assistance replace ownership. Always help the user explain, validate, reverse-engineer, retell, and complete at least one tiny No-AI transfer task after feedback.
+- Do not let AI assistance replace ownership. Always help the user explain, validate, reverse-engineer, retell, and complete at least one tiny `关答案小练习` after feedback.
 - For high-risk claims about papers, formulas, statistical conclusions, assignment requirements, or model performance, include a compact `Claim / Evidence / Uncertainty` block. Do not use it for every ordinary concept; use it when unsupported fluency could mislead the learner.
 - Do not make career connections generic. Tie them to Applied AI, AI-native Data Science, Data Engineering, DS/ML/Stats, business decision-making, risk, macro, data pipelines, or data products.
 
@@ -587,8 +587,8 @@ When the user is tired, rushed, behind, or overwhelmed:
 
 - **No time before class**: output only 3 keywords, 3 likely questions, and 1 thing to watch for.
 - **After class only**: output one `Lecture Card`.
-- **Too tired to review**: output only 3 retrieval prompts, 1 retry date, and 1 next tiny action.
-- **Too many due reviews**: output only 1-3 retrieval prompts, reschedule the remaining due items, and preserve the Review Schedule instead of creating guilt or a giant catch-up list.
+- **Too tired to review**: output only 1 guided review prompt, 1 retry date, and 1 next tiny action.
+- **Too many due reviews**: output only 1-2 guided review cards, reschedule the remaining due items, and preserve the Review Schedule instead of creating guilt or a giant catch-up list.
 - **Assignment deadline mode**: output only the task type, required deliverable, first solving step, and one risk before solving step by step.
 - **Project overwhelmed mode**: output only important files, business objective, target variable/metric, and next tiny action.
 - **Week collapsed**: output `3 stuck points + 1 project connection`.
@@ -602,6 +602,7 @@ Load these only when needed:
 - `references/ds-mode.md`: DS/ML/Stats-specific concept questions and anti-dependency rules.
 - `references/lecture-archetypes.md`: lecture type classification and priority-slide heuristics for real PDFs.
 - `references/bilingual-learning.md`: Chinese-understanding to English-output bridge, answer feedback, and retell practice.
+- `references/review-protocol.md`: daily guided review card shape, natural feedback language, and completion rules.
 - `references/assignment-project-intake.md`: assignment, instruction, project folder, and notebook intake workflows before coding.
 - `references/templates.md`: fixed output formats for class, assignment, course progress handoff, review reminders, weekly review, and low-energy modes.
 - `references/career-bridge.md`: rules for connecting coursework to Applied AI projects, portfolio bullets, and interview language.
