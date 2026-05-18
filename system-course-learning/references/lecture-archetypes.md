@@ -20,6 +20,13 @@ Use these labels:
 - `Visually inspected`: page image was inspected before explanation.
 - `Uncertain / needs screenshot`: extracted text is too weak and visual inspection is unavailable.
 
+Also classify evidence quality when a page is risky:
+
+- `confirmed`: main text or visual structure is available.
+- `partial`: some text is available but visual structure may be missing.
+- `weak`: title-only, image-heavy, or likely missing embedded visual text.
+- `unknown`: extraction failed or the page cannot be seen.
+
 For `Uncertain / needs screenshot`, ask only for screenshots of priority pages, not the whole PDF.
 
 ## Extraction Risk Signals
@@ -29,6 +36,8 @@ Flag a page when any of these appear:
 - extracted text is nearly empty
 - extracted text is garbled or has broken encoding
 - slide contains mostly diagrams, plots, screenshots, formulas, tables, or code images
+- slide is a dashboard, funnel, visual table, framework image, screenshot-heavy page, or chart-heavy case slide
+- slide is title-only but its topic implies visual structure, such as funnel, framework, matrix, dashboard, flow, pipeline, architecture, graph, or onsite display
 - page title is missing but neighboring slides suggest it may be substantive
 - model output would require reading visual layout, arrows, axes, equations, or code indentation
 
@@ -39,8 +48,24 @@ Priority pages:
 - Page:
   Signal:
   Risk:
-  Next action: explain from text / inspect image / ask for screenshot
+  Evidence quality:
+  Next action: explain from text / inspect image / ask for screenshot / skip temporarily
 ```
+
+## High-Risk Visual Page Types
+
+These page types should route to visual intake before detailed teaching:
+
+- dashboard or KPI screenshot
+- funnel diagram or conversion-flow slide
+- visual framework slide, especially when multiple acronyms or grouped boxes appear
+- visual table or embedded spreadsheet screenshot
+- chart-heavy case or product analytics page
+- architecture, pipeline, DAG, or system diagram
+- code screenshot where indentation, output, or error text matters
+- interview case slide where the answer structure is mostly visual
+
+Do not teach these pages from title alone. If visual intake is unavailable, mark the page unresolved and continue only with confirmed pages.
 
 ## Archetype 1: Tool / Coding Foundation
 

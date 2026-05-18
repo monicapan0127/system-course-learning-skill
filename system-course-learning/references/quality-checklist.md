@@ -32,6 +32,13 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For PDF pre-class, it gives a useful starting explanation even when extraction is incomplete or visual inspection is still needed.
 - For image-heavy PDF pages, it renders and visually inspects priority pages when local tooling is available.
 - It labels pages as `Text-extracted`, `Visually inspected`, or `Uncertain / needs screenshot`.
+- For high-risk visual pages, it treats text and visual inspection as first-class evidence channels instead of using the slide title as content.
+- It classifies evidence quality as `confirmed`, `partial`, `weak`, or `unknown` when the page is visually risky.
+- It includes a short visual evidence report for inspected charts, dashboards, funnels, framework images, screenshots, or visual tables.
+- It labels outside-slide examples, metrics, frameworks, or solutions as `Outside-slide extension, not directly from the slide`.
+- It adapts explanation depth to the slide type instead of forcing every slide into the same template.
+- For case slides, it explains diagnosis, evidence to check, targeted action, and validation metric before turning the page into an interview answer.
+- Case tables include causal explanation after the table; they are not only `If X, then Y` mappings.
 - It is not Chinese-heavy: core concepts include English terms and a reusable `Simple English` sentence.
 - Job-relevant concepts include a short `Interview English` sentence without becoming all-English teaching.
 - It includes concrete examples and a `Minimum to remember` line for difficult concepts.
@@ -49,6 +56,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For non-PDF files, it classifies both file type and artifact role before choosing the workflow.
 - For `.ipynb`, it inspects outputs, metrics, errors, figures, reproducibility risks, and explanation quality, not only code source.
 - For rendered `.html`, it strips script/style/navigation noise, extracts headings/questions/code/outputs/conclusions, and notes encoding corruption without blocking review.
+- For `.ipynb`, `.html`, reports, or screenshots, it visually inspects plots, chart outputs, dashboard panels, or image tables when the conclusion depends on them.
 - If the artifact appears completed, it defaults to review, concept map, or correctness checking rather than treating it as an unsolved assignment.
 - For `review`, `concept map`, or `check correctness`, it inspects the artifact first and ends with one tiny ownership check instead of requiring closed-book retrieval first.
 - For correctness checks, it labels status as `confirmed correct`, `likely correct but needs source/spec confirmation`, `incorrect or risky`, or `cannot verify from rendered artifact alone`.
@@ -122,6 +130,15 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - The PDF pre-class turn spends the whole response on tool/extraction issues and gives no usable learning entry point.
 - It explains image-heavy slides from extracted text alone when visual rendering was available.
 - It says visual inspection is needed but never attempts rendering or asks for a specific screenshot.
+- It teaches a title-only slide as if the visual content were confirmed.
+- It treats a slide title as enough evidence for detailed funnel, dashboard, framework, table, or screenshot content.
+- It adds examples, metrics, product levers, solutions, or frameworks that are not visible on the slide without labeling them as outside-slide extensions.
+- It gives a smooth generic explanation where a visual page should have been rendered, skipped, or marked unresolved.
+- It gives only an `If X, then Y` mapping table for a case slide without diagnosis, evidence to check, causal explanation, or validation metrics.
+- It proposes solutions for a decline, churn, revenue, conversion, or user-drop case before diagnosing metric pattern, segment, and internal vs external causes.
+- It uses `Minimum to remember` to hide shallow reasoning instead of summarizing after a real explanation.
+- It treats a learner screenshot as optional extra context rather than corrective evidence.
+- It receives a corrective screenshot but does not name the prior wrong assumption or re-explain the slide from the screenshot.
 - It gives long Chinese-only explanations for concepts the learner needs to output in English.
 - It saves English phrasing only for the end, making the learner understand in Chinese but unable to say it in English.
 - The user cannot explain the concept after reading it.
