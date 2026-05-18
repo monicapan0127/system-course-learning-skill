@@ -97,6 +97,125 @@ Teaching decision:
 - I will not guess page Z until a screenshot or render is available.
 ```
 
+## Evidence Confidence Block
+
+Use this before explaining a high-risk slide, chart, visual table, dashboard, screenshot, or framework image. Keep it short; do not add it to every ordinary text slide.
+
+```text
+Source confidence:
+- Text-extracted: high / partial / low / failed
+- Visual inspected: yes / no
+- Evidence quality: confirmed / partial / weak / unknown
+- Explanation type: confirmed from slide / confirmed from visual / outside-slide extension / unresolved
+```
+
+## Visual Evidence Report
+
+Use this after visual intake for a high-risk page.
+
+```text
+Visual evidence report:
+- Visible title:
+- Visible labels / bullets:
+- Visible structure: arrows / axes / table columns / framework groups / dashboard panels
+- What I can safely explain:
+- Still uncertain:
+```
+
+## Visual Page Stop Note
+
+Use this when the next page is image-heavy or title-only and visual intake is unavailable or failed.
+
+```text
+Page X is visually unresolved.
+- What I can see from text:
+- Why it is unsafe to teach from this alone:
+- Next evidence step: render page / ask for screenshot of page X / skip temporarily
+
+I cannot safely explain this visual page yet.
+```
+
+## Outside-slide Extension
+
+Use this whenever adding examples, metrics, frameworks, product levers, or solutions that are not directly visible in the slide or extracted text.
+
+```text
+Outside-slide extension, not directly from the slide.
+- Why this follows from the slide:
+- Short extension:
+```
+
+## Adaptive Slide Explanation
+
+Use only the rows relevant to the slide type. Do not force every slide into every field.
+
+```text
+Slide type:
+Evidence quality:
+
+What this slide is doing:
+-
+
+Confirmed slide content:
+-
+
+Plain-language walkthrough:
+-
+
+If visual:
+- Visible structure:
+- Direct takeaway:
+
+If framework:
+- Visible frameworks / groups:
+- When each is useful:
+- What the slide emphasizes:
+
+If case:
+- Diagnosis chain:
+- Evidence to check:
+- Targeted action:
+- Validation metric:
+
+Outside-slide extension, if needed:
+-
+
+Simple English:
+-
+
+Minimum to remember:
+-
+```
+
+## Case Diagnosis Table
+
+Use this for product/interview cases, especially decline, churn, revenue drop, conversion drop, or user-growth cases. A table alone is not enough; add a causal explanation after it.
+
+```text
+| Observed signal | Likely interpretation | Evidence to check | Targeted action | Validation metric |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+Causal walkthrough:
+-
+-
+```
+
+## Screenshot Correction
+
+Use this when a learner screenshot contradicts or expands an earlier explanation.
+
+```text
+Correction:
+- Previous assumption that was wrong:
+- Screenshot evidence:
+- Corrected explanation:
+- What remains uncertain:
+
+Session State:
+- corrected from screenshot: page X
+```
+
 ## Slide Roadmark
 
 ```text

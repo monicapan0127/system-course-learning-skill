@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.5 Course Progress Loop**
+Current version: **v1.6 Visual Evidence Quality**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -25,6 +25,21 @@ The skill is optimized for:
 - real iteration through `sanitized issue notes`
 
 ## What's New
+
+### v1.6: Visual Evidence Quality
+
+v1.6 makes slide teaching evidence-first and explanation-quality aware. It treats text extraction and visual inspection as first-class intake channels, so image-heavy lecture pages, screenshots, dashboards, charts, funnels, visual tables, and framework images are not taught from titles alone.
+
+v1.6 added:
+
+- visual recognition first rules for high-risk pages in the current teaching chunk
+- evidence-quality labels: `confirmed`, `partial`, `weak`, and `unknown`
+- adaptive explanation depth by slide type instead of a rigid one-size-fits-all template
+- outside-slide extension labeling for AI-added examples, metrics, frameworks, or solutions
+- stronger case-slide diagnosis chains before solution proposals
+- no-thin-mapping rules so case tables include evidence, causal logic, and validation metrics
+- screenshot override behavior that treats learner screenshots as corrective evidence
+- light `evidenceQuality` output in `extract_pdf_text.mjs` to route weak pages toward visual intake
 
 ### v1.5: Course Progress Loop
 

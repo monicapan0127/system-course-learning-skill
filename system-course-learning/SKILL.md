@@ -1,6 +1,6 @@
 ---
 name: system-course-learning
-description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
+description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets, with evidence-aware visual inspection for image-heavy slides, screenshots, charts, dashboards, visual tables, and notebook/report figures. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
 ---
 
 # System Course Learning
@@ -90,7 +90,7 @@ Concept slide -> explain intuition + concrete example + Simple English
 Formula slide -> formula map + symbol meaning + common mistake
 Framework/answer slide -> convert into an assignment/interview answer structure
 Roadmap/structure slide -> explain its function in the lecture, then use it as a navigation cue rather than deep-diving
-Visual/diagram slide -> inspect visually when needed, map the visual elements, then explain the takeaway
+Visual/diagram slide -> if visual risk or weak evidence exists, inspect visually first, map the visual elements, then explain the takeaway
 ```
 
 If a slide is mostly a roadmap, framework, title divider, or answer outline, do a `confusing slide rescue`: state what job the slide is doing in the lecture, name how it organizes later details, and turn it into a reusable answer structure. Do not force a deep concept explanation out of an empty or purely structural slide.
@@ -323,7 +323,7 @@ Text extraction is a best-effort intake step, not a gate. If `fitz` / `PyMuPDF` 
 
 1. Call `load_workspace_dependencies` to locate bundled Node.js and node modules when needed.
 2. Run `scripts/extract_pdf_text.mjs` with the PDF path passed as a normal argument, not by manually concatenating a shell command.
-3. Use the script output to classify each page as `text-extracted` or `needs visual inspection`.
+3. Use the script output to classify each page as `text-extracted` or `needs visual inspection`, with `evidenceQuality` when available.
 4. If extraction fails, report it as an environment/path/tooling issue, then continue with visual inspection or the safest visible structure.
 
 Example command shape:
@@ -333,6 +333,145 @@ Example command shape:
 ```
 
 On Windows PowerShell, prefer argument-safe invocation and `-LiteralPath` for filesystem operations. Avoid handwritten quoted command strings for paths under OneDrive or folders with Chinese characters.
+
+## Slide Evidence & Explanation Quality Rules
+
+Use these rules between intake and teaching. They are evidence controls, not a rigid output template.
+
+Hard rules:
+
+```text
+A slide title is not enough evidence to teach the slide.
+Explanation is not translation.
+Visual slides require visual intake before teaching.
+The learner should not need to provide screenshots to catch hallucinated slide content.
+Label outside-slide extensions clearly.
+```
+
+### Text + Visual Are First-Class Evidence
+
+Treat extracted text and inspected visuals as two official evidence channels. Text extraction is useful for fast orientation, but it is not a substitute for visual inspection when the page's meaning depends on an image, chart, dashboard, screenshot, visual table, or embedded text.
+
+For PDFs, first extract text for the relevant range, then visually inspect high-risk pages in the current teaching chunk or priority page set. Do not render the whole deck by default unless the user asks or the deck is very short; render the smallest useful page set.
+
+For `.ipynb`, rendered `.html`, reports, screenshots, and chart outputs, inspect images/figures/output cells whenever the claim depends on a plot, table image, dashboard, screenshot, or visual layout. Do not rely only on source code, markdown, or extracted text when the conclusion depends on a visual output.
+
+### Evidence First Rule
+
+Before teaching a slide/page, classify evidence quality:
+
+```text
+Confirmed: extracted text captures the main bullets, or the slide/image has been visually inspected.
+Partial: extracted text captures some content, but likely misses diagrams, screenshots, tables, embedded text, or visual structure.
+Weak: title-only extraction, diagram-heavy slide, framework image, dashboard, funnel, chart, screenshot, embedded image, or visual table.
+Unknown: extraction failed or page content is not visible.
+```
+
+Teaching rules:
+
+- `Confirmed`: explain normally.
+- `Partial`: explain only confirmed content and mark uncertain parts.
+- `Weak` / `Unknown`: do not teach detailed slide content from the title alone.
+- Outside knowledge is allowed only when labeled as `Outside-slide extension, not directly from the slide.`
+
+### Visual Recognition First Rule
+
+When a page is `Weak`, `Unknown`, or `needs visual inspection`, visual intake is required before teaching the page's detailed content:
+
+1. Render the page/image when a local artifact is available.
+2. Open and inspect the rendered image.
+3. Identify visible labels, arrows, axes, table headers, framework names, bullet groups, layout, and readable annotations.
+4. Teach only the visual structure that was actually inspected.
+
+If rendering or visual inspection is unavailable, mark the page unresolved and continue only with confirmed pages. Ask for a screenshot only for a small, specific page range when absolutely necessary.
+
+### Visual Page Stop Rule
+
+If the next normal walkthrough page is high-risk and uninspected, pause that page instead of smoothing over it. Say `I cannot safely explain this visual page yet` when needed.
+
+Do not silently replace a visual page with a generic explanation. Do not merge unclear visual pages with nearby text-extracted pages. Do not present inferred content as lecture content.
+
+### Adaptive Explanation Depth
+
+Use the depth required by the slide type:
+
+```text
+Divider / agenda -> state its lecture function briefly.
+Roadmap / structure -> explain how it organizes the lecture.
+Concept -> explain intuition, example, and common mistake.
+Formula -> map symbols, use case, and likely error.
+Framework -> identify all visible frameworks/bullet groups, then explain when to use each.
+Case -> explain diagnosis and reasoning chain before solutions.
+Visual -> inspect the visual structure first, then explain the direct takeaway.
+```
+
+Important concept, framework, case, and visual slides must explain why the slide is structured that way and how the learner can reuse it. But do not force full case-level reasoning onto simple divider, agenda, or low-content slides.
+
+### Outside-slide Extension Rule
+
+When adding examples, metrics, frameworks, product levers, or solutions that are not explicitly visible in the slide/image or extracted text, label them:
+
+```text
+Outside-slide extension, not directly from the slide.
+```
+
+Explain why the extension follows from the confirmed slide content. Keep outside-slide extensions shorter than the confirmed slide explanation.
+
+### Case Slide Handling
+
+For interview or product case slides, do not only translate bullets or produce a thin mapping table. Teach the reasoning path.
+
+Default case chain:
+
+```text
+Problem -> Stakeholder / Segment -> Possible causes -> Evidence to check -> Targeted action -> Validation metric
+```
+
+For decline, churn, revenue drop, user-drop, conversion-drop, or metric-drop cases, diagnose before proposing actions:
+
+```text
+Metric problem -> pattern -> segment -> external/internal causes -> targeted action -> validation metric
+```
+
+Case tables should include at least: `Observed signal`, `Likely interpretation`, `Evidence to check`, `Targeted action`, and `Validation metric`. After the table, add 2-4 plain-language sentences explaining the causal logic.
+
+### No Thin Mapping Rule
+
+Do not provide only an `If X, then Y` mapping table for case slides. A useful case table must show the observed signal, likely interpretation, evidence to check, targeted action, and validation metric.
+
+After any case table, explain why the signal suggests that interpretation, why the action fits the diagnosis, and what metric would show whether the action worked.
+
+### Minimum Is Not Explanation Rule
+
+`Minimum to remember` is a recap after explanation, not a substitute for explanation. Before writing it, make sure the response has explained why the slide is structured that way, how the learner would use it, and whether any outside-slide extension was added.
+
+### Screenshot Override Protocol
+
+Treat a learner-provided screenshot as corrective evidence, not optional extra context, when it contradicts or expands a previous explanation.
+
+When that happens:
+
+1. Acknowledge the correction directly.
+2. Name the wrong assumption.
+3. Use the screenshot as the primary source.
+4. Re-explain the slide from visible content.
+5. Update chat-only Session State with `corrected from screenshot`.
+6. Do not defend the previous answer.
+7. Do not continue to the next slide until the corrected slide is repaired.
+
+### Pre-send Quality Check For Pre-class
+
+Before sending a pre-class explanation, check internally:
+
+```text
+Did I teach from evidence rather than title or generic memory?
+Did I inspect high-risk visuals in the current chunk when possible?
+Did I mark outside-slide additions?
+Did I explain why, not only what?
+Did I avoid thin mapping tables?
+For case slides, did I include diagnosis, evidence, action, and validation?
+Would this help the learner answer or use the idea, not just recognize keywords?
+```
 
 ### Pre-class PDF Startup Rule
 
