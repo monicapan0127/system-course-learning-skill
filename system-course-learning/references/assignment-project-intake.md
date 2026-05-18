@@ -62,7 +62,7 @@ Project notebook -> Project Reading Note + Notebook / Code Intake
 Dataset only -> data overview and likely assignment/project questions
 ```
 
-When the user says `review`, `复盘`, `concept map`, or `check correctness`, inspect the artifact first and then add one tiny No-AI transfer check at the end. Do not require closed-book retrieval before giving the review.
+When the user says `review`, `复盘`, `concept map`, or `check correctness`, inspect the artifact first and then add one tiny `关答案小练习` at the end. Do not require closed-book retrieval before giving the review.
 
 ## Universal Intake Before Coding
 
@@ -267,7 +267,7 @@ Output:
 - Likely mistake:
 - Simple English:
 
-## No-AI Transfer Check
+## 关答案小练习
 - Rewrite / explain / apply one tiny part without looking:
 ```
 

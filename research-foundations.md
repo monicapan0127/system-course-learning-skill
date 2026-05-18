@@ -40,15 +40,17 @@ This project is not meant to make AI replace learning. It uses AI as a retrieval
 | --- | --- | --- |
 | Yan et al. (2024) | GenAI can support personalization, feedback, and assessment, but it can undermine agency if used as a crutch. | Guardrail: AI should preserve ownership. Templates ask for the learner's own version, what they owned, and how they validated the result. |
 | Kestin et al. (2025) | Research-based AI tutoring can outperform in-class active learning in an authentic RCT when the tutor is deliberately designed. | `AI Socratic Feedback`: diagnose prior understanding, ask targeted questions, give minimal correction, and prompt retry. |
-| Bastani et al. (2024) | GPT-4 improved assisted practice performance in a field experiment, but standard GPT-style support hurt later unaided performance; learning safeguards mitigated this risk. | `No-AI transfer check` asks for one tiny unaided task after feedback so the system tests ownership, not just assisted fluency. |
+| Bastani et al. (2024) | GPT-4 improved assisted practice performance in a field experiment, but standard GPT-style support hurt later unaided performance; learning safeguards mitigated this risk. | `关答案小练习` asks for one tiny answer-hidden task after feedback so the system tests ownership, not just assisted fluency. |
 | Darvishi et al. (2024) | Students may rely on AI assistance rather than learn self-regulation from it, especially when AI does the monitoring for them. | `My fix after feedback` requires the learner to turn AI feedback into their own correction. |
 | Makransky et al. (2025) | GenAI should support generative sense-making, not just passive interaction. | After-class and project workflows require explanation, visualization, and application rather than passive AI summaries. |
 | Guan et al. (2025) | Educational chatbots can scaffold self-regulated learning processes such as planning, monitoring, reflection, and adjustment. | `course-progress.md`, `sanitized issue notes`, `quality-checklist.md`, and review reminders turn the system into a self-regulated learning loop. |
 | Xia et al. (2024) | GenAI changes assessment by increasing the need for responsible learning, self-regulation, and integrity. | `After-assignment Reverse Card` focuses on concepts, mistakes, validation, ownership, and interview-safe explanation instead of only final answers. |
 | Endres et al. (2024) | Constructive retrieval, especially self-generated elaboration, supports comprehension and metacognitive monitoring. | `Post-class Retrieval Card` and `复习好了` status updates ask for recall, self-explanation, confusion, and shaky/improving/solid status. |
-| de Bruin et al. (2023) | Learners often avoid desirable difficulties because effort feels high and learning gains are delayed or hidden. | Low-energy review downgrades to `3 retrieval prompts + 1 retry date` so effort stays tolerable without abandoning retrieval. |
-| Deng et al. (2025) | ChatGPT interventions can improve learning outcomes, but studies need stronger long-term and skill-demonstration assessments. | No-AI checks and assignment transfer tasks test whether understanding survives outside the AI-assisted moment. |
-| Roediger & Karpicke (2006) | Taking tests after studying improves long-term retention more than restudying, especially after a delay. | `Review Reminder` outputs active-retrieval prompts instead of telling the learner to reread lecture notes. |
+| de Bruin et al. (2023) | Learners often avoid desirable difficulties because effort feels high and learning gains are delayed or hidden. | Low-energy review downgrades to `1 guided review prompt + 1 retry date` so effort stays tolerable without abandoning retrieval. |
+| Deng et al. (2025) | ChatGPT interventions can improve learning outcomes, but studies need stronger long-term and skill-demonstration assessments. | Answer-hidden checks and assignment transfer tasks test whether understanding survives outside the AI-assisted moment. |
+| Dunlosky et al. (2013) | Practice testing and distributed practice have high utility across learning conditions. | Daily guided review keeps retrieval active while spacing concepts across days instead of relying on rereading. |
+| Roediger & Karpicke (2006) | Taking tests after studying improves long-term retention more than restudying, especially after a delay. | `Review Reminder` outputs guided retrieval cards instead of telling the learner to reread lecture notes. |
+| Karpicke & Blunt (2011) | Retrieval practice can produce more learning from science material than elaborative concept mapping alone. | Concept maps support structure, but review still asks the learner to retrieve and explain before seeing the corrected answer. |
 | Cepeda et al. (2006) | Distributed practice improves retention, but the best gap depends on the target retention interval; there is no universal day count. | `Review Schedule` uses practical windows and adjusts by concept status rather than assigning every concept the same fixed interval. |
 | Karpicke & Bauernschmidt (2011) | Repeated spaced retrieval improves long-term retention; overall spacing and repeated retrieval matter more than one exact expanding schedule. | `course-progress.md` stores first retrieval, second retrieval, and long-term review stages. |
 | Butowska-Buczynska et al. (2024) | Spaced retrieval is stronger when retrieval varies across practice sessions. | `Spaced Review Queue` retrieves each concept through different contexts: formula, code, business, project, and interview. |
@@ -82,11 +84,15 @@ de Bruin, A. B. H., Biwer, F., Hui, L., Onan, E., David, L., & Wiradhany, W. (20
 
 Deng, R., Jiang, M., Yu, X., Lu, Y., & Liu, S. (2025). Does ChatGPT enhance student learning? A systematic review and meta-analysis of experimental studies. *Computers & Education, 227*, Article 105224. https://doi.org/10.1016/j.compedu.2024.105224
 
+Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. *Psychological Science in the Public Interest, 14*(1), 4-58. https://doi.org/10.1177/1529100612453266
+
 Endres, T., Carpenter, S. K., & Renkl, A. (2024). Constructive retrieval: Benefits for learning, motivation, and metacognitive monitoring. *Learning and Instruction, 94*, Article 101974. https://doi.org/10.1016/j.learninstruc.2024.101974
 
 Fiorella, L. (2023). Making sense of generative learning. *Educational Psychology Review, 35*, Article 50. https://doi.org/10.1007/s10648-023-09769-7
 
 Guan, R., Rakovic, M., Chen, G., & Gasevic, D. (2025). How educational chatbots support self-regulated learning? A systematic review of the literature. *Education and Information Technologies, 30*, 4493-4518. https://doi.org/10.1007/s10639-024-12881-y
+
+Karpicke, J. D., & Blunt, J. R. (2011). Retrieval practice produces more learning than elaborative studying with concept mapping. *Science, 331*(6018), 772-775. https://doi.org/10.1126/science.1199327
 
 Karpicke, J. D., & Bauernschmidt, A. (2011). Spaced retrieval: Absolute spacing enhances learning regardless of relative spacing. *Journal of Experimental Psychology: Learning, Memory, and Cognition, 37*(5), 1250-1257. https://doi.org/10.1037/a0023436
 

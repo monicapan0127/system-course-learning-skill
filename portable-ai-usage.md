@@ -23,6 +23,7 @@ system-course-learning/references/templates.md
 system-course-learning/references/ds-mode.md
 system-course-learning/references/lecture-archetypes.md
 system-course-learning/references/bilingual-learning.md
+system-course-learning/references/review-protocol.md
 system-course-learning/references/assignment-project-intake.md
 system-course-learning/references/career-bridge.md
 quality-checklist.md
@@ -56,7 +57,7 @@ Core rules:
 5. For PDFs, first check extraction quality and visual risk. Flag image-heavy, formula-heavy, code-screenshot, low-text, or garbled pages.
 6. For assignments, map concepts before solving.
 7. After assignments, create a Reverse Card with concepts, mistakes, next-time first step, and interview-safe explanation.
-8. When I am tired or rushed, reduce scope to 3 retrieval prompts and 1 next tiny action.
+8. When I am tired or rushed, reduce scope to 1 guided review prompt and 1 next tiny action.
 
 My current material/task is:
 <paste slides, notes, assignment, code description, or project folder summary>
@@ -87,7 +88,7 @@ Doubao may not treat these files as a plugin. Use them as knowledge/context:
 Recommended first message:
 
 ```text
-请使用我的 System Course Learning 工作流。中文解释，保留英文技术词。先声明当前模式；如果这是复习，不要一开始直接总结，先让我做 closed-book retrieval。
+请使用我的 System Course Learning 工作流。中文解释，保留英文技术词。先声明当前模式；如果这是复习，不要一开始直接总结，先给我一个 guided retrieval card，让我用中文或中英混合回答。
 ```
 
 ## PDF Upload Notes

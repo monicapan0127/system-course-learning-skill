@@ -13,15 +13,15 @@ Default style:
 - For pre-class, prefer plain-language guided explanation over retrieval-first prompts or heading paraphrases.
 - For pre-class, prefer declarative explanation over question-heavy prose. Default to zero questions unless the user explicitly asks for active recall, quiz mode, or checking.
 - For pre-class, if the slide or outline contains important questions, answer them immediately instead of showing them as prompts.
-- For "continue" / "继续", continue the previous mode, page range, chunk size, and bilingual style. Do not restart the lecture map unless the user explicitly asks for a new map or reset.
+- For "continue" / "缁х画", continue the previous mode, page range, chunk size, and bilingual style. Do not restart the lecture map unless the user explicitly asks for a new map or reset.
 - For after-class review, assignment reverse cards, and weekly review, prefer retrieval-first outputs over long summaries.
 
 ## Pre-class Navigation Map
 
 ```text
-## 课前导航 / Pre-class Navigation
+## 璇惧墠瀵艰埅 / Pre-class Navigation
 
-### 0. 课件类型 / Lecture type
+### 0. 璇句欢绫诲瀷 / Lecture type
 - Archetype:
 - Why:
 
@@ -30,14 +30,14 @@ Default style:
 - Big question:
 - 3-5 modules:
 
-### 2. 关键词 / Keywords
+### 2. 鍏抽敭璇?/ Keywords
 1.
 2.
 3.
 4.
 5.
 
-### 3. 最值得预习的页 / Priority slides
+### 3. 鏈€鍊煎緱棰勪範鐨勯〉 / Priority slides
 - Page/section:
 - Why it matters:
 
@@ -45,7 +45,7 @@ Default style:
 - Page/section:
 - Why:
 
-### 5. 上课重点听 / Listen for
+### 5. 涓婅閲嶇偣鍚?/ Listen for
 1.
 2.
 3.
@@ -222,10 +222,10 @@ Session State:
 ## Slide Roadmark
 
 - 一句话:
-- 先看哪里:
+- 鍏堢湅鍝噷:
 - 3 keywords:
-- 最低掌握标准:
-- 可以先放过:
+- 鏈€浣庢帉鎻℃爣鍑?
+- 可以先放过?
 - 最可能卡住:
 - Career Bridge:
 ```
@@ -248,7 +248,7 @@ Clarity table, if useful:
 If the slide lists questions, answer them:
 -
 
-中文托底:
+涓枃鎵樺簳:
 -
 
 Concrete example:
@@ -313,7 +313,7 @@ Process map
 
 ## Continue Rule
 
-Use this when the user says "continue", "继续", "接着", or sends a short continuation message.
+Use this when the user says "continue", "缁х画", "鎺ョ潃", or sends a short continuation message.
 
 ```text
 Continue from:
@@ -336,7 +336,7 @@ I will continue with the following tiny chunk after this.
 Use this when the user sounds overwhelmed, stuck, upset, or says the previous output was not helpful. No questions in this mode.
 
 ```text
-先稳住:
+鍏堢ǔ浣?
 - 这部分确实抽象，我们先只吃一小口。
 
 ## Page X: [topic]
@@ -453,10 +453,10 @@ Use this after the learner's attempt. Keep it short and diagnostic; do not turn 
 
 ### 1. Corrected lecture understanding
 1. 今天这节课讲:
-2. 它解决的问题:
-3. 核心方法 / model / statistic:
-4. 老师最强调:
-5. 我最不懂:
+2. 瀹冭В鍐崇殑闂:
+3. 鏍稿績鏂规硶 / model / statistic:
+4. 鑰佸笀鏈€寮鸿皟:
+5. 鎴戞渶涓嶆噦:
 6. 作业可能会用在:
 
 ### 2. AI feedback
@@ -608,7 +608,7 @@ Use this when the artifact already contains answers, code outputs, conclusions, 
 - Likely mistake:
 - Simple English:
 
-### No-AI Transfer Check
+### 关答案小练习
 - Rewrite / explain / apply one tiny part without looking:
 ```
 
@@ -631,7 +631,7 @@ Use this when checking completed answers or a rendered/submitted solution.
 - Conclusion in context:
 - Association vs causation wording:
 
-### No-AI Transfer Check
+### 关答案小练习
 -
 ```
 
@@ -790,7 +790,7 @@ Use this for `System Course Learning Workflow/course-progress.md`. It is a long-
 
 ## Lecture Completion Summary
 
-Use this when the learner says `学完了`, `学完啦`, `终于学完`, `收尾`, `lecture complete`, or similar. The summary can be substantial, but it should support future retrieval instead of rewriting every slide.
+Use this when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
 
 ```text
 ## Lecture / Session Completion
@@ -869,36 +869,49 @@ Use this when a lecture is already completed but `course-progress.md` has no Act
 ### Rule
 - Do not mark the completed lecture incomplete.
 - Do not claim learner-specific shaky points until after the diagnostic retrieval.
-- After the learner says `复习好了`, update each concept to shaky / improving / solid.
+- After the learner says `复习好了` or `review_done`, ask for shaky / improving / solid before updating each concept.
 ```
 
 ## Review Reminder Output
 
-Use this for manual checks or Codex automation. Keep it short; do not summarize lectures.
+Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions.
 
 ```text
-今天该复习 [N] 个概念：
+今天复习 [N] 个概念：
 
 1. [Concept]
 - Source:
-- Task:
 - Status:
+- 你要覆盖哪几点:
+  -
+- Key English terms:
+  -
+- 可以用中文或中英混合回答。先不要追求英文完美，重点是把逻辑说清楚。
+- 最后试写一句 Simple English:
+  -
 
 2. [Concept]
 - Source:
-- Task:
 - Status:
+- 你要覆盖哪几点:
+  -
+- Key English terms:
+  -
+- 可以用中文或中英混合回答。先不要追求英文完美，重点是把逻辑说清楚。
+- 最后试写一句 Simple English:
+  -
 
 If there are too many due items:
-- Only show the highest-priority 2-4 concepts.
+- Only show the highest-priority 1-2 concepts.
 - Say the rest will remain scheduled / be rescheduled.
 
 复习完后回复：复习好了
+Backup trigger: review_done
 ```
 
 ## Review Completion Update
 
-Use this when the learner says `复习好了`, `复习结束`, `复习完成`, or `复习完了`.
+Use this when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
 
 ```text
 ## Review Completion Update
@@ -909,7 +922,7 @@ Reviewed:
 | | | shaky / improving / solid | YYYY-MM-DD | second retrieval / long-term review / restudy / done | YYYY-MM-DD |
 
 If quality is unclear:
-- Ask one lightweight status question, or mark as `improving` and schedule the next retrieval.
+- Ask one lightweight status question before updating.
 
 Next:
 - One tiny follow-up:
@@ -951,7 +964,7 @@ Use this only for `weekly review`, `周复盘`, `本周复习`, or a scheduled w
 ## 5-minute recovery
 
 - Topic:
-- 3 retrieval prompts:
+- 1 guided review prompt:
 - Biggest confusion:
 - Assignment/project connection:
 - Next tiny action:
