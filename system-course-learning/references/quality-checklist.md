@@ -8,7 +8,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Small enough to use: the output focuses on the few concepts that matter for class, assignment, project, or interview.
 - Concept mapped: important tasks are connected to input, method, output, evaluation, and likely mistake.
 - AI feedback is diagnostic: it identifies concept errors, logic gaps, missing assumptions, or misinterpretations.
-- Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny No-AI transfer task.
+- Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny `关答案小练习`.
 - Feedback closes the loop: after AI diagnostic feedback, the learner is prompted for `My fix after feedback`.
 - High-risk claims are grounded: papers, formulas, statistical conclusions, assignment requirements, and model-performance claims include `Claim / Evidence / Uncertainty` when needed.
 - Next tiny action exists: the user knows exactly what to do next.
@@ -27,7 +27,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For pre-class, it uses declarative explanation, not repeated rhetorical questions.
 - For pre-class, it asks zero questions unless the user explicitly requested active recall or quiz mode.
 - For pre-class, any important question mentioned by the slide or assistant is answered immediately.
-- For "continue" / "继续", it keeps the previous mode, page range, chunk size, and style instead of restarting the map.
+- For "continue" / "缁х画", it keeps the previous mode, page range, chunk size, and style instead of restarting the map.
 - When the user is distressed, it validates briefly and continues teaching the next tiny concept without asking anything.
 - For PDF pre-class, it gives a useful starting explanation even when extraction is incomplete or visual inspection is still needed.
 - For image-heavy PDF pages, it renders and visually inspects priority pages when local tooling is available.
@@ -43,7 +43,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Job-relevant concepts include a short `Interview English` sentence without becoming all-English teaching.
 - It includes concrete examples and a `Minimum to remember` line for difficult concepts.
 - For after-class, it includes a `Post-class Retrieval Card` or retrieval-first `Lecture Card`.
-- For after-class, AI feedback is followed by `My fix after feedback` and one `No-AI transfer check`.
+- For after-class, AI feedback is followed by `My fix after feedback` and one `关答案小练习`.
 - It has one visual, formula, code, business, or project transfer prompt.
 - It names one confusion to repair next.
 
@@ -51,7 +51,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 
 - Before solving, it creates an `Assignment Concept Map` or `Project Reading Note`.
 - It does not jump to final answers unless the user is explicitly checking them.
-- Before showing a solution path, it gives one No-AI first step.
+- Before showing a solution path, it gives one small answer-hidden first step.
 - It identifies likely mistakes before implementation.
 - For non-PDF files, it classifies both file type and artifact role before choosing the workflow.
 - For `.ipynb`, it inspects outputs, metrics, errors, figures, reproducibility risks, and explanation quality, not only code source.
@@ -62,7 +62,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For correctness checks, it labels status as `confirmed correct`, `likely correct but needs source/spec confirmation`, `incorrect or risky`, or `cannot verify from rendered artifact alone`.
 - For statistical assignments, it checks data type, test selection, hypotheses, one-sided vs two-sided logic, p-value comparison, conclusion in context, and association vs causation wording.
 - After finishing, it creates a `Reverse Card`.
-- After AI feedback, it includes `My fix after feedback` and a tiny No-AI transfer task.
+- After AI feedback, it includes `My fix after feedback` and a tiny `关答案小练习`.
 - It includes an interview-safe explanation of what the user owned and validated.
 
 ## Weekly Review Check
@@ -71,7 +71,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It reads from `course-progress.md` when available.
 - It selects 5-10 due, overdue, shaky, or high-value concepts for retrieval.
 - Each key concept has at least two retrieval contexts.
-- If the learner is low-energy, it downgrades to `3 retrieval prompts + 1 retry date`.
+- If the learner is low-energy, it downgrades to `1 guided review prompt + 1 retry date`.
 - It chooses one main restudy hole and one natural concept to connect to assignment/project/interview.
 - It updates or proposes next review dates.
 - It moves consistently solid concepts out of the active queue or into long-term review.
@@ -99,17 +99,18 @@ Use this checklist to judge whether a System Course Learning output is actually 
 
 ## Reminder Load Check
 
-- A review reminder shows at most 2-4 concepts.
-- It prioritizes overdue, shaky, high-value, first retrieval, then second retrieval.
-- It gives active-retrieval prompts, not long explanations or lecture summaries.
-- It ends with the short completion cue: `复习完后回复：复习好了`.
+- A daily review reminder shows 1-2 concepts by default.
+- It prioritizes overdue, due today, shaky/restudy, high-value, first retrieval, then second retrieval.
+- It gives guided retrieval cards with an answer frame and key English terms, not long explanations or lecture summaries.
+- It explicitly allows Chinese or mixed Chinese-English recall and asks for one `Simple English` attempt.
+- It ends with the short completion cue: `复习完后回复：复习好了` or `review_done`.
 - If too many concepts are due, it reschedules the rest instead of creating a giant catch-up list.
 - If no concepts are due, it says so and optionally names the next upcoming review date.
 
 ## Low-Energy Check
 
 - It reduces scope immediately.
-- It outputs only `3 retrieval prompts + 1 next tiny action` when the user is tired or rushed.
+- It outputs only `1 guided review prompt + 1 next tiny action` when the user is tired or rushed.
 - It avoids scolding, catch-up guilt, and giant repair plans.
 
 ## Failure Signals
@@ -147,4 +148,4 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It hides uncertainty or makes the assignment feel solved before the user owns it.
 - It gives smooth claims about papers, formulas, statistics, assignment requirements, or model performance without evidence or uncertainty.
 - It gives AI feedback but never asks the learner to produce `My fix after feedback`.
-- It completes an after-class or assignment flow without a No-AI transfer check.
+- It completes an after-class or assignment flow without a `关答案小练习`.

@@ -27,13 +27,13 @@ When the learner is pre-studying, do not wait until the end to introduce English
 Keep feedback short and diagnostic. Prefer this structure:
 
 ```text
-你已经抓住了:
+对的地方:
 -
 
-需要修正:
+还差一点的地方:
 -
 
-中文正确版本:
+可以这样理解:
 -
 
 Simple English:
@@ -42,7 +42,10 @@ Simple English:
 Interview-safe English:
 -
 
-Retell prompt:
+你自己再改一句:
+-
+
+关答案小练习:
 -
 ```
 
