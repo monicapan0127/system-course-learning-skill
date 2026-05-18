@@ -28,6 +28,12 @@ This project is not meant to make AI replace learning. It uses AI as a retrieval
 8. **High-risk claims need evidence and uncertainty.**
    AI fluency can hide weak sourcing, hallucination, or assignment misinterpretation. Important claims should name what supports them and what remains uncertain.
 
+9. **Visual and textual evidence must both be respected.**
+   Slides, notebooks, and reports often carry meaning through diagrams, screenshots, plots, dashboards, tables, and layout. If AI teaches from text extraction alone when the meaning depends on a visual, it can create fluent but false understanding. The workflow therefore treats visual inspection as a first-class evidence channel for high-risk pages and marks outside-slide extensions explicitly.
+
+10. **Explanation depth should be adaptive, not mechanical.**
+   Generative sense-making requires explaining why a concept, framework, or case answer works, but not every slide needs the same depth. Divider and roadmap slides need orientation; concept, formula, framework, case, and visual slides need enough reasoning for the learner to explain, map, and reuse the idea.
+
 ## Research-to-Workflow Mapping
 
 | Paper | Core insight | Project mechanism |

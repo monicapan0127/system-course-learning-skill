@@ -51,15 +51,37 @@ function firstUsefulLine(text) {
 function detectRisk(text) {
   const normalized = normalizeText(text);
   const risks = [];
+  const meaningfulLines = text
+    .split(/\r?\n/)
+    .map((line) => normalizeText(line))
+    .filter((line) => line.length >= 4);
+  if (normalized.length === 0) risks.push("no extracted text");
+  if (meaningfulLines.length <= 1 && normalized.length > 0 && normalized.length < 160) {
+    risks.push("possible title-only extraction");
+  }
   if (normalized.length < 80) risks.push("very little extracted text");
   if (/[�]/.test(normalized)) risks.push("replacement characters");
   if (/(Ã|Â|â€|â€™|â€œ|â€\u009d|鍛|宕|濂|涓|鎺|缁|璁)/.test(normalized)) {
     risks.push("possible mojibake / garbled text");
   }
-  if (/(formula|diagram|table|figure|chart|screenshot|code|equation)/i.test(normalized)) {
+  if (/(formula|diagram|table|figure|chart|plot|graph|screenshot|dashboard|funnel|framework|matrix|flow|pipeline|architecture|visual|embedded|swot|pdca|grow|fabe|code|equation)/i.test(normalized)) {
     risks.push("may depend on visual content");
   }
   return risks;
+}
+
+function classifyEvidence(text, risks) {
+  const normalized = normalizeText(text);
+  if (normalized.length === 0 || risks.includes("no extracted text")) return "unknown";
+
+  const hasVisualRisk = risks.includes("may depend on visual content");
+  const titleOnly = risks.includes("possible title-only extraction");
+  const veryLittle = risks.includes("very little extracted text");
+  const garbled = risks.some((risk) => risk.includes("garbled") || risk.includes("replacement"));
+
+  if (titleOnly || veryLittle) return "weak";
+  if (hasVisualRisk || garbled) return "partial";
+  return "confirmed";
 }
 
 function parseArgs(argv) {
@@ -120,11 +142,13 @@ async function main() {
 
     const text = lines.map(normalizeText).filter(Boolean).join("\n");
     const risks = detectRisk(text);
+    const evidenceQuality = classifyEvidence(text, risks);
     results.push({
       page: pageNumber,
       title: firstUsefulLine(text),
       charCount: normalizeText(text).length,
-      status: risks.length > 0 ? "needs visual inspection" : "text-extracted",
+      status: evidenceQuality === "confirmed" ? "text-extracted" : "needs visual inspection",
+      evidenceQuality,
       risks,
       text: text.length > maxChars ? `${text.slice(0, maxChars)}...` : text,
     });
@@ -139,7 +163,7 @@ async function main() {
   console.log(`Pages: ${pdf.numPages}`);
   for (const result of results) {
     console.log("");
-    console.log(`Page ${result.page} | ${result.status} | chars=${result.charCount}`);
+    console.log(`Page ${result.page} | ${result.status} | evidence=${result.evidenceQuality} | chars=${result.charCount}`);
     if (result.title) console.log(`Title/key phrase: ${result.title}`);
     if (result.risks.length > 0) console.log(`Risks: ${result.risks.join("; ")}`);
     if (result.text) console.log(result.text);
