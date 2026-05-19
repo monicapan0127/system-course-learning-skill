@@ -1,4 +1,4 @@
 interface:
   display_name: "System Course Learning"
   short_description: "Guided DS/ML study with visual evidence checks, bilingual recall, and spaced review."
-  default_prompt: "Use this skill to preview lecture slides with text and visual evidence checks, finish sessions into course-progress, schedule spaced retrieval, update review status, and bridge coursework to Applied AI career assets."
+  default_prompt: "Use this skill to preview lecture slides with text and visual evidence checks, record session progress when completion cues authorize it, schedule spaced retrieval, update review status, and bridge coursework to Applied AI career assets."

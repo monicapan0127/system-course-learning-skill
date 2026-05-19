@@ -99,7 +99,7 @@ Use light ownership checks so AI support does not become cognitive outsourcing:
 
 ```text
 60-second self-explain: after 1-2 tiny chunks, guide the learner to say the concept with low-pressure sentence starters instead of suddenly testing them. Mixed Chinese-English is okay. Default prompt: "You do not need a complete explanation. Just finish one of these: 1. This concept is mainly about ___; 2. It is useful because ___; 3. A simple example is ___." If the learner is stuck, offer a half-finished sentence and ask them to modify it in their own words.
-关答案小练习: after AI feedback in after-class or assignment work, ask for one tiny task without looking at the AI answer.
+关答案小练习 / 关掉答案小练习 / ownership check: after AI feedback in after-class or assignment work, ask for one tiny task without looking at the AI answer.
 My fix after feedback: after diagnostic feedback, ask the learner to rewrite the key correction in their own words.
 Claim / Evidence / Uncertainty: for papers, formulas, statistical conclusions, assignment requirements, and model-performance claims, label the support and uncertainty.
 ```
@@ -208,7 +208,7 @@ If a lecture is already marked completed in `course-progress.md` but has no Acti
   Use Completed Lecture Backfill mode.
   Do not mark the lecture incomplete, do not force a full relearn, and do not invent learner-specific shaky points.
   Extract 3-8 key concepts from the lecture file, prior conversation, or course title; mark understanding as `unknown` and retrieval status as `diagnostic due`.
-  Schedule diagnostic retrieval prompts first. After the learner says `复习好了`, ask for shaky / improving / solid before updating.
+  Schedule diagnostic retrieval prompts first. After the learner says `复习好了`, update from retrieval evidence when available; if quality is unclear, ask one lightweight status question before updating.
 
 If user asks for review after class or says they already learned it:
   Use retrieval-first mode.
@@ -223,6 +223,8 @@ Default to producing learning outputs in the conversation. Only modify repositor
 Exception: when the user says `学完了`, `学完啦`, `终于学完`, or `收尾` after a learning session, treat that as permission to create or update `course-progress.md` and, when useful, a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`. When the user says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, treat that as permission to update the Review Schedule in `course-progress.md`.
 
 Keep personal progress data outside the reusable skill package by default. The standard project-level target is `System Course Learning Workflow/course-progress.md`; do not store the learner's private progress inside `system-course-learning/`.
+
+When this skill says `course-progress.md` without a path, treat it as shorthand for the project-level `System Course Learning Workflow/course-progress.md` unless the user specifies another target.
 
 Before writing course-use artifacts such as lecture cards, review queues, or use logs, confirm the target artifact if it is not already explicit. Skill maintenance requests, such as "implement this plan" or "update the skill", count as explicit permission to edit the relevant skill files.
 
@@ -333,6 +335,12 @@ Example command shape:
 ```
 
 On Windows PowerShell, prefer argument-safe invocation and `-LiteralPath` for filesystem operations. Avoid handwritten quoted command strings for paths under OneDrive or folders with Chinese characters.
+
+PowerShell example:
+
+```powershell
+& "<bundled node>" "C:\Users\<you>\.codex\skills\system-course-learning\scripts\extract_pdf_text.mjs" "<pdf-path>" "1-5" "--json" "--max-chars" "800"
+```
 
 ## Slide Evidence & Explanation Quality Rules
 
@@ -527,10 +535,17 @@ When slides are image-heavy, have very little extracted text, or contain diagram
 3. Open the rendered PNG with image viewing before explaining the page.
 4. Mark each page as `Visually inspected` in the output.
 
-Example command shape:
+macOS/Linux example command shape:
 
 ```text
 NODE_PATH=<bundled node_modules> <bundled node> system-course-learning/scripts/render_pdf_pages.mjs <pdf-path> 3,6-8 <output-dir> 1.5
+```
+
+PowerShell example:
+
+```powershell
+$env:NODE_PATH = "<bundled node_modules>"
+& "<bundled node>" "C:\Users\<you>\.codex\skills\system-course-learning\scripts\render_pdf_pages.mjs" "<pdf-path>" "3,6-8" "<output-dir>" "1.5"
 ```
 
 Prefer rendering only the pages needed for the next teaching chunk, not the whole deck. If rendering fails, clearly mark the page as `Uncertain / needs screenshot`, then continue teaching the pages that are visible or text-extracted.
@@ -615,5 +630,7 @@ When improving this skill itself, use:
 
 - `references/quality-checklist.md`: output quality bar for retrieval-first learning, assignment ownership, weekly review, and low-energy recovery.
 - `sanitized issue notes`: real usage feedback loop for friction, useful outputs, and next template/rule changes.
-- `research-foundations.md`: learning science and GenAI education research basis, including paper-to-workflow mapping and APA 7 references.
-- `examples/` and `references/golden-examples/`: calibration examples for ideal outputs.
+- `references/research-foundations.md`: learning science and GenAI education research basis, including paper-to-workflow mapping and APA 7 references.
+- `references/examples.md` and `references/golden-examples/`: calibration examples for ideal outputs.
+
+Validation note: on Windows, run the skill validator with UTF-8 enabled, such as `$env:PYTHONUTF8='1'; python "$env:CODEX_HOME\skills\.system\skill-creator\scripts\quick_validate.py" "C:\Users\<you>\.codex\skills\system-course-learning"`.

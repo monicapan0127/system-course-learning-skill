@@ -13,15 +13,23 @@ Default style:
 - For pre-class, prefer plain-language guided explanation over retrieval-first prompts or heading paraphrases.
 - For pre-class, prefer declarative explanation over question-heavy prose. Default to zero questions unless the user explicitly asks for active recall, quiz mode, or checking.
 - For pre-class, if the slide or outline contains important questions, answer them immediately instead of showing them as prompts.
-- For "continue" / "缁х画", continue the previous mode, page range, chunk size, and bilingual style. Do not restart the lecture map unless the user explicitly asks for a new map or reset.
+- For "continue" / "继续", continue the previous mode, page range, chunk size, and bilingual style. Do not restart the lecture map unless the user explicitly asks for a new map or reset.
 - For after-class review, assignment reverse cards, and weekly review, prefer retrieval-first outputs over long summaries.
+
+## Template Index
+
+- Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
+- After-class and ownership: `Post-class Retrieval Card`, `AI Socratic Feedback`, `Mistake / Confusion Diagnosis`, `After-class Lecture Card`.
+- Assignment and project work: `Assignment Concept Map`, `Project Reading Note`, `Notebook / Code Intake`, `Rendered HTML Intake`, `Completed Assignment Review`, `Correctness Check Map`, `After-assignment Reverse Card`.
+- Progress and review: `Course Progress`, `Lecture Completion Summary`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Review Completion Update`, `Weekly Review Triage`.
+- Low-energy recovery: `5-minute recovery`, `Collapsed week recovery`, `Project overwhelmed mode`.
 
 ## Pre-class Navigation Map
 
 ```text
-## 璇惧墠瀵艰埅 / Pre-class Navigation
+## 课前导航 / Pre-class Navigation
 
-### 0. 璇句欢绫诲瀷 / Lecture type
+### 0. 课件类型 / Lecture type
 - Archetype:
 - Why:
 
@@ -30,14 +38,14 @@ Default style:
 - Big question:
 - 3-5 modules:
 
-### 2. 鍏抽敭璇?/ Keywords
+### 2. 关键词 / Keywords
 1.
 2.
 3.
 4.
 5.
 
-### 3. 鏈€鍊煎緱棰勪範鐨勯〉 / Priority slides
+### 3. 最值得预习的页 / Priority slides
 - Page/section:
 - Why it matters:
 
@@ -45,7 +53,7 @@ Default style:
 - Page/section:
 - Why:
 
-### 5. 涓婅閲嶇偣鍚?/ Listen for
+### 5. 上课重点听 / Listen for
 1.
 2.
 3.
@@ -222,9 +230,9 @@ Session State:
 ## Slide Roadmark
 
 - 一句话:
-- 鍏堢湅鍝噷:
+- 先看哪里:
 - 3 keywords:
-- 鏈€浣庢帉鎻℃爣鍑?
+- 最低掌握标准:
 - 可以先放过?
 - 最可能卡住:
 - Career Bridge:
@@ -248,7 +256,7 @@ Clarity table, if useful:
 If the slide lists questions, answer them:
 -
 
-涓枃鎵樺簳:
+中文托底:
 -
 
 Concrete example:
@@ -313,7 +321,7 @@ Process map
 
 ## Continue Rule
 
-Use this when the user says "continue", "缁х画", "鎺ョ潃", or sends a short continuation message.
+Use this when the user says "continue", "继续", "接着", or sends a short continuation message.
 
 ```text
 Continue from:
@@ -336,7 +344,7 @@ I will continue with the following tiny chunk after this.
 Use this when the user sounds overwhelmed, stuck, upset, or says the previous output was not helpful. No questions in this mode.
 
 ```text
-鍏堢ǔ浣?
+先稳住:
 - 这部分确实抽象，我们先只吃一小口。
 
 ## Page X: [topic]
@@ -453,10 +461,10 @@ Use this after the learner's attempt. Keep it short and diagnostic; do not turn 
 
 ### 1. Corrected lecture understanding
 1. 今天这节课讲:
-2. 瀹冭В鍐崇殑闂:
-3. 鏍稿績鏂规硶 / model / statistic:
-4. 鑰佸笀鏈€寮鸿皟:
-5. 鎴戞渶涓嶆噦:
+2. 它解决的问题:
+3. 核心方法 / model / statistic:
+4. 老师最强调:
+5. 我最不懂:
 6. 作业可能会用在:
 
 ### 2. AI feedback
@@ -740,7 +748,7 @@ Use this during weekly review triage. Do not reread all slides by default; retri
 
 ## Course Progress
 
-Use this for `System Course Learning Workflow/course-progress.md`. It is a long-term AI handoff and review schedule, not a full lecture notebook.
+Use this for `System Course Learning Workflow/course-progress.md`. In this skill, unqualified `course-progress.md` means this project-level file unless the user specifies another target. It is a long-term AI handoff and review schedule, not a full lecture notebook.
 
 ```text
 # Course Progress
@@ -790,7 +798,7 @@ Use this for `System Course Learning Workflow/course-progress.md`. It is a long-
 
 ## Lecture Completion Summary
 
-Use this when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
+Use this when the learner says `学完了`, `学完啦`, `lecture complete`, `终于学完`, `有什么感想`, `总结一下我学会了什么`, `收尾`, `wrap up`, or similar completion cues after a full lecture or long walkthrough.
 
 ```text
 ## Lecture / Session Completion
@@ -869,7 +877,7 @@ Use this when a lecture is already completed but `course-progress.md` has no Act
 ### Rule
 - Do not mark the completed lecture incomplete.
 - Do not claim learner-specific shaky points until after the diagnostic retrieval.
-- After the learner says `复习好了` or `review_done`, ask for shaky / improving / solid before updating each concept.
+- After the learner says `复习好了` or `review_done`, update from retrieval evidence when available. If quality is unclear, ask one lightweight status question before updating; if the learner does not want to break status down, default to `improving`.
 ```
 
 ## Review Reminder Output
@@ -959,6 +967,8 @@ Use this only for `weekly review`, `周复盘`, `本周复习`, or a scheduled w
 ```
 
 ## Low-Energy Fallbacks
+
+Use these when the learner is tired, rushed, overwhelmed, behind, or in deadline mode. Keep the output to the smallest useful next action; do not create a large recovery plan unless the user asks.
 
 ```text
 ## 5-minute recovery
