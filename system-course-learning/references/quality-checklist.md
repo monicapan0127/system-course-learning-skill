@@ -8,7 +8,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Small enough to use: the output focuses on the few concepts that matter for class, assignment, project, or interview.
 - Concept mapped: important tasks are connected to input, method, output, evaluation, and likely mistake.
 - AI feedback is diagnostic: it identifies concept errors, logic gaps, missing assumptions, or misinterpretations.
-- Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny `关答案小练习`.
+- Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny ownership check (`关答案小练习` / `关掉答案小练习`).
 - Feedback closes the loop: after AI diagnostic feedback, the learner is prompted for `My fix after feedback`.
 - High-risk claims are grounded: papers, formulas, statistical conclusions, assignment requirements, and model-performance claims include `Claim / Evidence / Uncertainty` when needed.
 - Next tiny action exists: the user knows exactly what to do next.
@@ -27,7 +27,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For pre-class, it uses declarative explanation, not repeated rhetorical questions.
 - For pre-class, it asks zero questions unless the user explicitly requested active recall or quiz mode.
 - For pre-class, any important question mentioned by the slide or assistant is answered immediately.
-- For "continue" / "缁х画", it keeps the previous mode, page range, chunk size, and style instead of restarting the map.
+- For "continue" / "继续", it keeps the previous mode, page range, chunk size, and style instead of restarting the map.
 - When the user is distressed, it validates briefly and continues teaching the next tiny concept without asking anything.
 - For PDF pre-class, it gives a useful starting explanation even when extraction is incomplete or visual inspection is still needed.
 - For image-heavy PDF pages, it renders and visually inspects priority pages when local tooling is available.
@@ -43,7 +43,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Job-relevant concepts include a short `Interview English` sentence without becoming all-English teaching.
 - It includes concrete examples and a `Minimum to remember` line for difficult concepts.
 - For after-class, it includes a `Post-class Retrieval Card` or retrieval-first `Lecture Card`.
-- For after-class, AI feedback is followed by `My fix after feedback` and one `关答案小练习`.
+- For after-class, AI feedback is followed by `My fix after feedback` and one ownership check (`关答案小练习` / `关掉答案小练习`).
 - It has one visual, formula, code, business, or project transfer prompt.
 - It names one confusion to repair next.
 
@@ -62,7 +62,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For correctness checks, it labels status as `confirmed correct`, `likely correct but needs source/spec confirmation`, `incorrect or risky`, or `cannot verify from rendered artifact alone`.
 - For statistical assignments, it checks data type, test selection, hypotheses, one-sided vs two-sided logic, p-value comparison, conclusion in context, and association vs causation wording.
 - After finishing, it creates a `Reverse Card`.
-- After AI feedback, it includes `My fix after feedback` and a tiny `关答案小练习`.
+- After AI feedback, it includes `My fix after feedback` and a tiny ownership check (`关答案小练习` / `关掉答案小练习`).
 - It includes an interview-safe explanation of what the user owned and validated.
 
 ## Weekly Review Check
@@ -107,6 +107,18 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - If too many concepts are due, it reschedules the rest instead of creating a giant catch-up list.
 - If no concepts are due, it says so and optionally names the next upcoming review date.
 
+## Review Completion Check
+
+- It does not guess review quality when the learner only says `复习好了` or `review_done`.
+- If retrieval evidence is already available, it updates status from that evidence without asking another unnecessary question.
+- If quality is unclear, it asks one lightweight status question and then updates `course-progress.md`.
+- If the learner does not want to break status down, it defaults to `improving` and schedules the next practical retrieval.
+
+## Maintenance Check
+
+- Windows validation examples stay UTF-8-safe, such as `PYTHONUTF8=1` or `$env:PYTHONUTF8='1'`.
+- PDF extraction and rendering examples include PowerShell-safe invocation when the workflow mentions Windows, OneDrive, or Chinese path segments.
+
 ## Low-Energy Check
 
 - It reduces scope immediately.
@@ -148,4 +160,4 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It hides uncertainty or makes the assignment feel solved before the user owns it.
 - It gives smooth claims about papers, formulas, statistics, assignment requirements, or model performance without evidence or uncertainty.
 - It gives AI feedback but never asks the learner to produce `My fix after feedback`.
-- It completes an after-class or assignment flow without a `关答案小练习`.
+- It completes an after-class or assignment flow without an ownership check (`关答案小练习` / `关掉答案小练习`).

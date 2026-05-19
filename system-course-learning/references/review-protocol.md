@@ -56,11 +56,15 @@ Simple English:
 -
 ```
 
-`关答案小练习` means: after reading the feedback, temporarily look away from the answer and do one tiny transfer task to check independent understanding. It is not anti-AI; it is an ownership check.
+`关答案小练习` is also called `关掉答案小练习` or `ownership check`: after reading the feedback, temporarily look away from the answer and do one tiny transfer task to check independent understanding. It is not anti-AI; it is an ownership check.
 
 ## Completion
 
-When the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, ask them to mark each reviewed concept as `shaky`, `improving`, or `solid` before updating `course-progress.md`. If quality is unclear and the learner does not want to break it down, default to `improving`.
+When the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, update `course-progress.md` from the best available evidence:
+
+- If the learner's retrieval answer or recent feedback already shows quality, set each concept to `shaky`, `improving`, or `solid` without asking another status question.
+- If the learner only says the completion cue and quality is unclear, ask one lightweight status question before updating.
+- If the learner does not want to break it down, default to `improving` and schedule the next practical retrieval.
 
 End reminders with:
 

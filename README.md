@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.7 Daily Guided Review**
+Current version: **v1.8 Skill Release Hygiene**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -25,6 +25,19 @@ The skill is optimized for:
 - real iteration through `real-use-log.md`
 
 ## What's New
+
+### v1.8: Skill Release Hygiene
+
+v1.8 cleans up the skill release surface after real-use auditing. It keeps the learning workflow stable while making installed-skill behavior, repo documentation, review completion updates, and Windows maintenance instructions agree.
+
+v1.8 added:
+
+- synced the installed local skill back into the repository source package
+- repaired template and quality-check wording drift around lecture completion, review completion, and ownership checks
+- clarified that `course-progress.md` means the project-level `System Course Learning Workflow/course-progress.md` unless another target is specified
+- added a compact template index and low-energy fallback usage guidance
+- added Windows-safe PowerShell examples and UTF-8 validation guidance for skill maintenance
+- added compact research-foundation mapping inside the packaged skill references
 
 ### v1.7: Daily Guided Review
 
@@ -242,7 +255,7 @@ Recommended daily flow:
 4. Before assignment: create an `Assignment Concept Map` or `Project Reading Note`.
 5. After assignment: create a `Reverse Card` and `Mistake / Confusion Diagnosis`.
 6. After a long learning session: say `学完了` so Codex updates `course-progress.md` and writes the next retrieval dates.
-7. After a review session: say `复习好了` so Codex asks for concept status and reschedules.
+7. After a review session: say `复习好了` so Codex updates from retrieval evidence when available, or asks one lightweight status question if quality is unclear.
 8. Weekly: use `做 weekly review` to triage 5-10 due, shaky, or high-value concepts instead of rereading all slides.
 9. Log workflow friction in `real-use-log.md`; do not use it as the course-progress file.
 
