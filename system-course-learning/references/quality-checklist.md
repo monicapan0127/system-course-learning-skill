@@ -101,11 +101,16 @@ Use this checklist to judge whether a System Course Learning output is actually 
 
 - A daily review reminder shows 1-2 concepts by default.
 - It prioritizes overdue, due today, shaky/restudy, high-value, first retrieval, then second retrieval.
+- It preserves Review Schedule order when due date, status, priority, and stage tie.
+- Each card shows `来源 / Source`, a short recall cue, and stage/due date so retrieval is cued without becoming a lecture recap.
 - It gives guided retrieval cards with an answer frame and key English terms, not long explanations or lecture summaries.
+- It does not provide the model answer before the learner attempts retrieval.
+- It does not judge mastery from the reminder alone.
 - It explicitly allows Chinese or mixed Chinese-English recall and asks for one `Simple English` attempt.
 - It ends with the short completion cue: `复习完后回复：复习好了` or `review_done`.
-- If too many concepts are due, it reschedules the rest instead of creating a giant catch-up list.
+- If too many concepts are due, it keeps the rest scheduled and names the next highest due item instead of creating a giant catch-up list.
 - If no concepts are due, it says so and optionally names the next upcoming review date.
+- If a concept bundles more than 4 subtopics, it either shows today's sub-focus or splits future cards instead of treating one repaired subpart as whole-concept mastery.
 
 ## Review Completion Check
 
@@ -113,6 +118,18 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - If retrieval evidence is already available, it updates status from that evidence without asking another unnecessary question.
 - If quality is unclear, it asks one lightweight status question and then updates `course-progress.md`.
 - If the learner does not want to break status down, it defaults to `improving` and schedules the next practical retrieval.
+- If AI supplied a transfer example during feedback, the learner gets one nearby example prompt unless low-energy.
+- Durable review notes are clean artifacts, not raw automation transcripts.
+
+## Continuity / Recovery Check
+
+- It leaves a `Continuity Checkpoint` before likely token, permission, tool, or context interruptions in long learning or maintenance-adjacent workflows.
+- The checkpoint states current mode, completed work, unfinished work, files/artifacts updated, files/artifacts not touched, validation done, next exact action, and risk/uncertainty.
+- If the user sounds confused about workflow state, file locations, review state, or next step, it pauses tool actions and explains the state map in plain language before continuing.
+- It separates chat-only outputs, project-level private files, and reusable skill-package files.
+- It does not save private course progress inside `system-course-learning/`.
+- At the end of a complete lecture, review, assignment-review, or long learning flow, it reports `Final Learning State` with learned, still shaky, saved/not saved, next review, and next tiny action.
+- If terminal output appears mojibake, it verifies actual UTF-8 file content before editing and does not rewrite working Chinese text based only on display corruption.
 
 ## Maintenance Check
 

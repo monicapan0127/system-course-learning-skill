@@ -7,3 +7,6 @@ venv/
 *.pyc
 .tmp-visual-test/
 course-progress.md
+system-course-learning-maintainer/
+codex-*.png
+course-review-reminder-setup.md
