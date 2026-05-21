@@ -13,7 +13,7 @@ Use this skill to convert course and project input into the chains:
 Course -> Concept -> Assignment -> Project -> Interview
 Course -> Concept -> Retrieval -> AI Feedback -> Assignment -> Reverse Card -> Spaced Review -> Project/Interview
 Instruction -> Task Map -> Data Map -> Analysis Plan -> Deliverable -> Portfolio
-Course -> Concept -> Review Schedule -> Reminder -> Retrieval -> Status Update
+Course -> Concept -> Review Schedule -> Reminder -> Retrieval -> Diagnostic Feedback -> Learner Repair -> Evidence-Based Status Update
 ```
 
 Default to bilingual learning: use concise Chinese to make the concept understandable, but keep the output spine in English. Technical terms, reusable answers, assignment phrasing, README bullets, and interview phrasing should appear in English early, not only at the end.
@@ -137,10 +137,45 @@ Interviews test it because...
 At the start of each new learning task, briefly orient the user before doing the work:
 
 - Say what this skill can help with in 1-2 short sentences only when it is genuinely useful. Do not recite the whole capability list during a live learning task.
-- Declare the current mode, such as `Pre-class mode`, `Lecture Completion Wrap-up mode`, `Course Progress Handoff mode`, `Review Completion Update mode`, `After-class mode`, `Assignment Concept Map mode`, `Project Intake mode`, `Weekly Review mode`, `Review Reminder mode`, or `Low-energy recovery mode`.
+- Declare the current mode, such as `Pre-class mode`, `Lecture Completion Wrap-up mode`, `Course Progress Handoff mode`, `Review Reminder mode`, `Learner Answer Feedback mode`, `Review Completion Update mode`, `After-class mode`, `Assignment Concept Map mode`, `Project Intake mode`, `Weekly Review mode`, or `Low-energy recovery mode`.
 - State the default output destination: chat-only unless the user explicitly asks to save, write, generate a file, or record to a log.
 - Do not create long cards, logs, or files before the user has confirmed that they want a saved artifact.
 - When the user says "继续", "接着", "讲给我听", "我还没学", "预习", or similar live-use phrases, skip the capability overview and continue the learning flow directly.
+
+## Task Boundary And Artifact Map
+
+Use a quick boundary check when the request could be either learning work or skill maintenance:
+
+```text
+Learning task -> teach, review, inspect course artifacts, update project-level progress when appropriate.
+Skill maintenance task -> revise SKILL.md, references/, scripts/, validation, install/sync/release checks through update-skill.
+```
+
+If the user is modifying, validating, syncing, publishing, or releasing this skill itself, treat that as skill maintenance, not a learning task. Switch to `update-skill`; keep only learning-method judgment from this skill and do not apply lecture, review, or course-progress templates.
+
+Artifact Map:
+- Chat-only: live explanation, tiny Session State, Today's vocab, temporary retrieval prompts.
+- Project-level private files: `course-progress.md`, `lecture-review-YYYY-MM-DD-[topic].md`, `session-review-YYYY-MM-DD-[topic].md`.
+- Project-level automation setup notes: `course-review-reminder-setup.md` when the Codex UI automation must be created or verified manually.
+- Reusable skill package: `SKILL.md`, `references/`, `scripts/`, `agents/`, and reusable calibration examples.
+- Do not mix: private course progress, personal lecture history, or project-specific review queues should not be saved inside the reusable skill package.
+
+When a learning run exposes skill or automation failure, keep the records separate: update `course-progress.md` only for learner state, and record the system failure or rule change in `real-use-log.md`.
+
+For review automation, keep these states separate:
+- Review protocol exists and the prompt shape is correct.
+- Local automation artifacts exist, such as `.codex/automations/course-review-reminder/automation.toml` or `memory.md`.
+- Codex UI automation is registered, visible, scheduled, and using the intended model/reasoning/workspace.
+- The automation is bound to the intended project/worktree.
+- Each scheduled run either creates a separate project conversation/page, or this is explicitly marked unsupported/unverified.
+- Prompt-level standalone behavior is only context guidance; it does not prove the UI will create a new project page per run.
+- Actual run evidence shows the automation produced only the daily reminder card and did not update learner files.
+
+If the user shows an empty Codex Automations page, asks why the automation is missing, or asks whether it will open a new thread/page, switch to skill/automation maintenance state. Do not continue as if the scheduled review is active. State plainly that local files are not proof of Codex UI registration, and that `standalone prompt` is not proof of a new visible project conversation/page. Then create or update the setup checklist if needed.
+
+If the user sounds confused about workflow state, file locations, review status, artifact ownership, or the next step, pause tool actions and draw a plain-language map before continuing. Name where we are, what has happened, what has not happened, and the next exact action.
+
+If terminal output appears mojibake, verify the actual UTF-8 file content before editing. Do not rewrite working Chinese text based only on terminal display; treat display corruption and file corruption as separate evidence questions.
 
 ## Session Continuity
 
@@ -156,6 +191,9 @@ Known vocabulary gaps: enough traffic, rollout
 ```
 
 When the user says "continue", use this state to resume the previous mode, page range, chunk size, vocabulary gaps, and output style. If exact page state is uncertain, infer the most likely next tiny chunk and say the assumption briefly.
+When a long learning, review, assignment, or maintenance-adjacent workflow may be interrupted by token limits, permissions, tool failures, or a context reset, leave a compact `Continuity Checkpoint` before stopping. Use it to make recovery obvious: what is done, what is not done, which files changed, validation status, the next exact action, and any risk or uncertainty.
+
+At the end of a complete lecture, review, assignment-review, or long learning flow, include `Final Learning State` in the final response. Keep it short: learned, still shaky, saved/not saved, next review, and next tiny action.
 
 Maintain a small chat-only `Today's vocab` bank during bilingual pre-class when terms are blocking comprehension. Keep it to 5-8 useful terms, prefer course/current-slide vocabulary over generic dictionary entries, and prune low-value words. Format:
 
@@ -194,10 +232,20 @@ If user says 学完了 / 学完啦 / lecture complete / 终于学完 / 有什么
   If the completed session was a full lecture or dense long walkthrough, optionally create a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`; do not call this Weekly Review unless the user asks for weekly review.
   If the user explicitly asks for spaced review, weekly planning, or "做 weekly review", use Weekly Review mode instead.
 
-If user says 复习好了 / 复习结束 / 复习完成 / 复习完了 / review_done:
+If the learner answers a daily review card or retrieval prompt:
+  Use Learner Answer Feedback mode.
+  Diagnose the actual answer before updating any file.
+  Include: 对的地方, 还差一点的地方, 完整参考答案, Simple English, 你自己再改一句, 关答案小练习, 建议状态, and 下一次复习建议.
+  Do not give only fragmentary corrections after the learner has attempted retrieval.
+  Do not mark `solid` just because the learner answered a lot. If there is an important concept error, default to `improving` or `shaky` until the learner repairs it.
+
+If user says 复习完毕 / 复习好了 / 复习结束 / 复习完成 / 复习完了 / review_done:
   Use Review Completion Update mode.
-  Update due concepts in `course-progress.md`: mark Last reviewed, update Status, advance Stage, and schedule the next retrieval.
-  If retrieval quality is unclear, ask one lightweight status question before updating; do not force a long quiz.
+  Treat the cue as permission to close the review round from evidence, not as proof of mastery.
+  If there is no learner answer evidence, do not update yet; ask for one very short closed-book answer first.
+  If the learner answered with important errors and has not repaired them, update to `improving` or `shaky`, not `solid`.
+  Use `solid` only when the answer is accurate enough to reuse or the learner repaired the important mistake after feedback.
+  If retrieval quality is unclear or the learner does not want to break it down, default to `improving` and schedule the next practical retrieval.
 
 If user says 做 weekly review / 周复盘 / 本周复习:
   Use Weekly Review mode as triage.
@@ -208,7 +256,7 @@ If a lecture is already marked completed in `course-progress.md` but has no Acti
   Use Completed Lecture Backfill mode.
   Do not mark the lecture incomplete, do not force a full relearn, and do not invent learner-specific shaky points.
   Extract 3-8 key concepts from the lecture file, prior conversation, or course title; mark understanding as `unknown` and retrieval status as `diagnostic due`.
-  Schedule diagnostic retrieval prompts first. After the learner says `复习好了`, update from retrieval evidence when available; if quality is unclear, ask one lightweight status question before updating.
+  Schedule diagnostic retrieval prompts first. After the learner says `复习完毕`, `复习好了`, or `review_done`, update from retrieval evidence when available; if quality is unclear, ask one lightweight status question before updating.
 
 If user asks for review after class or says they already learned it:
   Use retrieval-first mode.
@@ -220,7 +268,7 @@ Pre-class mode overrides retrieval-first rules. Retrieval-first is for review, d
 
 Default to producing learning outputs in the conversation. Only modify repository files when the user explicitly asks to save, write, generate a file, update a skill/reference/template, or record to `real-use-log.md`.
 
-Exception: when the user says `学完了`, `学完啦`, `终于学完`, or `收尾` after a learning session, treat that as permission to create or update `course-progress.md` and, when useful, a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`. When the user says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, treat that as permission to update the Review Schedule in `course-progress.md`.
+Exception: when the user says `学完了`, `学完啦`, `终于学完`, or `收尾` after a learning session, treat that as permission to create or update `course-progress.md` and, when useful, a dated `lecture-review-YYYY-MM-DD-[topic].md` or `session-review-YYYY-MM-DD-[topic].md`. When the user says `复习完毕`, `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, treat that as permission to run an evidence-based Review Completion Update. The cue does not by itself prove mastery and must not automatically mark a concept `solid`.
 
 Keep personal progress data outside the reusable skill package by default. The standard project-level target is `System Course Learning Workflow/course-progress.md`; do not store the learner's private progress inside `system-course-learning/`.
 
@@ -569,9 +617,12 @@ Choose the smallest workflow that matches the user's current task:
 - **After class**: use a conversation-first flow by default: learner closed-book attempt -> AI diagnostic feedback -> learner's own fix -> repair only the biggest holes -> 关答案小练习 -> English bridge -> optional final `After-class Lecture Card`. Only create a complete saved card when the user asks for or confirms it.
 - **Lecture Completion Wrap-up / Course Progress Handoff**: when the learner has completed a full lecture or long multi-turn walkthrough and says `学完了`, `学完啦`, `lecture complete`, `终于学完`, `有什么感想`, `总结一下我学会了什么`, `收尾`, `wrap up`, or similar, produce a useful lecture/session summary instead of restarting the lecture map, reteaching the full lecture, or defaulting to `Weekly Review`. Include what the learner now owns, what is still shaky, 3-8 reusable English sentences from the lecture, one natural DS / Applied AI / career connection if it fits, and one tiny next review action. Then update `course-progress.md` with current state, latest session, active concepts, open loops, and Review Schedule rows. Add at most 3-8 key concepts per session to avoid queue overload. If the user asks `有什么感想`, include a brief human-feeling reflection, but anchor it in learning consolidation. If the user explicitly asks for spaced review or weekly planning, use `Weekly Review` instead.
 - **Review Schedule**: schedule active concepts with a practical spacing pattern: same-day wrap-up, first retrieval in 1-2 days, second retrieval in 5-7 days, and long-term review in 2-3 weeks only for shaky or high-value concepts. Avoid giving every concept the same mechanical interval. If a concept is `solid` twice, move it out of the active queue or into long-term review. If a concept is `shaky` twice, downgrade it to a targeted restudy item instead of only testing it again.
+- **Daily Review Source Cue / scientific guardrail**: every reminder card must carry over `Concept`, `Source`, `Stage`, `Due date`, and `Retrieval prompt` from `course-progress.md`, then display `来源 / Source`, a short `记忆线索 / Recall cue`, and stage/due date. This lowers irrelevant search load while preserving retrieval practice: give context, not the answer. The `Simple English` field is an attempt prompt, not a model answer. If more items are due, show only the highest-priority 1-2 cards and name the next highest due item with its source. For concepts bundling more than 4 subtopics, show today's sub-focus or split future cards; do not infer whole-concept mastery from one repaired subpart. Reminder stage does not update learner/course progress files, though separate automation run logging may happen.
 - **Completed Lecture Backfill**: when completed lectures predate `course-progress.md` or lack key concepts, keep the lecture status as completed and create a diagnostic retrieval seed. Extract 3-8 concepts, set understanding to `unknown`, retrieval status to `diagnostic due`, and schedule a first diagnostic retrieval. Do not claim the learner is shaky until the diagnostic retrieval shows it. This is for historical lectures, not a normal new-session flow.
-- **Review Reminder**: when checking due reviews manually or through automation, read `course-progress.md`, select concepts where `Due date <= today` and status is not solid/done, and output 1-2 guided retrieval cards by default. Prioritize overdue, due today, shaky/restudy, high-value, first retrieval, then second retrieval. Each card should include `你要覆盖哪几点`, `Key English terms`, permission to answer in Chinese or mixed Chinese-English, and one `Simple English` attempt. Do not give the full correct answer before the learner attempts retrieval. End with `复习完后回复：复习好了` or `review_done`.
-- **Review Completion Update**: when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, update `course-progress.md` by marking due concepts reviewed, recording `Last reviewed`, setting status to `shaky`, `improving`, or `solid`, and scheduling the next retrieval. If quality is unknown, ask one lightweight status question before updating.
+- **Review Reminder**: when checking due reviews manually or through automation, read `course-progress.md`, select concepts where `Due date <= today` and status is not solid/done, and output 1-2 guided retrieval cards by default. Prioritize overdue, due today, shaky/restudy, high-value, first retrieval, then second retrieval. Each card should include `你要覆盖哪几点`, `Key English terms`, permission to answer in Chinese or mixed Chinese-English, and one `Simple English` attempt. Do not give the full correct answer before the learner attempts retrieval. Do not update files or judge mastery from the reminder alone. End with `复习完成后回复：复习完毕` and `Backup trigger: review_done`. If the task is automation setup, UI registration, project binding, model choice, schedule, or per-run project page behavior, switch out of Review Reminder mode and treat it as skill/automation maintenance; do not claim the reminder is scheduled until Codex UI registration or `automation_update` evidence confirms it.
+- **Learner Answer Feedback**: when the learner answers a review card, diagnose the answer and give complete repair material before any progress update. Include `对的地方`, `还差一点的地方`, `完整参考答案`, `Simple English`, `你自己再改一句`, `关答案小练习`, `建议状态`, and `下一次复习建议`. If there is a key concept error, default to `improving` or `shaky` unless the learner repairs it.
+- **Review Completion Update**: when the learner says `复习完毕`, `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, update `course-progress.md` from evidence by marking due concepts reviewed, recording `Last reviewed`, setting status, and scheduling the next retrieval. If there is no answer evidence, ask for a short closed-book answer before updating. If quality is unclear, default to `improving` and schedule the next practical retrieval. Use `solid` only when the answer is accurate or repaired after feedback.
+- **Transfer repair and clean review artifact**: after feedback gives an example, ask the learner for one nearby example unless they are low-energy or explicitly stopping. If the review will be saved to Notion or another durable note, compress the run into `Review goal -> learner answer -> diagnosis -> corrected answer -> learner repair -> status update -> next review` instead of saving the raw automation transcript.
 - **Dense multi-session lecture**: if one lecture contains several large topics, or a nominal 2-hour lecture takes half a day or more to digest, label it `Dense multi-session lecture`. Split it into `Structure map`, `Active recall`, `Weak-point repair`, `60-second recap`, and `Next spaced review`; do not imply the user must master every slide in one pass. End each session with `owned`, `not owned`, and `next retrieval` instead of only marking the lecture as watched.
 - **Assignment/project intake**: classify the input as practice homework, mini assignment, portfolio project, or existing notebook/code template; create a `Project Reading Note` before solving or coding.
 - **Assignment before solving**: create an `Assignment Concept Map` or `Project Intake Map` before giving any solution path. Include one small answer-hidden first step the learner can do before reading a solution.

@@ -7,11 +7,14 @@ Use this file as a compact evidence map when revising the skill. Keep claims mod
 | Skill behavior | Evidence basis | How to apply it |
 | --- | --- | --- |
 | Retrieval-first review | Practice testing / test-enhanced learning | In after-class review, weekly review, and review reminders, ask for a small retrieval attempt before giving the full answer. |
+| Source-cued retrieval cards | Practice testing plus cognitive load management | Show the lecture/source and a short recall cue so the learner can search memory in the right context without receiving the answer. |
 | Spaced review | Distributed practice | Schedule active concepts across short and medium intervals instead of rereading everything at once. |
 | Small pre-class chunks | Cognitive load theory | Explain 1-3 pages, one dense visual, or one hard concept at a time before asking the learner to perform. |
 | Visual inspection before chart claims | Multimedia learning and split-attention risks | Inspect diagram, chart, formula, screenshot, or table pages before explaining claims that depend on visual details. |
 | 60-second self-explain | Self-explanation research | Use short sentence starters or partial rewrites after teaching, not as a quiz-first barrier. |
 | Diagnostic feedback | Feedback research | Tell the learner what is correct, what is missing, why it matters, and the next tiny fix. |
+| Transfer repair after examples | Self-explanation and transfer practice | When AI supplies an example, ask the learner for one nearby example so feedback becomes owned knowledge rather than passive reading. |
+| Clean review artifact | Cognitive load and durable handoff design | Save the learning signal, not the whole automation transcript: goal, learner answer, diagnosis, correction, repair, status, and next review. |
 | Bilingual ladder | Local design hypothesis informed by cognitive load and language scaffolding | Use concise Chinese for understanding and English for reusable technical output; do not present this as a standalone proven intervention. |
 | Career bridge | Local transfer design | Connect concepts to Applied AI, DS, ML, Data Engineering, or interviews only when the link is natural and specific. |
 
