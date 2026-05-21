@@ -21,9 +21,49 @@ Default style:
 - Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
 - After-class and ownership: `Post-class Retrieval Card`, `AI Socratic Feedback`, `Mistake / Confusion Diagnosis`, `After-class Lecture Card`.
 - Assignment and project work: `Assignment Concept Map`, `Project Reading Note`, `Notebook / Code Intake`, `Rendered HTML Intake`, `Completed Assignment Review`, `Correctness Check Map`, `After-assignment Reverse Card`.
-- Progress and review: `Course Progress`, `Lecture Completion Summary`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Review Completion Update`, `Weekly Review Triage`.
+- Progress and review: `Artifact Map`, `Continuity Checkpoint`, `Final Learning State`, `Course Progress`, `Lecture Completion Summary`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Learner Answer Feedback`, `Review Completion Update`, `Weekly Review Triage`.
 - Low-energy recovery: `5-minute recovery`, `Collapsed week recovery`, `Project overwhelmed mode`.
 
+## Artifact Map
+
+Use this when the user may be unsure whether an output belongs in chat, the project workflow, or the reusable skill package.
+
+```text
+Artifact Map:
+- Chat-only: live explanation, tiny Session State, Today's vocab, temporary retrieval prompts.
+- Project-level private files: course-progress.md, lecture-review-YYYY-MM-DD-[topic].md, session-review-YYYY-MM-DD-[topic].md.
+- Reusable skill package: SKILL.md, references/, scripts/, agents/, reusable examples.
+- Do not mix: private course progress should not be saved inside the reusable skill package.
+```
+
+## Continuity Checkpoint
+
+Use this before a likely interruption, after a permissions/tool blocker, or when the user is losing track of a long learning or maintenance-adjacent workflow.
+
+```text
+Continuity Checkpoint:
+- Current mode:
+- Completed:
+- Not completed:
+- Files/artifacts updated:
+- Files/artifacts not touched:
+- Validation done:
+- Next exact action:
+- Risk / uncertainty:
+```
+
+## Final Learning State
+
+Use this at the end of a complete lecture, review, assignment-review, or long learning flow. Keep it compact and reassuring.
+
+```text
+Final Learning State:
+- Learned:
+- Still shaky:
+- Saved / not saved:
+- Next review:
+- Next tiny action:
+```
 ## Pre-class Navigation Map
 
 ```text
@@ -59,7 +99,6 @@ Default style:
 3.
 
 ### 6. 可能连接到
-- Assignment:
 - Project:
 - Data Engineering hook:
 - Interview:
@@ -346,7 +385,6 @@ Use this when the user sounds overwhelmed, stuck, upset, or says the previous ou
 ```text
 先稳住:
 - 这部分确实抽象，我们先只吃一小口。
-
 ## Page X: [topic]
 
 This page is really saying:
@@ -877,49 +915,87 @@ Use this when a lecture is already completed but `course-progress.md` has no Act
 ### Rule
 - Do not mark the completed lecture incomplete.
 - Do not claim learner-specific shaky points until after the diagnostic retrieval.
-- After the learner says `复习好了` or `review_done`, update from retrieval evidence when available. If quality is unclear, ask one lightweight status question before updating; if the learner does not want to break status down, default to `improving`.
+- After the learner says `复习完毕`, `复习好了`, or `review_done`, update from retrieval evidence when available. If quality is unclear, ask one lightweight status question before updating; if the learner does not want to break status down, default to `improving`.
 ```
 
 ## Review Reminder Output
 
-Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions.
+Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions. Do not update files, do not judge mastery, and do not give the full answer before the learner attempts retrieval.
 
 ```text
 今天复习 [N] 个概念：
 
 1. [Concept]
-- Source:
-- Status:
-- 你要覆盖哪几点:
+- 来源 / Source:
+- 记忆线索 / Recall cue:
+- Stage / Due date:
+- Today's sub-focus, if the concept is large:
+- 你要覆盖这几个点：
   -
 - Key English terms:
   -
-- 可以用中文或中英混合回答。先不要追求英文完美，重点是把逻辑说清楚。
+- 你可以用中文或中英混合回答。先不用追求英文完美，重点是把逻辑说清楚。
 - 最后试写一句 Simple English:
-  -
+  - Try one sentence yourself. Do not read a model answer first.
 
 2. [Concept]
-- Source:
-- Status:
-- 你要覆盖哪几点:
+- 来源 / Source:
+- 记忆线索 / Recall cue:
+- Stage / Due date:
+- Today's sub-focus, if the concept is large:
+- 你要覆盖这几个点：
   -
 - Key English terms:
   -
-- 可以用中文或中英混合回答。先不要追求英文完美，重点是把逻辑说清楚。
+- 你可以用中文或中英混合回答。先不用追求英文完美，重点是把逻辑说清楚。
 - 最后试写一句 Simple English:
-  -
+  - Try one sentence yourself. Do not read a model answer first.
 
 If there are too many due items:
 - Only show the highest-priority 1-2 concepts.
-- Say the rest will remain scheduled / be rescheduled.
+- Say the rest remain scheduled.
+- Name the next highest due item with Source and due date.
 
-复习完后回复：复习好了
+复习完成后回复：复习完毕
 Backup trigger: review_done
+```
+
+## Learner Answer Feedback
+
+Use this after the learner answers a review card. This is a diagnostic and teaching repair stage, not a file update stage.
+
+```text
+对的地方:
+-
+
+还差一点的地方:
+-
+
+完整参考答案:
+-
+
+Simple English:
+-
+
+你自己再改一句:
+- 不看上面的答案，把最关键的一处修正用自己的话重说一遍。
+
+关答案小练习:
+- 暂时不看答案，完成一个很小的迁移任务。
+- If AI gave a transfer example, the learner creates one nearby example unless low-energy.
+
+建议状态:
+- shaky / improving / solid
+
+下一次复习建议:
+-
 ```
 
 ## Review Completion Update
 
-Use this when the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
+Use this when the learner says `复习完毕`, `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
+
+`复习完毕` means close the review round from evidence. It does not automatically mean `solid`.
 
 ```text
 ## Review Completion Update
@@ -930,7 +1006,10 @@ Reviewed:
 | | | shaky / improving / solid | YYYY-MM-DD | second retrieval / long-term review / restudy / done | YYYY-MM-DD |
 
 If quality is unclear:
-- Ask one lightweight status question before updating.
+- Ask one lightweight status question before updating, or default to `improving` if the learner does not want to break it down.
+
+If answer evidence shows important errors:
+- Use `shaky` or `improving`; do not mark `solid` unless the learner repaired the issue after feedback.
 
 Next:
 - One tiny follow-up:

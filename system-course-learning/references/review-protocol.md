@@ -1,79 +1,149 @@
 # Daily Guided Review Protocol
 
-This protocol keeps daily review short, bilingual, and scientifically useful. The goal is guided retrieval, not blind guessing and not passive rereading.
-
-## Daily Selection
-
-- Default load: 1-2 concepts per day.
-- Priority: overdue > due today > shaky/restudy > high priority > first diagnostic retrieval > second retrieval.
-- If too many concepts are due, show only 2 and leave the rest scheduled or reschedule them.
-- If no concept is due but `Current State` has `Still shaky` or `Next tiny action`, give exactly 1 micro-review from that item.
-- If nothing is due or shaky, say no review is due and name the next upcoming date if useful.
-
-## Guided Review Card
-
-Use this shape for each selected concept:
+This protocol keeps daily review short, bilingual, and useful for real learning. The goal is not blind guessing, passive rereading, or fast check-off. The goal is:
 
 ```text
+Daily Reminder Card -> learner retrieval -> diagnostic feedback -> complete reference answer -> learner repair -> evidence-based progress update
+```
+
+## Stage 1: Daily Reminder Card
+
+Use this stage for scheduled automation and manual daily review checks.
+
+Rules:
+- Read `course-progress.md` as the source of truth.
+- Select 1-2 concepts where `Due date <= today` and status is not `solid` or `done`.
+- When selecting a row, carry over `Concept`, `Source`, `Stage`, `Due date`, `Status`, `Priority`, and `Retrieval prompt`; display only the learner-useful fields.
+- Priority: overdue > due today > shaky/restudy > high priority > diagnostic retrieval > second retrieval.
+- When due date, status, priority, and stage tie, preserve the original `Review Schedule` order.
+- If too many concepts are due, show only 1-2 and say the rest remain scheduled.
+- If more due items exist, name the next highest-priority remaining item with its `Source`; do not list the whole backlog.
+- Do not update learner/course progress files during the reminder stage. Automation memory bookkeeping may happen only as separate run logging.
+- Do not summarize lectures.
+- Do not give the full answer before the learner attempts retrieval.
+- Do not judge mastery from the reminder alone; `shaky`, `improving`, and `solid` require learner-answer evidence.
+- Every card must include a short source cue, such as `来源 / Source: AB Testing`, and a short recall cue when useful.
+- If a concept bundles more than 4 subtopics, show a `Today's sub-focus` line or split it into future cards instead of treating the whole bundle as one mastery unit.
+- The `Simple English` line must be an attempt prompt, not a model answer.
+- If no concept is due, say no review is due and name the next upcoming due date if visible.
+
+Use this shape:
+
+```text
+今天复习 [N] 个概念：
+
 [Concept]
 
-你要覆盖哪几点:
+来源 / Source:
+记忆线索 / Recall cue:
+Stage / Due date:
+Today's sub-focus, if the concept is large:
+
+你要覆盖这几个点：
+- ...
 - ...
 - ...
 
 Key English terms:
 - ...
-
-你可以用中文或中英混合回答。先不要追求英文完美，重点是把逻辑说清楚。
-
-最后试写一句 Simple English:
 - ...
+
+你可以用中文或中英混合回答。先不用追求英文完美，重点是把逻辑说清楚。
+最后试写一句 Simple English:
+- Try one sentence yourself. Do not read a model answer first.
+
+If more items are due:
+- Remaining due items stay scheduled.
+- Next highest due item: [Concept], Source: [Source], Due date: [YYYY-MM-DD].
+
+复习完成后回复：复习完毕
+Backup trigger: review_done
 ```
 
-Do not give the full correct answer before the learner attempts retrieval.
+## Stage 2: Learner Answer Feedback
 
-## Feedback After The Learner Answers
+Use this stage after the learner has answered a review prompt. This is not the same as completion update.
 
-Use natural feedback language:
+Rules:
+- Diagnose the learner's actual answer before updating any file.
+- Give a complete reference answer after the learner attempts retrieval.
+- Do not give only fragmentary corrections.
+- Do not mark a concept `solid` just because the learner answered a lot.
+- If the learner has a key concept error, default to `improving` or `shaky` until they repair it.
+- If AI gives a transfer example, ask the learner for one nearby example unless the learner is low-energy or explicitly wants to stop.
+- For large concepts, record which subparts were repaired and which subparts still need retrieval.
+- Keep feedback concise, but make it complete enough to reuse for future review.
+
+Use this shape:
 
 ```text
 对的地方:
--
+- ...
 
 还差一点的地方:
--
+- ...
 
-可以这样理解:
--
+完整参考答案:
+- ...
 
 Simple English:
--
+- ...
 
 你自己再改一句:
--
+- 不看上面的答案，把最关键的一处修正用自己的话重说一遍。
 
 关答案小练习:
--
+- 暂时不看答案，完成一个很小的迁移任务。
+
+建议状态:
+- shaky / improving / solid
+
+下一次复习建议:
+- ...
 ```
 
-`关答案小练习` is also called `关掉答案小练习` or `ownership check`: after reading the feedback, temporarily look away from the answer and do one tiny transfer task to check independent understanding. It is not anti-AI; it is an ownership check.
+`关答案小练习` is an ownership check: after reading feedback, the learner briefly looks away from the answer and does one tiny transfer task to check independent understanding.
 
-## Completion
+## Stage 3: Review Completion Update
 
-When the learner says `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`, update `course-progress.md` from the best available evidence:
+Use this stage only when the learner says `复习完毕`, `复习好了`, `复习结束`, `复习完成`, `复习完了`, or `review_done`.
 
-- If the learner's retrieval answer or recent feedback already shows quality, set each concept to `shaky`, `improving`, or `solid` without asking another status question.
-- If the learner only says the completion cue and quality is unclear, ask one lightweight status question before updating.
-- If the learner does not want to break it down, default to `improving` and schedule the next practical retrieval.
-
-End reminders with:
+Important meaning:
 
 ```text
-复习完后回复：复习好了
+复习完毕 = please close this review round and update progress honestly from evidence.
+复习完毕 != automatically mark the concept solid.
 ```
 
-Backup English trigger:
+Rules:
+- If there is no learner answer evidence, do not update yet. Ask for one very short closed-book answer first.
+- If the learner answered but has important errors, give or use diagnostic feedback first, then default to `improving` or `shaky`.
+- If the learner repaired the answer after feedback, `solid` may be used.
+- For bundled concepts, do not mark the whole concept `solid` from one repaired subpart; either split the card or record a remaining sub-risk.
+- If the learner does not want to break status down, default to `improving` and schedule the next practical retrieval.
+- Record `Last reviewed`, update `Status`, advance `Stage`, and schedule the next due date only after the evidence check.
 
-```text
-review_done
-```
+Status guide:
+- `shaky`: key mechanism, definition, data type, formula, or use case is still wrong or missing.
+- `improving`: main idea is present, but at least one important correction was needed.
+- `solid`: the answer is accurate enough to reuse, or the learner successfully repaired the important mistakes after feedback.
+- `done`: the concept is stable across repeated reviews and no longer needs active scheduling.
+
+## Automation Model And Thread Guidance
+
+For `Course Review Reminder`, use a strong model by default:
+- Recommended: `gpt-5.5` with `medium` reasoning.
+- Acceptable for reminder-only generation: `gpt-5.4` with enough reasoning.
+- Do not use Mini models for learner-answer diagnosis, status updates, or skill maintenance.
+
+Scheduled reminders should be standalone fresh-thread runs when the automation system supports it. If thread behavior cannot be configured directly, the prompt must still say the run is standalone and must read only the required files.
+
+Keep artifacts separate:
+- `course-progress.md`: learner progress and review schedule.
+- `real-use-log.md`: skill or automation failures.
+- automation thread: today's review interaction.
+- Clean review artifact: when saving to a durable note system, compress automation transcripts into `Review goal -> learner answer -> diagnosis -> corrected answer -> learner repair -> status update -> next review`.
+
+## Mojibake Safety
+
+If Chinese text displays as mojibake, treat it as a quality failure. Verify whether the file itself is corrupted or only the terminal display is corrupted before copying text into user-facing output. Never use mojibake as a template.

@@ -38,6 +38,7 @@ v1.8 added:
 - added a compact template index and low-energy fallback usage guidance
 - added Windows-safe PowerShell examples and UTF-8 validation guidance for skill maintenance
 - added compact research-foundation mapping inside the packaged skill references
+- patched in continuity and recovery hygiene: task-boundary routing, artifact map, interruption checkpoints, final learning state, and mojibake verification before editing
 
 ### v1.7: Daily Guided Review
 

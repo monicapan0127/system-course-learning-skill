@@ -17,14 +17,14 @@ When the learner is pre-studying, do not wait until the end to introduce English
    - Missing link
    - Misused English term
    - Over-vague explanation
-3. Give a concise corrected Chinese version.
+3. Give a concise corrected Chinese version or a complete reference answer, depending on the review stage.
 4. Give a simple academic English version.
 5. Give an interview-safe English version when the concept is job-relevant.
 6. Ask the learner to retell the answer in their own words.
 
 ## Feedback Shape
 
-Keep feedback short and diagnostic. Prefer this structure:
+Keep feedback short and diagnostic. After a learner has attempted retrieval, include enough reference material for future review; do not leave only fragmentary corrections.
 
 ```text
 对的地方:
@@ -33,7 +33,7 @@ Keep feedback short and diagnostic. Prefer this structure:
 还差一点的地方:
 -
 
-可以这样理解:
+完整参考答案:
 -
 
 Simple English:
@@ -43,10 +43,10 @@ Interview-safe English:
 -
 
 你自己再改一句:
--
+- 不看上面的答案，把最关键的一处修正用自己的话重说一遍。
 
 关答案小练习:
--
+- 暂时不看答案，完成一个很小的迁移任务。
 ```
 
 ## English Levels
