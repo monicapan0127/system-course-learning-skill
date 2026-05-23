@@ -66,13 +66,23 @@ Use this stage after the learner has answered a review prompt. This is not the s
 
 Rules:
 - Diagnose the learner's actual answer before updating any file.
-- Give a complete reference answer after the learner attempts retrieval.
+- Before writing feedback, run an internal Prompt Coverage Check against the original reminder card: list every required retrieval point, source cue, recall cue, and Simple English attempt prompt; mark each item as answered, partially answered, missing, or corrected.
+- Give a complete reference answer after the learner attempts retrieval. The complete reference answer must explicitly cover every required retrieval point and every Simple English prompt from the original card before compressing or summarizing.
+- Preserve the original card order when building the reference answer, especially after the learner says the answer was incomplete or asks whether every prompt was covered.
 - Do not give only fragmentary corrections.
 - Do not mark a concept `solid` just because the learner answered a lot.
 - If the learner has a key concept error, default to `improving` or `shaky` until they repair it.
 - If AI gives a transfer example, ask the learner for one nearby example unless the learner is low-energy or explicitly wants to stop.
 - For large concepts, record which subparts were repaired and which subparts still need retrieval.
-- Keep feedback concise, but make it complete enough to reuse for future review.
+- For product metric questions, supporting metrics must explain their diagnostic mechanism: what changed, where in the funnel or behavior chain the issue appears, and what possible cause it suggests.
+- For statistics or A/B testing questions, answer the exact decision sentence when the card asks for one, such as what to do when p-value is smaller than alpha and why.
+- Keep feedback concise, but make it complete enough to reuse for future review. Concise means no filler; it does not mean skipping required bullets.
+
+If the learner challenges completeness:
+- Acknowledge the gap directly.
+- Reconstruct the original reminder requirements in order.
+- Provide a corrected answer mapped to those requirements.
+- Do not update progress until the corrected feedback is given and the learner has a chance to repair.
 
 Use this shape:
 
