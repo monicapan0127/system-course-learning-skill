@@ -44,8 +44,37 @@ const scale = process.argv[5] ? Number.parseFloat(process.argv[5]) : 1.5;
 if (!fs.existsSync(pdfPath)) throw new Error(`PDF not found: ${pdfPath}`);
 if (!Number.isFinite(scale) || scale <= 0) throw new Error(`Invalid scale: ${process.argv[5]}`);
 
-const { createCanvas } = require("@napi-rs/canvas");
-const pdfjsPath = require.resolve("pdfjs-dist/legacy/build/pdf.mjs");
+let createCanvas;
+try {
+  ({ createCanvas } = require("@napi-rs/canvas"));
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  const cause = error?.cause instanceof Error ? error.cause.message : "";
+  const nativeBindingMissing =
+    message.includes("Cannot find native binding") ||
+    cause.includes("@napi-rs/canvas-win32") ||
+    cause.includes("skia.win32");
+  console.error("Node PDF renderer unavailable.");
+  if (nativeBindingMissing) {
+    console.error("Reason: missing @napi-rs/canvas Windows native binding, such as @napi-rs/canvas-win32-x64-msvc.");
+  } else {
+    console.error(`Reason: cannot load @napi-rs/canvas. ${message}`);
+  }
+  console.error("Fallback: use text-extracted pages, an installed alternate renderer, or request screenshots for visual-dependent pages.");
+  process.exit(3);
+}
+
+let pdfjsPath;
+try {
+  pdfjsPath = require.resolve("pdfjs-dist/legacy/build/pdf.mjs");
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error("Node PDF renderer unavailable.");
+  console.error(`Reason: cannot load pdfjs-dist. ${message}`);
+  console.error("Fallback: use text extraction or request screenshots for visual-dependent pages.");
+  process.exit(3);
+}
+
 const pdfjs = await import(pathToFileURL(pdfjsPath).href);
 
 fs.mkdirSync(outputDir, { recursive: true });

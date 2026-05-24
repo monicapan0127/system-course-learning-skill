@@ -7,6 +7,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Retrieval first: the output asks for or uses the learner's own closed-book attempt before summarizing.
 - Small enough to use: the output focuses on the few concepts that matter for class, assignment, project, or interview.
 - Concept mapped: important tasks are connected to input, method, output, evaluation, and likely mistake.
+- Jargon mapped: domain-specific terms are placed in a system layer and role before they are drilled or translated.
 - AI feedback is diagnostic: it identifies concept errors, logic gaps, missing assumptions, or misinterpretations.
 - Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny ownership check (`关答案小练习` / `关掉答案小练习`).
 - Feedback closes the loop: after AI diagnostic feedback, the learner is prompted for `My fix after feedback`.
@@ -19,6 +20,18 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It avoids a long page-by-page rewrite.
 - For pre-class, it teaches in plain language before checking recall.
 - For pre-class, it does more than paraphrase slide headings or the table of contents.
+- For pre-class, new abstract concepts start with a concrete anchor before formal terminology, formulas, metrics, or frameworks.
+- For pre-class, concrete examples are explicitly faded back into a reusable structure, formula, metric, framework, or `Simple English` sentence.
+- For high-abstraction concepts, it includes a small structure map such as `input -> action/process -> output -> evaluation`.
+- For jargon-dense material, it builds a small domain layer map before turning terms into a glossary.
+- For tool-organized technical decks, it reshuffles the material by stable system role when that would make the learner's mental model clearer.
+- Blocking terms use role-based cards: plain meaning, system layer, problem solved, input/action/output, confused-with boundary, and `Simple English`.
+- Disambiguation checks, including multiple-choice, are low-pressure and used after explanation to repair boundaries between similar terms.
+- Term checks are paired with examples or transfer prompts; they are not treated as proof of full conceptual mastery.
+- Industrial/tooling names are handled as system labels, not ordinary vocabulary: acronyms, vendor services, open-source projects, file formats, protocols, product names, and metaphors are classified only when it reduces confusion.
+- When the learner offers an analogy, the output refines it into a mapping from learner objects/actions to formal system roles, names one limit, and then returns to the formal terms.
+- When jargon fatigue appears, the output pauses new slide progress and compresses the current chunk into one running story, 5-8 blocking terms on the domain map, what not to memorize yet, and one reusable English spine.
+- For research-paper or field-entry requests, it starts with a reading goal and converts sources into domain map updates, jargon roles, evidence, limits, and next practice.
 - For pre-class, confusing structured concepts use a compact clarity table before or alongside prose.
 - For Type I/II error, alpha/beta/power, confusion matrices, metric comparisons, formula components, model tradeoffs, or process stages, it uses a table/matrix unless the concept is truly trivial.
 - Tables are explanatory, not decorative: each table is followed by a short plain-language explanation and `Simple English`.
@@ -157,9 +170,22 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - The pre-class output contains many question marks or question lists that make the learner feel tested instead of guided.
 - The pre-class output asks a check question after the user has said they are overwhelmed, stuck, upset, or not being helped.
 - The pre-class output says a question is important but leaves it unanswered.
+- The pre-class output waits for the learner to say "abstract", "I do not understand", or "no physical object" before grounding a new abstract concept.
+- The pre-class output gives a real-world example but never fades it back into a formal term, formula, metric, framework, or reusable English sentence.
+- The pre-class output jumps directly into KPI, A/B test, regularization, iid, causality, pipeline, orchestration, embedding, or other abstract terms without first giving a concrete anchor when the concept is first introduced.
+- The output treats jargon as a dictionary list instead of placing terms in a domain/system layer.
+- The output keeps following the slide's tool order when the learner needs the material regrouped by system role.
+- The output uses multiple-choice questions as the whole fix for jargon confusion instead of also giving maps, term roles, examples, and feedback.
+- The output overclaims that term-definition quizzes prove conceptual transfer or interview readiness.
+- The output explains overloaded words such as `metric`, `significance`, `bias`, `executor`, or `streaming` without separating ordinary meaning, prior-course meaning, and current-domain meaning.
+- The output treats vendor/tool names such as `Kafka`, `Hudi`, `Glue`, `Composer`, or `Marquez` as if their ordinary English meaning should explain the concept.
+- The output discards a learner-proposed analogy instead of repairing it into a formal mapping with limits.
+- The output keeps advancing slides after repeated term-confusion or distress instead of pausing for a running story and compact term map.
+- The output approaches a research paper by summarizing linearly or listing citations without a reading goal, active questions, figure/table unpacking when relevant, and a workflow-level takeaway.
 - The PDF pre-class turn spends the whole response on tool/extraction issues and gives no usable learning entry point.
 - It explains image-heavy slides from extracted text alone when visual rendering was available.
 - It says visual inspection is needed but never attempts rendering or asks for a specific screenshot.
+- It reports `visual rendering unavailable` without naming a concrete renderer failure when the tool error is available, such as missing `@napi-rs/canvas` or a missing Windows native binding.
 - It teaches a title-only slide as if the visual content were confirmed.
 - It treats a slide title as enough evidence for detailed funnel, dashboard, framework, table, or screenshot content.
 - It adds examples, metrics, product levers, solutions, or frameworks that are not visible on the slide without labeling them as outside-slide extensions.
