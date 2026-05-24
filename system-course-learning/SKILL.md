@@ -46,9 +46,13 @@ For Pre-class teaching, use plain-language walkthrough style rather than table-o
 ```text
 Page X: topic
 This page is really saying...
+Concrete anchor, by default:
+What this thing is:
+Structure map: input -> action/process -> output -> evaluation
 Clarity table, if the concept has categories / tradeoffs / decision cases:
 Plain-language explanation:
 Concrete example:
+Formal term / formula / framework:
 Simple English:
 Interview English, if useful:
 Why it matters for this lecture / assignment / product case:
@@ -56,6 +60,27 @@ Minimum to remember:
 ```
 
 Avoid outputs that only restate headings such as "first concept, then application, then interview". A useful pre-class explanation should make the learner understand the concept without needing to inspect the slide alone.
+
+Use `Grounding-first by default` for new pre-class concepts. Do not wait for the learner to say "abstract", "I do not understand", "no physical object", or similar. The first explanation of any abstract or semi-abstract concept should start with a concrete anchor, then fade into the formal term:
+
+```text
+Concrete anchor -> what this thing is -> structure map -> formal term -> Simple English
+```
+
+This applies beyond product analytics: statistics, ML, ETL, economics, formulas, metrics, causality, architecture, model behavior, and business frameworks should all begin with a small real or toy situation when first introduced. A concrete anchor can be a real-world case, a tiny dataset, a physical analogy, a user action, a pipeline step, a money/decision scenario, or a minimal worked example.
+
+Use `abstractness-sensitive depth` so grounding does not bloat every slide:
+
+```text
+Low abstraction -> one short example or object/action cue.
+Medium abstraction -> concrete anchor + structure map.
+High abstraction -> concrete anchor + structure map + formal term + near/far example if useful.
+Already concrete -> do not force an extra story; name the formal takeaway directly.
+```
+
+Always fade back to the reusable abstraction. Real-world examples are entry points, not substitutes for formal understanding. After grounding the idea, explicitly name the reusable structure, formula, metric, framework, or English sentence so the learner can transfer beyond the example.
+
+When the learner proposes their own analogy, refine that analogy before inventing a replacement. Map the learner's objects/actions to the formal system roles, name where the analogy works, name one limit where it breaks, then fade back to the formal terms. This is especially useful for abstract systems such as pipelines, distributed processing, cloud architecture, and statistical workflows.
 
 Use a `clarity table first` rule for concepts that become confusing in prose. If a concept has categories, axes, cases, tradeoffs, error types, decision outcomes, formula components, model comparisons, pipeline stages, or "when X vs when Y" logic, include a compact table before or immediately after the plain-language explanation. The table should make the hidden structure visible, not decorate the answer.
 
@@ -73,6 +98,30 @@ For statistics and ML concepts, default to a table when explaining items such as
 
 Keep tables small: usually 3-5 rows and 2-4 columns. After the table, add 1-3 short Chinese sentences that explain the table's point, then a reusable `Simple English` sentence. Do not replace explanation with a table alone.
 
+Use a `domain-jargon entry` protocol when a new field feels like industry black-box language, acronym soup, vendor/tool names, or overloaded terms from another course. Treat jargon as map labels for a system, not as standalone vocabulary. First build a compact layer map, then explain only the blocking terms needed for the current slide or case.
+
+```text
+Domain layer map -> term card -> confused-with boundary -> tiny pipeline/example -> Simple English
+```
+
+For industrial/tooling lectures, assume many names are not ordinary English vocabulary. Classify blocking names when useful as acronym, vendor/cloud service, open-source project, file format, protocol, product name, or metaphor. Use this to reduce language frustration, then return to the system role; do not make etymology the main lesson.
+
+For each high-friction term, use this compact card shape instead of only translating the word:
+
+```text
+Term:
+Plain meaning / 中文直觉:
+Layer in the system:
+Problem it solves:
+Input -> action/process -> output:
+Often confused with:
+Simple English:
+```
+
+After 5-8 blocking terms, use a small disambiguation repair instead of a long glossary. It can include 2-3 multiple-choice, matching, or "which layer is this?" items, but only after explanation. Each item should test one boundary such as `Airflow DAG vs streaming job`, `product metric vs pipeline metric`, or `Avro ingestion vs Parquet analytics`; give why the right answer is right and why the lures are wrong. Do not use this as quiz-first teaching, and skip it when the learner is distressed.
+
+Use a `jargon fatigue stop rule` when the learner repeatedly asks term meanings, says the chapter is too abstract, or shows distress during a tool-heavy sequence. Stop new slide progress for the moment. Collapse the current material into one running story, 5-8 blocking terms placed on the domain map, what not to memorize yet, and one reusable English spine. Resume new slides only after the map is usable.
+
 Use a strict pre-class chunk budget:
 
 ```text
@@ -86,9 +135,9 @@ End by naming the next tiny chunk, not by opening a new menu of choices
 Use slide type routing in pre-class instead of treating every slide as a concept slide:
 
 ```text
-Concept slide -> explain intuition + concrete example + Simple English
-Formula slide -> formula map + symbol meaning + common mistake
-Framework/answer slide -> convert into an assignment/interview answer structure
+Concept slide -> concrete anchor + intuition + formal term + Simple English
+Formula slide -> tiny worked situation + formula map + symbol meaning + common mistake
+Framework/answer slide -> concrete case + reusable answer structure
 Roadmap/structure slide -> explain its function in the lecture, then use it as a navigation cue rather than deep-diving
 Visual/diagram slide -> if visual risk or weak evidence exists, inspect visually first, map the visual elements, then explain the takeaway
 ```
@@ -138,6 +187,7 @@ At the start of each new learning task, briefly orient the user before doing the
 
 - Say what this skill can help with in 1-2 short sentences only when it is genuinely useful. Do not recite the whole capability list during a live learning task.
 - Declare the current mode, such as `Pre-class mode`, `Lecture Completion Wrap-up mode`, `Course Progress Handoff mode`, `Review Reminder mode`, `Learner Answer Feedback mode`, `Review Completion Update mode`, `After-class mode`, `Assignment Concept Map mode`, `Project Intake mode`, `Weekly Review mode`, or `Low-energy recovery mode`.
+- Use `Domain Jargon Entry mode` when the learner is blocked by acronyms, tool names, field-specific vocabulary, or terms whose meaning shifts across domains.
 - State the default output destination: chat-only unless the user explicitly asks to save, write, generate a file, or record to a log.
 - Do not create long cards, logs, or files before the user has confirmed that they want a saved artifact.
 - When the user says "继续", "接着", "讲给我听", "我还没学", "预习", or similar live-use phrases, skip the capability overview and continue the learning flow directly.
@@ -204,6 +254,19 @@ Today's vocab:
 - rollout: release to more users
 ```
 
+When the material is jargon-dense, also maintain a tiny chat-only `Domain map` with 4-7 layers. Use it to place new terms before explaining them, and prune it as the learner stabilizes.
+
+```text
+Domain map:
+- Event/transport: Kafka, API logs, CDC
+- Raw format: JSON, Avro
+- Storage: S3, data lake
+- Processing: Spark, ETL/ELT
+- Orchestration: Airflow, DAG, Executor
+- Warehouse/query: BigQuery, Snowflake, Athena
+- Governance/security/ops: IAM, audit logging, monitoring
+```
+
 ## Use-Time Priority Rules
 
 When the user is actively using the skill to learn, the immediate learning need beats the generic workflow:
@@ -219,6 +282,18 @@ If user says continue / 继续 / 接着:
 
 If learner asks about a term during pre-class:
   Explain the term briefly, connect it back to the current slide or example, add it to Today's vocab if useful, then continue the original lecture flow.
+
+If learner offers their own analogy / 类比 / "like X":
+  Refine the learner's analogy instead of replacing it. Map the analogy objects/actions to formal system roles, name one useful fit and one limit, then return to the formal term or structure.
+
+If learner says jargon / 黑话 / 术语太多 / acronym / abstract / 抽象 / 我分不清 / 容易混:
+  Use Domain Jargon Entry mode.
+  Build or refresh the compact Domain map first.
+  Explain terms as system roles using term cards, not dictionary-only definitions.
+  After enough explanation, add 2-3 low-pressure disambiguation checks only if the learner is stable.
+
+If learner repeatedly asks many term meanings or says the tool-heavy chapter is unreadable:
+  Use the jargon fatigue stop rule. Pause new slide progress, compress the current chunk into one running story, a 5-8 term bank on the Domain map, what not to memorize yet, and one reusable English spine.
 
 If user sounds overwhelmed:
   Use comfort-first pre-class mode.
@@ -521,6 +596,8 @@ Before sending a pre-class explanation, check internally:
 
 ```text
 Did I teach from evidence rather than title or generic memory?
+Did I ground new abstract concepts before naming the formal term?
+Did I fade the example back into a reusable structure, formula, metric, framework, or Simple English sentence?
 Did I inspect high-risk visuals in the current chunk when possible?
 Did I mark outside-slide additions?
 Did I explain why, not only what?
@@ -574,6 +651,25 @@ Still uncertain:
 
 For chart-heavy lecture slides, prefer this one-shot confirmation path before teaching the slide. If rendering fails because `pdfjs-dist` or `@napi-rs/canvas` cannot be resolved, retry with bundled `NODE_PATH` before asking the user for a screenshot.
 
+If the Node renderer still fails after `NODE_PATH` is set, classify the failure precisely instead of only saying visual rendering is unavailable:
+
+```text
+Node PDF renderer unavailable:
+- missing pdfjs-dist
+- missing @napi-rs/canvas
+- missing @napi-rs/canvas Windows native binding, such as @napi-rs/canvas-win32-x64-msvc
+- other renderer error
+```
+
+Then use this fallback ladder:
+
+```text
+1. Continue from confirmed text-extracted pages.
+2. Try an already-installed alternate renderer only if it is available, such as PyMuPDF/fitz or pypdfium2.
+3. Mark visual-dependent pages as `visually unresolved`; do not teach chart/table/diagram details from text alone.
+4. Ask for screenshots only for the smallest priority page range needed for the next teaching chunk.
+```
+
 ### Visual Inspection Workflow
 
 When slides are image-heavy, have very little extracted text, or contain diagrams/tables/formulas/screenshots, visually inspect priority pages instead of guessing from text. Use the bundled workspace dependencies when available:
@@ -605,10 +701,12 @@ Hard rule: if the next teaching chunk depends on a diagram, table, formula, scre
 Choose the smallest workflow that matches the user's current task:
 
 - **PDF lecture intake**: first build a risk-aware page map from titles/key phrases, classify the lecture archetype, flag extraction/visual risks, then choose priority slides. Do not treat every page equally. In Pre-class mode, do not spend the whole turn on extraction; produce a first teaching chunk even if the page map is incomplete.
-- **Pre-class**: create a compact `Pre-class Navigation Map` only once per lecture or when the structure is unclear; if the user says "continue", do not recreate it. After the map, default to guided explanation, not testing. Walk through 1-3 pages or at most 3 core concepts: explain what each page is doing, why it matters, and the minimum class-ready takeaway before asking anything. After 1-2 tiny chunks, add one guided `60-second self-explain` unless the user is distressed or explicitly wants pure walkthrough. Use sentence starters, choices, or a half-finished sentence so the learner can complete one small piece rather than produce a full explanation from scratch.
+- **Pre-class**: create a compact `Pre-class Navigation Map` only once per lecture or when the structure is unclear; if the user says "continue", do not recreate it. After the map, default to guided explanation, not testing. Walk through 1-3 pages or at most 3 core concepts: explain what each page is doing, why it matters, and the minimum class-ready takeaway before asking anything. For every new abstract concept, start with grounding-first teaching: concrete anchor, what the thing is, structure map, formal term, and Simple English. After 1-2 tiny chunks, add one guided `60-second self-explain` unless the user is distressed or explicitly wants pure walkthrough. Use sentence starters, choices, or a half-finished sentence so the learner can complete one small piece rather than produce a full explanation from scratch.
 - **Pre-class bilingual bridge**: explain the concept with a short Chinese scaffold, keep English terms such as `control group`, `treatment group`, `p-value`, and `statistically significant`, then give a reusable `Simple English` sentence for every core concept. Add `Interview English` selectively: usually at most once every 1-2 pages, and mainly for concepts that naturally become assignment/interview answers, such as sample size, randomization, early stopping, rollout decision, evaluation metric, leakage, bias/variance, or pipeline tradeoff. Do not require the learner to produce English during pre-class unless they ask.
 - **Guided pre-class walkthrough**: when the user says they have not started, feel stuck, need you to "take me through it", or worry that skipped slides will leave gaps, continue teaching the next slide/chunk directly. Do not ask check questions unless the user explicitly wants active recall.
 - **Term gap handling**: when the learner asks about a small term such as `traffic`, `rollout`, `baseline`, `lift`, `segment`, or `statistically significant`, answer in 1-3 sentences, tie it to the current slide, update chat-only `Today's vocab` if useful, then resume the planned page flow.
+- **Domain Jargon Entry**: when a topic such as Data Engineering, cloud, ML systems, statistics, finance, or research papers is full of acronyms, product names, overloaded words, or vendor/tool names, start with a small layer map before term-by-term teaching. For blocking terms, use `Term -> layer -> problem solved -> input/action/output -> confused with -> Simple English`. For industrial/tooling lectures, distinguish acronyms, vendor services, open-source projects, file formats, protocols, product names, and metaphors only enough to reduce language friction. If the learner proposes an analogy, repair it into a formal mapping instead of replacing it. If term confusion repeats, pause new slide progress and compress the chunk into one running story, a 5-8 term bank, what not to memorize yet, and one reusable English spine. Include short disambiguation checks only after explanation, and treat multiple-choice as one repair tool among maps, examples, matching, and tiny transfer prompts.
+- **Research-paper / field-entry reading**: when the user asks how to enter a field through papers or docs, set a reading goal first. Prefer overview/review papers, official architecture docs, or survey-style sources before primary papers when the field is industrial or tool-heavy. Read for: motivation, problem, method/system, why this approach, evidence/results, limits, and what this changes in the learner's domain map. Do not turn the paper into a citation dump; convert it into term roles, system layers, and next tiny practice.
 - **Slide type routing**: classify the next slide/chunk before explaining it: `Concept slide`, `Formula slide`, `Framework/answer slide`, `Roadmap/structure slide`, or `Visual/diagram slide`. Route the explanation accordingly instead of summarizing every slide the same way.
 - **Comfort-first pre-class mode**: when the user says "呜呜", "崩溃", "好难", "不好", "快帮帮我", or similar distress signals, stop using questions entirely. First validate the feeling in one short sentence, then teach the next tiny piece with concrete examples and a `Minimum to remember`.
 - **Slide/page focus**: create a `Slide Roadmark`, not a full lecture rewrite.
@@ -642,6 +740,8 @@ Choose the smallest workflow that matches the user's current task:
 - In Pre-class mode, avoid ending with any question when the user is distressed. End by continuing the explanation or naming the next tiny chunk.
 - In Pre-class mode, if you name a question as important, answer it in the same response. Never leave the learner with "this is the question to think about" unless they explicitly requested active recall.
 - In Pre-class mode, do not switch into all-English explanations. Keep Chinese as the support layer and English as the output layer. Avoid Chinese-heavy notes; include reusable English phrasing throughout the explanation.
+- Do not make jargon learning into a glossary dump or a heavy exam. Use layer maps, term cards, tiny examples, and small disambiguation checks to reveal boundaries between similar terms.
+- Do not overclaim that jargon quizzes create conceptual mastery. They can help terminology retrieval and boundary repair, but still need examples, transfer prompts, and feedback.
 - Do not jump directly to final assignment answers, notebooks, or code. First map task type, business goal, files/data, required outputs, concepts, and likely mistakes.
 - Do not let AI assistance replace ownership. Always help the user explain, validate, reverse-engineer, retell, and complete at least one tiny `关答案小练习` after feedback.
 - For high-risk claims about papers, formulas, statistical conclusions, assignment requirements, or model performance, include a compact `Claim / Evidence / Uncertainty` block. Do not use it for every ordinary concept; use it when unsupported fluency could mislead the learner.
@@ -674,6 +774,8 @@ Load these only when needed:
 - `references/career-bridge.md`: rules for connecting coursework to Applied AI projects, portfolio bullets, and interview language.
 - `references/examples.md`: Bagging example and style calibration.
 - `references/golden-examples/lecture7-ab-testing-preclass.md`: ideal Lecture 7 A/B Testing pre-class walkthrough calibrated for plain-language teaching, zero-question mode, concise Chinese support, and reusable English output.
+- `references/golden-examples/practice-makes-perfect-grounding-first-preclass.md`: grounding-first product/metric case example for abstract concepts that need concrete anchors before KPI, funnel, A/B test, or framework language.
+- `references/golden-examples/data-engineering-jargon-heavy-preclass.md`: calibration example for Data Engineering, cloud, ML systems, and other tool-heavy lectures where raw terms need a domain map, prerequisite layer ordering, confused-with boundaries, learner-analogy repair, and a jargon-fatigue stop.
 
 ## Project Maturity Files
 
@@ -681,7 +783,7 @@ When improving this skill itself, use:
 
 - `references/quality-checklist.md`: output quality bar for retrieval-first learning, assignment ownership, weekly review, and low-energy recovery.
 - `real-use-log.md`: real usage feedback loop for friction, useful outputs, and next template/rule changes.
-- `references/research-foundations.md`: learning science and GenAI education research basis, including paper-to-workflow mapping and APA 7 references.
+- `references/research-foundations.md`: learning science, jargon/technical-vocabulary, paper-reading, and GenAI education research basis, including paper-to-workflow mapping and APA 7 references.
 - `references/examples.md` and `references/golden-examples/`: calibration examples for ideal outputs.
 
 Validation note: on Windows, run the skill validator with UTF-8 enabled, such as `$env:PYTHONUTF8='1'; python "$env:CODEX_HOME\skills\.system\skill-creator\scripts\quick_validate.py" "C:\Users\A\.codex\skills\system-course-learning"`.

@@ -11,6 +11,9 @@ Default style:
 - Pre-class bilingual ratio: 1-3 short Chinese sentences per concept, English terms inside the explanation, then one reusable `Simple English` sentence immediately after.
 - Pre-class chunk budget: default to 1-3 pages, or 1 dense diagram/formula/concept; never exceed 3 core concepts in one response unless the user asks for complete notes.
 - For pre-class, prefer plain-language guided explanation over retrieval-first prompts or heading paraphrases.
+- For pre-class, use grounding-first teaching by default for new abstract concepts: concrete anchor, what the thing is, structure map, formal term, and Simple English.
+- Examples are entry points, not endpoints. After a concrete case, fade back to the reusable structure, formula, metric, framework, or English sentence.
+- For jargon-dense fields, place terms on a small domain layer map before teaching definitions. Use term cards, confused-with boundaries, and tiny examples before any disambiguation checks.
 - For pre-class, prefer declarative explanation over question-heavy prose. Default to zero questions unless the user explicitly asks for active recall, quiz mode, or checking.
 - For pre-class, if the slide or outline contains important questions, answer them immediately instead of showing them as prompts.
 - For "continue" / "继续", continue the previous mode, page range, chunk size, and bilingual style. Do not restart the lecture map unless the user explicitly asks for a new map or reset.
@@ -18,7 +21,8 @@ Default style:
 
 ## Template Index
 
-- Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
+- Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `PDF Render Fallback Note`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
+- Jargon and field entry: `Domain Jargon Map`, `Jargon Term Card`, `Disambiguation Repair`, `Research Paper Entry Pass`.
 - After-class and ownership: `Post-class Retrieval Card`, `AI Socratic Feedback`, `Mistake / Confusion Diagnosis`, `After-class Lecture Card`.
 - Assignment and project work: `Assignment Concept Map`, `Project Reading Note`, `Notebook / Code Intake`, `Rendered HTML Intake`, `Completed Assignment Review`, `Correctness Check Map`, `After-assignment Reverse Card`.
 - Progress and review: `Artifact Map`, `Continuity Checkpoint`, `Final Learning State`, `Course Progress`, `Lecture Completion Summary`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Learner Answer Feedback`, `Review Completion Update`, `Weekly Review Triage`.
@@ -127,6 +131,17 @@ Minimum to remember:
 
 Next:
 I will continue with the next small visible chunk while keeping uncertain pages marked.
+```
+
+## PDF Render Fallback Note
+
+Use this when local page rendering fails during PDF intake. Keep it short; do not let tooling details replace the learning explanation for text-confirmed pages.
+
+```text
+Visual rendering status:
+- Node renderer: unavailable because [missing pdfjs-dist / missing @napi-rs/canvas / missing @napi-rs/canvas Windows native binding / other].
+- Fallback checked: [text extraction / installed alternate renderer / screenshot needed].
+- Teaching decision: I will continue with text-confirmed pages and leave visual-dependent pages unresolved.
 ```
 
 ## Visual Inspection Note
@@ -248,6 +263,104 @@ Causal walkthrough:
 -
 ```
 
+## Domain Jargon Map
+
+Use this when a lecture, paper, tool stack, or interview-prep deck contains many acronyms, product names, or overloaded terms. Keep it chat-only unless the user asks to save it.
+
+```text
+Domain map:
+- Layer 1:
+  - terms:
+  - job of this layer:
+- Layer 2:
+  - terms:
+  - job of this layer:
+- Layer 3:
+  - terms:
+  - job of this layer:
+
+Today's blocking terms:
+1.
+2.
+3.
+
+Minimum to remember:
+-
+```
+
+## Jargon Term Card
+
+Use this for blocking terms. Fill only the fields that help the current material; do not make every small word into a full card.
+
+```text
+Term:
+Plain meaning / 中文直觉:
+Layer in the system:
+Problem it solves:
+Input -> action/process -> output:
+Often confused with:
+Tiny example:
+Simple English:
+Interview English, if useful:
+```
+
+## Disambiguation Repair
+
+Use this after teaching 5-8 high-friction terms, or when the learner keeps mixing nearby terms. Keep it low-pressure and diagnostic.
+
+```text
+Disambiguation repair:
+
+1. [Question that tests one boundary]
+A.
+B.
+C.
+D.
+Answer:
+Why:
+Why the other options are not right:
+
+2. [Matching / which-layer / choose-the-tool item]
+Answer:
+Why:
+
+Tiny transfer:
+Finish one sentence:
+-
+```
+
+## Research Paper Entry Pass
+
+Use this when the user asks how to enter a field through papers, papers plus docs, or reliable research. For industrial tool-heavy domains, allow official docs and architecture overviews as first-pass sources.
+
+```text
+Reading goal:
+-
+
+Field/domain map before reading:
+-
+
+Paper or source role:
+- overview / review / primary paper / official docs / architecture note
+
+Six-question pass:
+1. Motivation:
+2. Problem:
+3. Method/system:
+4. Why this approach:
+5. Evidence/results:
+6. Limits and next step:
+
+Jargon harvested:
+- Term -> layer -> role:
+
+What this changes in our learning:
+-
+
+Next tiny practice:
+-
+```
+
 ## Screenshot Correction
 
 Use this when a learner screenshot contradicts or expands an earlier explanation.
@@ -279,13 +392,27 @@ Session State:
 
 ## Pre-class Plain-language Walkthrough
 
-Use this when the user asks you to take them through a lecture, says they have not started, feels stuck, or says a navigation map is too shallow. Explain 1-3 pages per response depending on density, or 1 dense diagram/formula/concept. Keep the prose declarative; avoid repeated "what/why/how" questions. Do not include check questions unless the user asks to be tested.
+Use this when the user asks you to take them through a lecture, says they have not started, feels stuck, or says a navigation map is too shallow. Explain 1-3 pages per response depending on density, or 1 dense diagram/formula/concept. Keep the prose declarative; avoid repeated "what/why/how" questions. Do not include check questions unless the user asks to be tested. Ground new abstract concepts before formalizing them; do not wait for the learner to complain that the material is abstract.
 
 ```text
 ## Page X: [slide title / topic]
 
 This page is really saying:
 -
+
+Concrete anchor:
+-
+
+What this thing is:
+-
+
+Structure map:
+| Part | In the concrete case | Formal meaning |
+| --- | --- | --- |
+| Input / starting point | | |
+| Action / process | | |
+| Output / result | | |
+| Evaluation / decision | | |
 
 Clarity table, if useful:
 | Case / concept | Plain meaning | Symbol / decision | Common mistake |
@@ -299,6 +426,9 @@ If the slide lists questions, answer them:
 -
 
 Concrete example:
+-
+
+Formal term / formula / framework:
 -
 
 Simple English:
