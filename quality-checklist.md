@@ -72,6 +72,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 
 - It lets a future AI continue without guessing the current lecture, mode, source, and next step.
 - It records `Latest Session`, `Covered Materials`, `Active Concepts`, `Review Schedule`, `Open Loops`, and `AI Handoff Notes`.
+- For full lectures, dense walkthroughs, interview-prep decks, or paper sessions, it records or points to a compact review asset instead of leaving the asset detached from the review queue.
 - It includes learner-owned understanding, not only an AI-generated summary.
 - It names shaky points and one next tiny action.
 - It keeps lecture summaries useful for retrieval instead of rewriting every slide.
@@ -79,11 +80,21 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It keeps personal progress in `course-progress.md`, outside the reusable skill package.
 - For already-completed lectures without prior concepts, it uses Completed Lecture Backfill: keep status completed, mark understanding as unknown, and schedule diagnostic retrieval before claiming shaky points.
 
+## Review Asset Check
+
+- After a full lecture or dense session completion cue such as `学完啦`, it creates a compact review asset by default unless the user explicitly wants chat-only or low-energy wrap-up.
+- The asset contains the learning spine/map, retrieval cards, term/formula cards when useful, reusable English or interview answers, common confusions, and a next retrieval plan.
+- For research papers, the asset includes `Claim / Evidence / Uncertainty`, method/system map, evidence/results, limits, figure/table takeaways when relevant, term roles, and transfer prompts.
+- The asset is not merely a pretty note: 3-8 high-value or shaky cards/concepts are represented in `course-progress.md` Review Schedule.
+- The remaining cards stay parked in the asset for weekly review, exam cram, or interview prep instead of overloading the daily queue.
+- Each scheduled row contains enough cue data for Daily Guided Review: source, optional asset/card id, retrieval points or today's sub-focus, key English terms, and one closed-book prompt.
+
 ## Review Schedule Check
 
 - Each active concept has a stage: first retrieval, second retrieval, long-term review, restudy, or done.
 - Each active concept has a due date and one closed-book retrieval prompt.
 - Status is explicit: new, shaky, improving, solid, or done.
+- When a review asset exists, scheduled rows reference selected asset cards or sub-focuses instead of scheduling the whole asset.
 - The schedule uses practical spacing: same-day wrap-up, 1-2 day retrieval, 5-7 day retrieval, and 2-3 week review only for shaky or high-value concepts.
 - It avoids giving every concept a mechanical identical interval when concept priority or status differs.
 - Concepts that are solid twice leave the active queue or move to long-term review.

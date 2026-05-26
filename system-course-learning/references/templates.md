@@ -25,7 +25,7 @@ Default style:
 - Jargon and field entry: `Domain Jargon Map`, `Jargon Term Card`, `Disambiguation Repair`, `Research Paper Entry Pass`.
 - After-class and ownership: `Post-class Retrieval Card`, `AI Socratic Feedback`, `Mistake / Confusion Diagnosis`, `After-class Lecture Card`.
 - Assignment and project work: `Assignment Concept Map`, `Project Reading Note`, `Notebook / Code Intake`, `Rendered HTML Intake`, `Completed Assignment Review`, `Correctness Check Map`, `After-assignment Reverse Card`.
-- Progress and review: `Artifact Map`, `Continuity Checkpoint`, `Final Learning State`, `Course Progress`, `Lecture Completion Summary`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Learner Answer Feedback`, `Review Completion Update`, `Weekly Review Triage`.
+- Progress and review: `Artifact Map`, `Continuity Checkpoint`, `Final Learning State`, `Course Progress`, `Lecture Completion Summary`, `Lecture / Session Review Asset`, `Paper Review Asset`, `Review Schedule`, `Completed Lecture Backfill`, `Review Reminder Output`, `Learner Answer Feedback`, `Review Completion Update`, `Weekly Review Triage`.
 - Low-energy recovery: `5-minute recovery`, `Collapsed week recovery`, `Project overwhelmed mode`.
 
 ## Artifact Map
@@ -35,7 +35,7 @@ Use this when the user may be unsure whether an output belongs in chat, the proj
 ```text
 Artifact Map:
 - Chat-only: live explanation, tiny Session State, Today's vocab, temporary retrieval prompts.
-- Project-level private files: course-progress.md, lecture-review-YYYY-MM-DD-[topic].md, session-review-YYYY-MM-DD-[topic].md.
+- Project-level private files: course-progress.md, lecture/session review assets such as lecture-review-YYYY-MM-DD-[topic].md or an existing `复习/[topic] 复习资产.md`, paper review assets, and clean review artifacts.
 - Reusable skill package: SKILL.md, references/, scripts/, agents/, reusable examples.
 - Do not mix: private course progress should not be saved inside the reusable skill package.
 ```
@@ -359,6 +359,63 @@ What this changes in our learning:
 
 Next tiny practice:
 -
+```
+
+## Paper Review Asset
+
+Use this when a paper, paper cluster, or docs-plus-paper pass is complete enough to become durable review material. Keep it evidence-aware: do not turn it into a citation dump or claim stronger evidence than the paper supports.
+
+```text
+# [Paper / Topic] - Paper Review Asset
+
+Source:
+Reading goal:
+Paper/source role:
+
+## 1. Claim / Evidence / Uncertainty
+| Claim | Evidence from source | Uncertainty / limit | Use in my work |
+| --- | --- | --- | --- |
+| | | | |
+
+## 2. Method / System Map
+Flow:
+problem -> data / setting -> method / system -> evaluation -> result -> limit
+
+## 3. Key Terms
+| Term | Layer | Plain meaning | Often confused with |
+| --- | --- | --- | --- |
+| | | | |
+
+## 4. Figures / Tables To Own, if relevant
+| Figure / table | What it shows | What not to overclaim |
+| --- | --- | --- |
+| | | |
+
+## 5. Retrieval Cards
+### Card 1 - Motivation and Problem
+Prompt:
+Reference answer:
+Simple English:
+
+### Card 2 - Method / System
+Prompt:
+Reference answer:
+Simple English:
+
+### Card 3 - Evidence and Limits
+Prompt:
+Reference answer:
+Simple English:
+
+### Card 4 - Transfer To Course / Project / Interview, if useful
+Prompt:
+Reference answer:
+Simple English:
+
+## 6. Next Retrieval Plan
+| Card / concept | Should schedule? | Why |
+| --- | --- | --- |
+| | yes / no | |
 ```
 
 ## Screenshot Correction
@@ -942,12 +999,23 @@ Use this for `System Course Learning Workflow/course-progress.md`. In this skill
 | --- | --- | --- | --- |
 | | | not started / previewed / learned / reviewed / assignment-linked | |
 
+## Review Assets
+| Asset | Source | Type | Cards scheduled | Cards parked | Notes |
+| --- | --- | --- | --- | --- | --- |
+| | lecture / paper / assignment / project | lecture-review / paper-review / reverse-card | Card IDs or concept names | count or labels | |
+
 ## Active Concepts
 | Concept | Source | Understanding | Retrieval status | Priority | Next action |
 | --- | --- | --- | --- | --- | --- |
 | | | shaky / improving / solid | new / due / reviewed | low / normal / high | |
 
 ## Review Schedule
+Preferred schema:
+| Concept | Source | Asset / Card | Stage | Due date | Status | Last reviewed | Retrieval points | Key English terms | Retrieval prompt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | optional asset path + card id | first retrieval / second retrieval / long-term review / restudy | | new / shaky / improving / solid | | compact bullet cues | terms to attempt | one closed-book task |
+
+Legacy schema is still acceptable for older rows:
 | Concept | Source | Stage | Due date | Status | Last reviewed | Retrieval prompt |
 | --- | --- | --- | --- | --- | --- | --- |
 | | | first retrieval / second retrieval / long-term review | | shaky / improving / solid | | |
@@ -997,9 +1065,86 @@ Use this when the learner says `学完了`, `学完啦`, `lecture complete`, `�
 3.
 
 ### Course Progress Update
+- Review asset created / updated:
+- Asset cards parked:
 - Add / update 3-8 active concepts:
+- Add 3-8 Review Schedule rows that reference selected asset cards or sub-focuses:
 - Next tiny action:
-- Review Schedule rows to add:
+```
+
+## Lecture / Session Review Asset
+
+Use this after `学完了`, `学完啦`, `lecture complete`, `收尾`, or a similar completion cue when the completed material is a full lecture, dense long walkthrough, interview-prep deck, or substantial session. This asset is the durable study object; `course-progress.md` is the scheduler and handoff, not the full note.
+
+Default asset sections. Keep only the sections that fit the material:
+
+```text
+# [Topic] - 复习资产
+
+Source:
+Deck/session status:
+
+## 0. How To Review
+- First retrieval action:
+- When stuck, read:
+- Before interview/exam, read:
+
+## 1. Master Spine / System Map
+Flow:
+input -> process -> output -> evaluation / risk / decision
+
+Simple English:
+Interview English, if useful:
+
+## 2. Retrieval Cards
+### Card 1 - [core concept]
+Prompt:
+Retrieval points:
+-
+Key English terms:
+-
+Reference answer:
+Simple English:
+Common mistake:
+
+## 3. Domain / Formula / Method Map, if useful
+| Layer / part | Terms | Role |
+| --- | --- | --- |
+| | | |
+
+## 4. Term / Formula Cards, if useful
+Term:
+Plain meaning / 中文直觉:
+Layer in the system:
+Problem it solves:
+Input -> action/process -> output:
+Often confused with:
+Simple English:
+
+## 5. Reusable English / Interview Templates, if useful
+-
+
+## 6. Hands-on / Code / Worked Pattern, if useful
+-
+
+## 7. Common Confusions
+| Confusion | Repair |
+| --- | --- |
+| | |
+
+## 8. 10-minute Cram
+-
+
+## 9. Next Retrieval Plan
+| Card / concept | Should schedule? | Why |
+| --- | --- | --- |
+| | yes / no | high-value / shaky / interview / parked |
+
+Scheduling bridge:
+- Schedule only the highest-value or shakiest 3-8 cards/concepts in `course-progress.md`.
+- Include `Asset / Card`, compact `Retrieval points`, `Key English terms`, and one closed-book `Retrieval prompt` in each scheduled row when possible.
+- Park the remaining cards in the asset for weekly review, exam cram, or interview prep.
+- Do not make the daily reminder read the whole asset unless the automation prompt explicitly allows it.
 ```
 
 ## Review Schedule
@@ -1007,9 +1152,10 @@ Use this when the learner says `学完了`, `学完啦`, `lecture complete`, `�
 Use this in `course-progress.md` for daily spaced review scheduling.
 
 ```text
-| Concept | Source | Stage | Due date | Status | Last reviewed | Retrieval prompt |
-| --- | --- | --- | --- | --- | --- | --- |
-| | lecture / assignment / project | first retrieval / second retrieval / long-term review / restudy | YYYY-MM-DD | new / shaky / improving / solid | YYYY-MM-DD or blank | one closed-book task |
+Preferred schema:
+| Concept | Source | Asset / Card | Stage | Due date | Status | Last reviewed | Retrieval points | Key English terms | Retrieval prompt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | lecture / assignment / project / paper | optional review asset + card id | first retrieval / second retrieval / long-term review / restudy | YYYY-MM-DD | new / shaky / improving / solid | YYYY-MM-DD or blank | compact cue bullets | reusable terms | one closed-book task |
 
 Scheduling defaults:
 - same day: wrap-up + course-progress
@@ -1018,6 +1164,7 @@ Scheduling defaults:
 - 2-3 weeks later: long-term review only for shaky / high-value concepts
 - solid twice: move out of active queue or long-term only
 - shaky twice: targeted restudy before another retrieval
+- after a new review asset: schedule only 3-8 high-value or shaky cards, not the whole asset
 ```
 
 ## Completed Lecture Backfill
@@ -1057,6 +1204,7 @@ Use this for manual checks or Codex automation. Keep it short; do not summarize 
 
 1. [Concept]
 - 来源 / Source:
+- Asset / Card, if present:
 - 记忆线索 / Recall cue:
 - Stage / Due date:
 - Today's sub-focus, if the concept is large:
@@ -1070,6 +1218,7 @@ Use this for manual checks or Codex automation. Keep it short; do not summarize 
 
 2. [Concept]
 - 来源 / Source:
+- Asset / Card, if present:
 - 记忆线索 / Recall cue:
 - Stage / Due date:
 - Today's sub-focus, if the concept is large:
