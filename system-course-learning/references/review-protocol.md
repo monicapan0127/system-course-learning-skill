@@ -13,16 +13,19 @@ Use this stage for scheduled automation and manual daily review checks.
 Rules:
 - Read `course-progress.md` as the source of truth.
 - Select 1-2 concepts where `Due date <= today` and status is not `solid` or `done`.
-- When selecting a row, carry over `Concept`, `Source`, `Stage`, `Due date`, `Status`, `Priority`, and `Retrieval prompt`; display only the learner-useful fields.
+- When selecting a row, carry over `Concept`, `Source`, optional `Asset / Card`, `Stage`, `Due date`, `Status`, `Priority`, `Retrieval points`, `Key English terms`, and `Retrieval prompt`; display only the learner-useful fields.
 - Priority: overdue > due today > shaky/restudy > high priority > diagnostic retrieval > second retrieval.
 - When due date, status, priority, and stage tie, preserve the original `Review Schedule` order.
 - If too many concepts are due, show only 1-2 and say the rest remain scheduled.
 - If more due items exist, name the next highest-priority remaining item with its `Source`; do not list the whole backlog.
 - Do not update learner/course progress files during the reminder stage. Automation memory bookkeeping may happen only as separate run logging.
 - Do not summarize lectures.
+- Do not open or summarize a full review asset during the reminder stage unless the automation prompt explicitly permits it. The selected `course-progress.md` row should contain enough compact cue data for today's card.
 - Do not give the full answer before the learner attempts retrieval.
 - Do not judge mastery from the reminder alone; `shaky`, `improving`, and `solid` require learner-answer evidence.
 - Every card must include a short source cue, such as `来源 / Source: AB Testing`, and a short recall cue when useful.
+- If an `Asset / Card` field is present, show it as a locator, not as an answer.
+- Use stored `Retrieval points` and `Key English terms` when available. If older schedule rows do not have those fields, derive a short cue only from the row's `Retrieval prompt` and `Source`; do not invent a full model answer.
 - If a concept bundles more than 4 subtopics, show a `Today's sub-focus` line or split it into future cards instead of treating the whole bundle as one mastery unit.
 - The `Simple English` line must be an attempt prompt, not a model answer.
 - If no concept is due, say no review is due and name the next upcoming due date if visible.
@@ -35,6 +38,7 @@ Use this shape:
 [Concept]
 
 来源 / Source:
+Asset / Card, if present:
 记忆线索 / Recall cue:
 Stage / Due date:
 Today's sub-focus, if the concept is large:

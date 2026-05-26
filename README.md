@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.8 Skill Release Hygiene**
+Current version: **v1.9 Review Asset Scheduler Bridge**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -25,6 +25,19 @@ The skill is optimized for:
 - real iteration through `real-use-log.md`
 
 ## What's New
+
+### v1.9: Review Asset Scheduler Bridge
+
+v1.9 closes the gap between "learning asset exists" and "the daily review system can actually surface it." After a full lecture, dense walkthrough, interview-prep deck, or research-paper session, the skill now creates a compact review asset by default and connects only the highest-value or shakiest cards into `course-progress.md`.
+
+v1.9 added:
+
+- default review-asset creation after `学完了` / `学完啦` for full lectures, dense sessions, interview-prep decks, and paper sessions
+- selected card hooks in `course-progress.md` so Daily Guided Review can show `Asset / Card`, retrieval points, key English terms, and one closed-book prompt
+- a `Review Assets` index pattern for `course-progress.md`
+- paper review assets with `Claim / Evidence / Uncertainty`, method/system maps, term roles, limits, figure/table takeaways when relevant, and transfer prompts
+- guardrails against scheduling every card from a large asset; the default is 3-8 high-value or shaky cards, with the rest parked for weekly review, exam cram, or interview prep
+- updated Daily Guided Review rules so reminders do not reread or summarize the whole asset unless explicitly allowed
 
 ### v1.8: Skill Release Hygiene
 
@@ -164,6 +177,8 @@ system-course-learning/
     |-- golden-examples/
     |-- lecture-archetypes.md
     |-- quality-checklist.md
+    |-- research-foundations.md
+    |-- review-protocol.md
     `-- templates.md
 
 examples/
@@ -189,6 +204,39 @@ The active Codex Skill instructions live under `system-course-learning/`. Suppor
 `lecture6-after-class-card.md` is a real after-class artifact from an ML lecture. It shows how the workflow turns a dense lecture into retrieval prompts, corrected understanding, English output, and career connections.
 
 ## Local Use
+
+### Download ZIP Use
+
+GitHub's **Download ZIP** is feasible, but install only the `system-course-learning/` folder as the Codex skill. The repository root contains supporting docs, examples, tools, and maintenance notes; it is not itself the skill folder.
+
+After unzipping:
+
+```text
+system-course-learning-skill-main/system-course-learning/
+```
+
+copy that folder to:
+
+```text
+~/.codex/skills/system-course-learning
+```
+
+On Windows:
+
+```text
+C:\Users\<you>\.codex\skills\system-course-learning
+```
+
+Minimum runtime files are:
+
+```text
+system-course-learning/SKILL.md
+system-course-learning/agents/openai.yaml
+system-course-learning/references/
+system-course-learning/scripts/
+```
+
+Top-level files such as `README.md`, `examples/`, `quality-checklist.md`, `research-foundations.md`, `review-protocol.md`, `portable-ai-usage.md`, `lecture6-after-class-card.md`, and `real-use-log.md` are supporting or human-facing project files. They are useful for understanding, validation, and portable use, but Codex does not need them inside the installed skill folder.
 
 Install or sync the `system-course-learning` folder into:
 

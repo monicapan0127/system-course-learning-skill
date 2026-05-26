@@ -22,16 +22,19 @@ This project is not meant to make AI replace learning. It uses AI as a retrieval
 6. **Spaced review needs a schedule, not a vague intention.**
    A practical course system should record the next retrieval date for each active concept, then remind the learner only when review is due. The schedule should be flexible: first retrieval after 1-2 days, second retrieval after 5-7 days, and longer review after 2-3 weeks only for shaky or high-value concepts.
 
-7. **AI support should include withdrawal checks.**
+7. **Review assets need scheduler hooks.**
+   A compressed lecture or paper asset is useful only if a small number of high-value or shaky cards are connected to `course-progress.md`. The full asset can hold the map, cards, terms, confusions, and interview templates; the daily queue should carry only actionable card hooks so review stays light.
+
+8. **AI support should include withdrawal checks.**
    If the learner can only perform with the AI answer visible, the workflow has improved assisted performance but not durable learning.
 
-8. **High-risk claims need evidence and uncertainty.**
+9. **High-risk claims need evidence and uncertainty.**
    AI fluency can hide weak sourcing, hallucination, or assignment misinterpretation. Important claims should name what supports them and what remains uncertain.
 
-9. **Visual and textual evidence must both be respected.**
+10. **Visual and textual evidence must both be respected.**
    Slides, notebooks, and reports often carry meaning through diagrams, screenshots, plots, dashboards, tables, and layout. If AI teaches from text extraction alone when the meaning depends on a visual, it can create fluent but false understanding. The workflow therefore treats visual inspection as a first-class evidence channel for high-risk pages and marks outside-slide extensions explicitly.
 
-10. **Explanation depth should be adaptive, not mechanical.**
+11. **Explanation depth should be adaptive, not mechanical.**
    Generative sense-making requires explaining why a concept, framework, or case answer works, but not every slide needs the same depth. Divider and roadmap slides need orientation; concept, formula, framework, case, and visual slides need enough reasoning for the learner to explain, map, and reuse the idea.
 
 ## Research-to-Workflow Mapping
@@ -54,6 +57,7 @@ This project is not meant to make AI replace learning. It uses AI as a retrieval
 | Cepeda et al. (2006) | Distributed practice improves retention, but the best gap depends on the target retention interval; there is no universal day count. | `Review Schedule` uses practical windows and adjusts by concept status rather than assigning every concept the same fixed interval. |
 | Karpicke & Bauernschmidt (2011) | Repeated spaced retrieval improves long-term retention; overall spacing and repeated retrieval matter more than one exact expanding schedule. | `course-progress.md` stores first retrieval, second retrieval, and long-term review stages. |
 | Butowska-Buczynska et al. (2024) | Spaced retrieval is stronger when retrieval varies across practice sessions. | `Spaced Review Queue` retrieves each concept through different contexts: formula, code, business, project, and interview. |
+| Cognitive load and durable handoff design, synthesized from the sources above | Learners need a stable review object, but daily retrieval should stay small enough to attempt. | Full lectures and paper sessions create compact review assets, then schedule only 3-8 high-value or shaky card hooks in `course-progress.md`. |
 | Urban et al. (2025) | ChatGPT assistance can increase correct content integration, but metacognitive accuracy is still needed to avoid incorporating incorrect AI-generated information. | `Claim / Evidence / Uncertainty` marks unsupported or uncertain claims instead of letting fluent AI explanations stand alone. |
 | Ye et al. (2025) | Mind mapping plus GenAI chatbot support improved programming learning and computational thinking compared with chatbot-only learning. | DS/ML/programming workflows ask the learner to map variables, flow, input-process-output, and concept structure before asking AI for help. |
 | Fiorella (2023) | Generative learning depends on sense-making through explaining, visualizing, and enacting. | Core template rule: each concept should become something the learner can explain, draw/map, and apply. |
