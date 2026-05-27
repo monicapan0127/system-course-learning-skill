@@ -1,6 +1,6 @@
-# RAG-Assisted Evidence MVP
+# Optional RAG Project Boundary
 
-Use this reference when deciding whether to add a retrieval pipeline, RAG layer, or agent portfolio framing to `system-course-learning`.
+Use this reference only when deciding whether to add a retrieval pipeline, RAG layer, or agent portfolio framing to `system-course-learning`.
 
 ## Positioning
 
@@ -57,7 +57,7 @@ Learning mechanism:
 
 Skill rule:
 - In Review Reminder mode, show source and recall cue but not the full answer.
-- Use RAG/evidence lookup mainly for grounding explanations, post-answer feedback, review-card creation, source audits, and portfolio bridges.
+- Use source lookup or RAG mainly for grounding explanations, post-answer feedback, review-card creation, source audits, and portfolio bridges.
 - Keep `course-progress.md` as learning-state truth; retrieved chunks are content evidence, not mastery evidence.
 - Require a source map and retrieval test before calling the project a RAG pipeline.
 

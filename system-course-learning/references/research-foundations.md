@@ -8,7 +8,7 @@ Use this file as a compact evidence map when revising the skill. Keep claims mod
 | --- | --- | --- |
 | Retrieval-first review | Practice testing / test-enhanced learning | In after-class review, weekly review, and review reminders, ask for a small retrieval attempt before giving the full answer. |
 | Source-cued retrieval cards | Practice testing plus cognitive load management | Show the lecture/source and a short recall cue so the learner can search memory in the right context without receiving the answer. |
-| RAG-assisted evidence lookup | Source-cued retrieval, feedback, cognitive load management, and evidence/uncertainty controls | Use machine retrieval to find source material for explanations, post-answer feedback, review-card generation, and source audits, but do not let it reveal answers before learner retrieval or replace evidence-based mastery updates. |
+| Source-grounded evidence lookup | Source-cued retrieval, feedback, cognitive load management, and evidence/uncertainty controls | Use machine retrieval or file/source lookup to find source material for explanations, post-answer feedback, review-card generation, and source audits, but do not let it reveal answers before learner retrieval or replace evidence-based mastery updates. |
 | Spaced review | Distributed practice | Schedule active concepts across short and medium intervals instead of rereading everything at once. |
 | Review asset plus scheduled card hooks | Retrieval practice, spacing, cognitive load management, and durable handoff design | After a full lecture or paper session, compress the material into a review asset, but schedule only a small high-value/shaky subset in `course-progress.md` so daily review is actionable. |
 | Small pre-class chunks | Cognitive load theory | Explain 1-3 pages, one dense visual, or one hard concept at a time before asking the learner to perform. |
@@ -65,9 +65,9 @@ Guardrails:
 - Use multiple-choice only as one small disambiguation tool after explanation; it is not a replacement for worked examples or transfer.
 - For industrial fields such as Data Engineering, official docs, architecture overviews, and survey/review papers may be more useful entry points than the oldest primary paper.
 
-## RAG-Assisted Evidence Rule
+## Source-Grounded Evidence Rule
 
-Use this chain when turning the learning workflow into a RAG-assisted project:
+Use this chain when turning the learning workflow into a source-grounded assistant or optional RAG project:
 
 ```text
 source map -> chunks with metadata -> retrieval test -> optional embeddings/index -> source-grounded generation -> learning-state update from learner evidence

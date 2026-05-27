@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.10 RAG-Assisted Evidence MVP**
+Current version: **v1.10 Source-Grounded Learning Boundary**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -26,17 +26,17 @@ The skill is optimized for:
 
 ## What's New
 
-### v1.10: RAG-Assisted Evidence MVP
+### v1.10: Source-Grounded Learning Boundary
 
-v1.10 adds a bounded RAG-assisted evidence layer without replacing the core learning workflow. The skill now treats `system-course-learning` as an agentic learning workflow first, with retrieval pipelines used only as source-grounding support when they preserve learner retrieval practice.
+v1.10 keeps `system-course-learning` centered on learning while adding a careful source-grounding boundary. Evidence lookup can help find the right lecture, page, or review asset, but it stays secondary to guided understanding, learner retrieval practice, feedback, and `course-progress.md`.
 
 v1.10 added:
 
-- a `RAG-Assisted Evidence MVP` boundary in `SKILL.md`
-- a dedicated `references/rag-assisted-mvp.md` guide for source maps, chunking, retrieval tests, optional embeddings, and portfolio wording
-- scientificity guardrails that tie RAG support to retrieval practice, feedback, source cues, and cognitive-load control without claiming a specific RAG stack improves learning
+- a source-grounded evidence lookup boundary in `SKILL.md`
+- a dedicated `references/rag-assisted-mvp.md` guide that opens only when the user explicitly asks about RAG, agent project framing, source maps, chunking, retrieval tests, optional embeddings, or portfolio wording
+- scientificity guardrails that tie evidence lookup to retrieval practice, feedback, source cues, and cognitive-load control without claiming a specific RAG stack improves learning
 - quality-check rules that prevent answer leakage during Review Reminder mode and prevent mastery updates from retrieved source text alone
-- metadata updates so the skill can recognize bounded RAG/project-framing requests
+- metadata updates so the skill can recognize source-grounded learning and optional RAG/project-framing requests without making RAG the default identity
 
 ### v1.9: Review Asset Scheduler Bridge
 

@@ -15,7 +15,7 @@ Skill change needed:
 Follow-up validation:
 ```
 
-## 2026-05-28 RAG-assisted evidence MVP boundary
+## 2026-05-28 Source-grounded learning boundary
 
 Date: 2026-05-28
 Context: The user asked whether the existing `system-course-learning` work should be reframed or extended as a RAG/agent project, then asked `update-skill` to choose the most stable MVP change with scientificity and feasibility.
@@ -31,10 +31,10 @@ Evidence:
 - Existing research foundations support retrieval practice, source cues, feedback, spacing, and cognitive-load control, but do not prove a specific RAG stack.
 Diagnosis:
 - Behavior/resource/scientificity update.
-- The change belongs in `system-course-learning` as an optional RAG-assisted evidence boundary, not as a replacement for the core learning loop.
+- The change belongs in `system-course-learning` as an optional source-grounded evidence boundary, not as a replacement for the core learning loop.
 Skill change needed:
-- Add a compact `RAG-Assisted Evidence MVP Boundary` to `SKILL.md`.
-- Add a dedicated `references/rag-assisted-mvp.md` for architecture, feasibility gates, research-to-rule chain, and resume wording boundaries.
+- Add a compact source-grounded evidence lookup boundary to `SKILL.md`.
+- Add a dedicated `references/rag-assisted-mvp.md` for optional RAG architecture, feasibility gates, research-to-rule chain, and resume wording boundaries.
 - Update validation and quality checklist wording so future runs avoid RAG overclaiming and answer leakage.
 Follow-up validation:
 - Validate repo and installed copies.
