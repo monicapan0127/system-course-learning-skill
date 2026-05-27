@@ -15,6 +15,31 @@ Skill change needed:
 Follow-up validation:
 ```
 
+## 2026-05-28 RAG-assisted evidence MVP boundary
+
+Date: 2026-05-28
+Context: The user asked whether the existing `system-course-learning` work should be reframed or extended as a RAG/agent project, then asked `update-skill` to choose the most stable MVP change with scientificity and feasibility.
+What happened:
+- The conversation exposed a useful but risky framing: `system-course-learning` is a strong agentic learning workflow, but should not be overclaimed as a full RAG pipeline before a real retrieval mechanism exists.
+- The word `retrieval` could mean learner retrieval practice or machine retrieval, which creates a boundary risk in review reminders.
+Expected behavior:
+- The skill should keep the learning workflow as the agent layer and add evidence lookup as a support layer only when useful.
+- The MVP should start with source maps, chunks, metadata, and retrieval tests before embeddings, vector DB, cloud services, or UI scope.
+- Review Reminder mode must preserve closed-book learner retrieval and must not leak full answers through machine retrieval.
+Evidence:
+- Existing workflow already separates Review Reminder, Learner Answer Feedback, and evidence-based status updates.
+- Existing research foundations support retrieval practice, source cues, feedback, spacing, and cognitive-load control, but do not prove a specific RAG stack.
+Diagnosis:
+- Behavior/resource/scientificity update.
+- The change belongs in `system-course-learning` as an optional RAG-assisted evidence boundary, not as a replacement for the core learning loop.
+Skill change needed:
+- Add a compact `RAG-Assisted Evidence MVP Boundary` to `SKILL.md`.
+- Add a dedicated `references/rag-assisted-mvp.md` for architecture, feasibility gates, research-to-rule chain, and resume wording boundaries.
+- Update validation and quality checklist wording so future runs avoid RAG overclaiming and answer leakage.
+Follow-up validation:
+- Validate repo and installed copies.
+- Forward-test with a user-style prompt about converting the workflow into a RAG/agent project.
+
 ## 2026-05-20 Course Review Reminder repair
 
 Date: 2026-05-20
