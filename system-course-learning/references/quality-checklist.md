@@ -12,6 +12,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny ownership check (`关答案小练习` / `关掉答案小练习`).
 - Feedback closes the loop: after AI diagnostic feedback, the learner is prompted for `My fix after feedback`.
 - High-risk claims are grounded: papers, formulas, statistical conclusions, assignment requirements, and model-performance claims include `Claim / Evidence / Uncertainty` when needed.
+- RAG-assisted evidence is bounded: retrieved sources support explanation and feedback, but do not replace learner retrieval practice or evidence-based mastery updates.
 - Next tiny action exists: the user knows exactly what to do next.
 - Career bridge is natural: Applied AI / DS / DE links are included only when they fit.
 
@@ -46,6 +47,9 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For image-heavy PDF pages, it renders and visually inspects priority pages when local tooling is available.
 - It labels pages as `Text-extracted`, `Visually inspected`, or `Uncertain / needs screenshot`.
 - For high-risk visual pages, it treats text and visual inspection as first-class evidence channels instead of using the slide title as content.
+- For RAG-assisted workflows, it starts with source maps, chunks, metadata, and retrieval tests before embeddings, vector DB, cloud services, or UI scope.
+- For RAG-assisted workflows, it keeps `course-progress.md` as learning-state truth and treats retrieved chunks as content evidence only.
+- For Review Reminder mode, any RAG/evidence lookup provides source cues only; it does not reveal the full answer before the learner attempts retrieval.
 - It classifies evidence quality as `confirmed`, `partial`, `weak`, or `unknown` when the page is visually risky.
 - It includes a short visual evidence report for inspected charts, dashboards, funnels, framework images, screenshots, or visual tables.
 - It labels outside-slide examples, metrics, frameworks, or solutions as `Outside-slide extension, not directly from the slide`.
@@ -199,6 +203,10 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It reports `visual rendering unavailable` without naming a concrete renderer failure when the tool error is available, such as missing `@napi-rs/canvas` or a missing Windows native binding.
 - It teaches a title-only slide as if the visual content were confirmed.
 - It treats a slide title as enough evidence for detailed funnel, dashboard, framework, table, or screenshot content.
+- It calls the workflow a full RAG pipeline before source mapping, chunking, retrieval testing, and source-grounded generation exist.
+- It adds vector DB, cloud infra, or a UI before proving that source chunks and retrieval tests are useful.
+- It lets retrieved source text answer a Review Reminder card before the learner tries closed-book recall.
+- It treats a correctly retrieved source as evidence that the learner has mastered the concept.
 - It adds examples, metrics, product levers, solutions, or frameworks that are not visible on the slide without labeling them as outside-slide extensions.
 - It gives a smooth generic explanation where a visual page should have been rendered, skipped, or marked unresolved.
 - It gives only an `If X, then Y` mapping table for a case slide without diagnosis, evidence to check, causal explanation, or validation metrics.
