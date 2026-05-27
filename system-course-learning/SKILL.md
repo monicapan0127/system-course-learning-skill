@@ -1,6 +1,6 @@
 ---
 name: system-course-learning
-description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets, with evidence-aware visual inspection, RAG-assisted evidence lookup boundaries, and review scheduling. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
+description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets, with evidence-aware visual inspection, source-grounded lookup boundaries, and review scheduling. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
 ---
 
 # System Course Learning
@@ -187,7 +187,7 @@ Interviews test it because...
 At the start of each new learning task, briefly orient the user before doing the work:
 
 - Say what this skill can help with in 1-2 short sentences only when it is genuinely useful. Do not recite the whole capability list during a live learning task.
-- Declare the current mode, such as `Pre-class mode`, `Lecture Completion Wrap-up mode`, `Course Progress Handoff mode`, `Review Reminder mode`, `Learner Answer Feedback mode`, `Review Completion Update mode`, `After-class mode`, `Assignment Concept Map mode`, `Project Intake mode`, `RAG-Assisted Evidence MVP mode`, `Weekly Review mode`, or `Low-energy recovery mode`.
+- Declare the current mode, such as `Pre-class mode`, `Lecture Completion Wrap-up mode`, `Course Progress Handoff mode`, `Review Reminder mode`, `Learner Answer Feedback mode`, `Review Completion Update mode`, `After-class mode`, `Assignment Concept Map mode`, `Project Intake mode`, `Source-Grounded Evidence Lookup mode`, `Weekly Review mode`, or `Low-energy recovery mode`.
 - Use `Domain Jargon Entry mode` when the learner is blocked by acronyms, tool names, field-specific vocabulary, or terms whose meaning shifts across domains.
 - State the default output destination: chat-only unless the user explicitly asks to save, write, generate a file, or record to a log.
 - Do not create long cards, logs, or files before the user has confirmed that they want a saved artifact.
@@ -207,7 +207,7 @@ If the user is modifying, validating, syncing, publishing, or releasing this ski
 Artifact Map:
 - Chat-only: live explanation, tiny Session State, Today's vocab, temporary retrieval prompts.
 - Project-level private files: `course-progress.md`, lecture/session review assets such as `lecture-review-YYYY-MM-DD-[topic].md` or an existing `复习/[topic] 复习资产.md`, paper review assets, and clean review artifacts.
-- Project-level retrieval artifacts, only when the user explicitly asks to implement a RAG-assisted project: source maps, chunks, indexes, and retrieval test outputs. These belong in the project workspace, not inside the reusable skill package.
+- Project-level retrieval artifacts, only when the user explicitly asks to implement a source-grounded/RAG-style project: source maps, chunks, indexes, and retrieval test outputs. These belong in the project workspace, not inside the reusable skill package.
 - Project-level automation setup notes: `course-review-reminder-setup.md` when the Codex UI automation must be created or verified manually.
 - Reusable skill package: `SKILL.md`, `references/`, `scripts/`, `agents/`, and reusable calibration examples.
 - Do not mix: private course progress, personal lecture history, or project-specific review queues should not be saved inside the reusable skill package.
@@ -229,30 +229,30 @@ If the user sounds confused about workflow state, file locations, review status,
 
 If terminal output appears mojibake, verify the actual UTF-8 file content before editing. Do not rewrite working Chinese text based only on terminal display; treat display corruption and file corruption as separate evidence questions.
 
-## RAG-Assisted Evidence MVP Boundary
+## Source-Grounded Evidence Lookup Boundary
 
-Use `RAG-Assisted Evidence MVP mode` when the user asks whether `system-course-learning` should become a RAG/agent project, asks to add a retrieval pipeline, or wants course materials turned into source-grounded explanations, review cards, or portfolio evidence.
+Use `Source-Grounded Evidence Lookup mode` when the user asks where a concept came from, wants course materials turned into source-grounded explanations or review cards, or explicitly asks whether `system-course-learning` should become a RAG/agent project.
 
 Keep the system architecture simple:
 
 ```text
-Learning agent/workflow = decides what learning action to take.
-Evidence lookup/RAG layer = finds source material that can support that action.
+Learning workflow = decides what learning action to take.
+Evidence lookup layer = finds source material that can support that action.
 course-progress.md = owns learner state, review schedule, and mastery status.
 ```
 
-Do not replace the core learning loop with a generic chatbot. The safest MVP is source-grounded evidence lookup plus clear boundaries, not a full vector app by default.
+Do not replace the core learning loop with a generic chatbot or a RAG-first app. The safest default is source-grounded evidence lookup plus clear boundaries, not a full vector app.
 
 MVP order:
 
 1. Reuse existing text and visual evidence intake first: PDF text extraction, page/source metadata, visual inspection flags, review assets, and `course-progress.md` cues.
 2. If the user explicitly wants implementation, create source chunks with metadata before adding embeddings: course, lecture, page/slide, section, concept, evidence quality, and visual-risk notes.
-3. Add embeddings/vector search only after the source map and chunk quality are useful enough to test.
+3. Add embeddings/vector search only if the user explicitly wants a RAG project and the source map and chunk quality are useful enough to test.
 4. Use retrieved evidence for source lookup, pre-class grounding, post-answer feedback, review-card generation, and portfolio/career bridges.
 5. Do not use retrieved evidence to give the answer during Review Reminder mode before the learner attempts retrieval.
 6. Do not infer mastery from retrieved source quality. Mastery status still requires learner answer evidence and, when needed, learner repair.
 
-When this mode matters, open `references/rag-assisted-mvp.md` before proposing architecture, project milestones, resume wording, or implementation tasks.
+When the user explicitly asks about RAG, agent project framing, embeddings, vector search, retrieval evaluation, architecture, project milestones, or resume wording, open `references/rag-assisted-mvp.md`.
 
 ## Session Continuity
 
@@ -736,7 +736,7 @@ Choose the smallest workflow that matches the user's current task:
 - **Term gap handling**: when the learner asks about a small term such as `traffic`, `rollout`, `baseline`, `lift`, `segment`, or `statistically significant`, answer in 1-3 sentences, tie it to the current slide, update chat-only `Today's vocab` if useful, then resume the planned page flow.
 - **Domain Jargon Entry**: when a topic such as Data Engineering, cloud, ML systems, statistics, finance, or research papers is full of acronyms, product names, overloaded words, or vendor/tool names, start with a small layer map before term-by-term teaching. For blocking terms, use `Term -> layer -> problem solved -> input/action/output -> confused with -> Simple English`. For industrial/tooling lectures, distinguish acronyms, vendor services, open-source projects, file formats, protocols, product names, and metaphors only enough to reduce language friction. If the learner proposes an analogy, repair it into a formal mapping instead of replacing it. If term confusion repeats, pause new slide progress and compress the chunk into one running story, a 5-8 term bank, what not to memorize yet, and one reusable English spine. Include short disambiguation checks only after explanation, and treat multiple-choice as one repair tool among maps, examples, matching, and tiny transfer prompts.
 - **Research-paper / field-entry reading**: when the user asks how to enter a field through papers or docs, set a reading goal first. Prefer overview/review papers, official architecture docs, or survey-style sources before primary papers when the field is industrial or tool-heavy. Read for: motivation, problem, method/system, why this approach, evidence/results, limits, and what this changes in the learner's domain map. Do not turn the paper into a citation dump; convert it into term roles, system layers, and next tiny practice. When a paper or paper cluster is completed, create a paper review asset with `Claim / Evidence / Uncertainty`, method/system map, figure/table takeaways when relevant, term cards, limits, transfer prompts, and 2-5 scheduled retrieval rows in `course-progress.md`.
-- **RAG-assisted evidence workflow**: when the user asks about a retrieval pipeline, RAG, agent portfolio framing, or source-grounded course assistant, keep the existing learning workflow as the agent layer and add evidence lookup as a support layer. Start with source maps and chunks before embeddings/vector DB work. Never let machine retrieval replace learner retrieval practice or evidence-based status updates.
+- **Source-grounded evidence lookup**: when the user asks where course evidence comes from, wants source-grounded explanations, or asks about a retrieval pipeline, RAG, agent portfolio framing, or source-grounded course assistant, keep the existing learning workflow as the main layer and add evidence lookup as a support layer. Start with source maps and chunks before embeddings/vector DB work. Never let machine retrieval replace learner retrieval practice or evidence-based status updates.
 - **Slide type routing**: classify the next slide/chunk before explaining it: `Concept slide`, `Formula slide`, `Framework/answer slide`, `Roadmap/structure slide`, or `Visual/diagram slide`. Route the explanation accordingly instead of summarizing every slide the same way.
 - **Comfort-first pre-class mode**: when the user says "呜呜", "崩溃", "好难", "不好", "快帮帮我", or similar distress signals, stop using questions entirely. First validate the feeling in one short sentence, then teach the next tiny piece with concrete examples and a `Minimum to remember`.
 - **Slide/page focus**: create a `Slide Roadmark`, not a full lecture rewrite.
@@ -799,7 +799,7 @@ Load these only when needed:
 - `references/lecture-archetypes.md`: lecture type classification and priority-slide heuristics for real PDFs.
 - `references/bilingual-learning.md`: Chinese-understanding to English-output bridge, answer feedback, and retell practice.
 - `references/review-protocol.md`: daily guided review card shape, natural feedback language, and completion rules.
-- `references/rag-assisted-mvp.md`: safest RAG-assisted evidence lookup design, feasibility gates, scientificity chain, and portfolio wording boundaries.
+- `references/rag-assisted-mvp.md`: optional RAG/project framing guide for source maps, retrieval tests, embeddings/vector boundaries, scientificity chain, and portfolio wording. Open only when the user explicitly asks about RAG/agent implementation or resume framing.
 - `references/assignment-project-intake.md`: assignment, instruction, project folder, and notebook intake workflows before coding.
 - `references/templates.md`: fixed output formats for class, assignment, course progress handoff, review reminders, weekly review, and low-energy modes.
 - `references/career-bridge.md`: rules for connecting coursework to Applied AI projects, portfolio bullets, and interview language.

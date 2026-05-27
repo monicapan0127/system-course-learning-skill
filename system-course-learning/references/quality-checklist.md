@@ -12,7 +12,7 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - Ownership preserved: AI does not replace the learner's explanation, validation, retelling, or tiny ownership check (`关答案小练习` / `关掉答案小练习`).
 - Feedback closes the loop: after AI diagnostic feedback, the learner is prompted for `My fix after feedback`.
 - High-risk claims are grounded: papers, formulas, statistical conclusions, assignment requirements, and model-performance claims include `Claim / Evidence / Uncertainty` when needed.
-- RAG-assisted evidence is bounded: retrieved sources support explanation and feedback, but do not replace learner retrieval practice or evidence-based mastery updates.
+- Source-grounded evidence lookup is bounded: retrieved sources support explanation and feedback, but do not replace learner retrieval practice or evidence-based mastery updates.
 - Next tiny action exists: the user knows exactly what to do next.
 - Career bridge is natural: Applied AI / DS / DE links are included only when they fit.
 
@@ -47,9 +47,9 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - For image-heavy PDF pages, it renders and visually inspects priority pages when local tooling is available.
 - It labels pages as `Text-extracted`, `Visually inspected`, or `Uncertain / needs screenshot`.
 - For high-risk visual pages, it treats text and visual inspection as first-class evidence channels instead of using the slide title as content.
-- For RAG-assisted workflows, it starts with source maps, chunks, metadata, and retrieval tests before embeddings, vector DB, cloud services, or UI scope.
-- For RAG-assisted workflows, it keeps `course-progress.md` as learning-state truth and treats retrieved chunks as content evidence only.
-- For Review Reminder mode, any RAG/evidence lookup provides source cues only; it does not reveal the full answer before the learner attempts retrieval.
+- For source-grounded/RAG-style project work, it starts with source maps, chunks, metadata, and retrieval tests before embeddings, vector DB, cloud services, or UI scope.
+- For source-grounded/RAG-style project work, it keeps `course-progress.md` as learning-state truth and treats retrieved chunks as content evidence only.
+- For Review Reminder mode, any source/evidence lookup provides source cues only; it does not reveal the full answer before the learner attempts retrieval.
 - It classifies evidence quality as `confirmed`, `partial`, `weak`, or `unknown` when the page is visually risky.
 - It includes a short visual evidence report for inspected charts, dashboards, funnels, framework images, screenshots, or visual tables.
 - It labels outside-slide examples, metrics, frameworks, or solutions as `Outside-slide extension, not directly from the slide`.
