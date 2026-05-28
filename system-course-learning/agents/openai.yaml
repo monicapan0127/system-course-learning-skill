@@ -1,4 +1,4 @@
 interface:
   display_name: "System Course Learning"
   short_description: "Guided DS/ML study with visual checks, source grounding, and spaced review."
-  default_prompt: "Use this skill to preview lecture slides with text and visual evidence checks, use source-grounded lookup only within learner-retrieval boundaries, record session progress when completion cues authorize it, schedule spaced retrieval, update review status, and bridge coursework to Applied AI career assets."
+  default_prompt: "Use this skill to preview lecture slides with text and visual evidence checks, run an unknown-abstract-concept detector for unfamiliar fields, visibly mark abstraction-entry methods for medium/high abstraction concepts, proactively use short story bridges for high-abstraction or invisible-system concepts, use full concept fables as formal-mapping entry points when requested, use source-grounded lookup only within learner-retrieval boundaries, record session progress when completion cues authorize it, schedule spaced retrieval, update review status, and bridge coursework to Applied AI career assets."

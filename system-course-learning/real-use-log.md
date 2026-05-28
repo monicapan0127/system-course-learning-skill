@@ -15,6 +15,97 @@ Skill change needed:
 Follow-up validation:
 ```
 
+## 2026-05-28 Unknown abstract concept detector
+
+Date: 2026-05-28
+Context: After ETL study was finished, the user noted that future unfamiliar domains will contain abstract concepts they cannot identify in advance and should not have to request help for.
+What happened:
+- Previous updates covered visible abstraction entry and automatic story bridge, but still needed a general detector for unfamiliar fields beyond known ETL examples.
+Expected behavior:
+- In any unfamiliar field, the system scans new concepts for hidden relationships, rules, guarantees, mechanisms, formulas, architectures, representations, model behavior, metrics, and overloaded domain terms.
+- If a concept matches those signals, the system uses visible abstraction support automatically.
+- The learner does not need to know or request that the concept is abstract.
+Evidence:
+- The user's ETL friction generalized from one topic to a broader problem: unfamiliar domains contain abstract concepts before the learner has enough schema to name them.
+Diagnosis:
+- Behavior/quality update.
+- The workflow needed a domain-general detector, not a list of ETL-specific examples.
+Skill change needed:
+- Add `Unknown Abstract Concept Detector` to `SKILL.md`.
+- Update templates, quality checklist, research foundations, and agent metadata.
+Follow-up validation:
+- Validate repo and installed copies.
+- Commit only skill-related files, leaving unrelated `review-protocol.md` changes unstaged.
+
+## 2026-05-28 Auto story bridge without user prompt
+
+Date: 2026-05-28
+Context: The user pointed out that normal learning cannot depend on them remembering to ask for fable-style learning.
+What happened:
+- The visible abstraction update still made full fable use depend too much on explicit user phrasing.
+- The user wants the system to decide when story-based grounding is helpful during normal study.
+Expected behavior:
+- Use `Auto Story Bridge` proactively for high-abstraction or invisible-system concepts unless the user asks for a terse/direct answer.
+- Keep normal-use story bridges short, then immediately map to the formal concept.
+- Keep the longer delayed-reveal fable for explicit fable/story requests or concept-challenge moments.
+Evidence:
+- Prior ETL friction showed that concepts such as orchestration, idempotency, lineage, executors, and data contracts need a mental model before formal labels.
+Diagnosis:
+- Behavior/quality update.
+- The workflow needed automatic route selection, not only visible route labels.
+Skill change needed:
+- Add automatic route selection to `SKILL.md`.
+- Update templates, quality checklist, research foundations, and agent metadata so story bridging can trigger without user prompting.
+Follow-up validation:
+- Validate repo and installed copies.
+- In future study, high-abstraction concepts should show `Abstraction entry: auto story bridge -> formal map` when that route is chosen.
+
+## 2026-05-28 Visible abstraction entry
+
+Date: 2026-05-28
+Context: After adding `Concept Fable Entry`, the user pointed out that previous abstraction-learning methods had been added to the files but were not visibly used during real study, such as the ETL walkthrough.
+What happened:
+- The workflow had grounding-first and fable rules, but they could remain hidden as background principles.
+- The user could not tell whether the assistant recognized a concept as abstract or whether the abstraction method was being used.
+Expected behavior:
+- Medium/high abstraction concepts should show a visible `Abstraction entry: ... -> formal map` route before explanation.
+- User-requested fables should start with `Learning route: fable first, formal map after reveal` and then actually use the fable workflow.
+- When unsure whether a concept feels abstract to the learner, treat it as abstract and ground it visibly.
+Evidence:
+- ETL-related concepts such as orchestration, idempotency, schema evolution, lineage, executors, and data contracts are abstract system guarantees or coordination patterns, not physical objects.
+Diagnosis:
+- Behavior/quality update.
+- The earlier rule existed but was too easy to miss at use time.
+Skill change needed:
+- Add an abstractness detector and visible route-line requirement to `SKILL.md`.
+- Add visible abstraction-entry requirements to templates, quality checklist, research guardrails, and agent metadata.
+Follow-up validation:
+- Validate repo and installed copies.
+- In future learning turns, treat visible route lines as the smoke test that abstraction support is actually active.
+
+## 2026-05-28 Concept fable entry
+
+Date: 2026-05-28
+Context: The user proposed a prompt that asks the assistant to choose a graduate-level concept from a domain, explain it indirectly through a fable, reveal the concept near the end, and then explain the real concept clearly.
+What happened:
+- The prompt is useful for entering abstract concepts, but could create a false feeling of understanding if the story is not mapped back to the formal concept.
+- The user asked to add the method to the shared learning workflow.
+Expected behavior:
+- Use story/fable mode only when requested or clearly helpful for a high-abstraction concept.
+- The fable should create intuition, then reveal the concept and return to a formal definition, mapping table, assumptions, analogy limits, nearby-concept boundaries, a small self-explain prompt, and `Simple English`.
+Evidence:
+- Existing workflow already uses grounding-first teaching, analogy repair, and concreteness fading.
+- The added method extends those rules from small examples into a deliberate narrative-entry template.
+Diagnosis:
+- Behavior/resource/scientificity update.
+- The change belongs in `system-course-learning` as an optional concept-entry mode, not as the default teaching mode for every slide.
+Skill change needed:
+- Add `Concept Fable Entry` rules to `SKILL.md`.
+- Add a reusable template, quality checks, research guardrails, and agent metadata wording.
+Follow-up validation:
+- Validate repo and installed copies.
+- Forward-test with a user-style fable prompt when time permits.
+
 ## 2026-05-28 Source-grounded learning boundary
 
 Date: 2026-05-28

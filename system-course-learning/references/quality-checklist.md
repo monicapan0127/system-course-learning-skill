@@ -21,8 +21,12 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - It avoids a long page-by-page rewrite.
 - For pre-class, it teaches in plain language before checking recall.
 - For pre-class, it does more than paraphrase slide headings or the table of contents.
+- For unfamiliar fields or new concept names, the output does not assume the learner can identify what is abstract; it uses `Unknown Abstract Concept Detector` and grounds relationships, rules, guarantees, hidden mechanisms, metrics, formulas, model behavior, architecture, representations, and overloaded terms.
 - For pre-class, new abstract concepts start with a concrete anchor before formal terminology, formulas, metrics, or frameworks.
+- For medium/high abstraction concepts, the output visibly marks the method with `Abstraction entry: ... -> formal map` or an equivalent route line before explanation.
+- For high abstraction or invisible system rules, the output proactively uses `Auto Story Bridge` unless the user asked for a terse/direct answer.
 - For pre-class, concrete examples are explicitly faded back into a reusable structure, formula, metric, framework, or `Simple English` sentence.
+- For user-requested fables, parables, allegories, stories, or metaphorical explanations, the output visibly starts with a fable-first route line, then the narrative is followed by a formal reveal, definition, story-to-concept mapping, analogy limits, assumptions/boundaries, nearby-concept distinctions, a small self-explain prompt, and `Simple English`.
 - For high-abstraction concepts, it includes a small structure map such as `input -> action/process -> output -> evaluation`.
 - For jargon-dense material, it builds a small domain layer map before turning terms into a glossary.
 - For tool-organized technical decks, it reshuffles the material by stable system role when that would make the learner's mental model clearer.
@@ -185,8 +189,13 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - The pre-class output contains many question marks or question lists that make the learner feel tested instead of guided.
 - The pre-class output asks a check question after the user has said they are overwhelmed, stuck, upset, or not being helped.
 - The pre-class output says a question is important but leaves it unanswered.
+- The output waits for the learner to know enough about a new field to identify which concepts are abstract.
 - The pre-class output waits for the learner to say "abstract", "I do not understand", or "no physical object" before grounding a new abstract concept.
+- The output waits for the learner to explicitly request a fable/story before using a story bridge for a high-abstraction concept that would benefit from one.
+- The pre-class output claims to handle abstraction, but the learner cannot see any concrete anchor, route line, story, worked example, analogy repair, formal map, or `Simple English` handoff.
 - The pre-class output gives a real-world example but never fades it back into a formal term, formula, metric, framework, or reusable English sentence.
+- The output tells a charming fable or story but never reveals the formal concept, mapping, analogy limits, assumptions, or nearby-concept boundaries.
+- The story contains details that do not map to the formal concept, causing misleading intuition that is never corrected after the reveal.
 - The pre-class output jumps directly into KPI, A/B test, regularization, iid, causality, pipeline, orchestration, embedding, or other abstract terms without first giving a concrete anchor when the concept is first introduced.
 - The output treats jargon as a dictionary list instead of placing terms in a domain/system layer.
 - The output keeps following the slide's tool order when the learner needs the material regrouped by system role.
