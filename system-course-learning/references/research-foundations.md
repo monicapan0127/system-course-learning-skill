@@ -12,7 +12,9 @@ Use this file as a compact evidence map when revising the skill. Keep claims mod
 | Spaced review | Distributed practice | Schedule active concepts across short and medium intervals instead of rereading everything at once. |
 | Review asset plus scheduled card hooks | Retrieval practice, spacing, cognitive load management, and durable handoff design | After a full lecture or paper session, compress the material into a review asset, but schedule only a small high-value/shaky subset in `course-progress.md` so daily review is actionable. |
 | Small pre-class chunks | Cognitive load theory | Explain 1-3 pages, one dense visual, or one hard concept at a time before asking the learner to perform. |
-| Grounding-first abstraction learning | Concreteness fading, cognitive load management, and transfer research | For new abstract concepts, start with a concrete anchor, map the reusable structure, then fade to the formal term, formula, metric, or framework. Do not wait for the learner to complain that the idea is abstract. |
+| Grounding-first abstraction learning | Concreteness fading, cognitive load management, and transfer research | For new abstract concepts, start with a concrete anchor or auto story bridge, map the reusable structure, then fade to the formal term, formula, metric, or framework. Do not wait for the learner to complain that the idea is abstract. |
+| Unknown abstract concept detector | Cognitive load management, disciplinary language, and transfer research as local design guidance | In unfamiliar fields, assume the learner cannot yet identify which concepts are abstract. Proactively ground relationships, rules, guarantees, hidden mechanisms, metrics, formulas, model behavior, architecture, representations, and overloaded terms. |
+| Auto Story Bridge / Concept fable entry | Concreteness fading, analogical encoding, curiosity/prediction-error as a local design hypothesis, and self-explanation research | Use a short story bridge proactively for high-abstraction or invisible-system concepts when it helps the learner form a mental model. Use the full fable/delayed-reveal version when requested, then force a formal story-to-concept map, analogy limits, assumptions, nearby-concept boundaries, and a tiny self-explain prompt. |
 | Case comparison for transfer | Analogical encoding and worked-examples research | For high-value or high-abstraction concepts, use one near example and one farther example only when it helps reveal the common structure; do not let examples replace the abstraction. |
 | Domain-jargon entry | Disciplinary language, technical vocabulary, and cognitive load research | Treat jargon as system map labels rather than isolated words. Build a layer map, explain each blocking term by role and input/action/output, then use small disambiguation checks to repair term boundaries. |
 | Jargon disambiguation checks | Jargon quizzing plus retrieval-practice research | Use 2-3 low-pressure multiple-choice, matching, or "which layer?" checks after explanation to distinguish easily confused terms. Do not overclaim conceptual mastery from term-definition quiz performance. |
@@ -31,16 +33,48 @@ Use this file as a compact evidence map when revising the skill. Keep claims mod
 Use this chain for pre-class concepts that are hard to picture:
 
 ```text
-Concrete anchor -> structure map -> formal representation -> near/far comparison -> tiny transfer
+Concrete anchor or auto story bridge -> structure map -> formal representation -> near/far comparison -> tiny transfer
 ```
 
 Guardrails:
 
 - Concrete examples lower the entry barrier, but they are not the learning goal.
+- Make the entry method visible when the learner has asked for abstraction support; hidden grounding rules are easy for the assistant to skip and hard for the learner to trust.
+- Do not wait for the learner to ask for a story bridge when the concept is high abstraction or invisible system logic; choose the route automatically.
+- In unfamiliar fields, do not rely on the learner to label concepts as abstract; the system must scan for hidden relationships, rules, guarantees, mechanisms, formulas, architectures, representations, and overloaded terms.
 - Always strip away distracting story details and name the general relationship.
 - Return to the formal language the learner will need for assignments, interviews, formulas, code, or project work.
 - Use near/far comparisons only for high-value or high-abstraction concepts; otherwise a single tiny example is enough.
 - Treat the bilingual ladder as a local design choice, not as a direct research claim about bilingual instruction.
+
+## Auto Story Bridge And Concept Fable Entry Rule
+
+Use the short version proactively when a high-abstraction or invisible-system concept needs a mental model:
+
+```text
+short story/scenario -> formal concept name -> role map -> limit -> Simple English
+```
+
+Use the full version when the learner explicitly asks to understand a graduate-level concept through a fable, parable, allegory, story, metaphorical explanation, or delayed reveal:
+
+```text
+fable intuition -> delayed reveal -> formal definition -> story-to-concept map -> analogy limits -> assumptions/boundaries -> tiny self-explain -> transfer sentence
+```
+
+Mechanisms:
+
+- Narrative can lower the entry barrier and make a high-abstraction structure easier to hold in working memory.
+- Delayed reveal can increase curiosity and attention, but it can also create an illusion of understanding if the story is not mapped back to formal structure.
+- The learning value comes from the reveal and mapping step, not from the story alone.
+
+Guardrails:
+
+- Use one concept only.
+- Start with a visible learning route line, but do not reveal the concept name too early when delayed reveal is part of the request.
+- Do not use suspense when the user needs a direct assignment answer, proof, formula derivation, or source-grounded claim.
+- After the reveal, strip away distracting story details and name the reusable formal relationship.
+- Always include where the analogy breaks so the learner does not over-transfer the fable.
+- End with a small self-explain prompt or transfer sentence, not a long quiz.
 
 ## Jargon And Field-Entry Rule
 

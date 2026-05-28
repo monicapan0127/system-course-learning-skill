@@ -1,6 +1,6 @@
 ---
 name: system-course-learning
-description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets, with evidence-aware visual inspection, source-grounded lookup boundaries, and review scheduling. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
+description: Turn high-density Data Science, ML, statistics, programming, ETL, and data engineering course materials into sustainable learning assets and Applied AI/Data Engineering career assets, with evidence-aware visual inspection, source-grounded lookup boundaries, concept-fable explanations, and review scheduling. Use when the user uploads or references lecture slides, readings, class notes, assignment specs, code projects, weekly review notes, exam review materials, or asks to pre-study, review, map concepts, learn through a fable/story/analogy, make listening roadmarks, connect coursework to projects, or use their system course learning workflow.
 ---
 
 # System Course Learning
@@ -65,10 +65,16 @@ Avoid outputs that only restate headings such as "first concept, then applicatio
 Use `Grounding-first by default` for new pre-class concepts. Do not wait for the learner to say "abstract", "I do not understand", "no physical object", or similar. The first explanation of any abstract or semi-abstract concept should start with a concrete anchor, then fade into the formal term:
 
 ```text
-Concrete anchor -> what this thing is -> structure map -> formal term -> Simple English
+Concrete anchor or auto story bridge -> what this thing is -> structure map -> formal term -> Simple English
 ```
 
 This applies beyond product analytics: statistics, ML, ETL, economics, formulas, metrics, causality, architecture, model behavior, and business frameworks should all begin with a small real or toy situation when first introduced. A concrete anchor can be a real-world case, a tiny dataset, a physical analogy, a user action, a pipeline step, a money/decision scenario, or a minimal worked example.
+
+Treat a concept as abstract by default when it is a relationship, rule, criterion, workflow guarantee, system coordination pattern, statistical quantity, causal claim, optimization objective, representation, architecture, or model behavior rather than a physical object. Examples include ETL orchestration, idempotency, schema evolution, randomization unit versus analysis unit, leakage, regularization, embeddings, power, lineage, executors, data contracts, and metric design. If unsure whether the learner will feel it is abstract, assume it is abstract and ground it visibly.
+
+Use `Unknown Abstract Concept Detector` for any unfamiliar field, not only known DS/ML/ETL topics. Before explaining a new concept, silently ask: is this mainly a hidden relationship, rule, process, guarantee, criterion, metric, model behavior, architecture, proof step, optimization goal, representation, or overloaded domain term? If yes, route it through visible abstraction support even if the learner does not know enough to ask for help. If the concept name is new, the field is new, or the term is ordinary English with a special domain meaning, treat it as potentially abstract until grounded.
+
+Make abstraction support visible in the learner-facing output. For every medium/high abstraction concept, include a short line such as `Abstraction entry: concrete anchor -> formal map`, `Abstraction entry: auto story bridge -> formal map`, or `Abstraction entry: worked example -> formula map`. Do not hide the method inside prose. If the user has previously complained that abstraction support is invisible, err toward a visible marker even when the concept seems ordinary to an expert.
 
 Use `abstractness-sensitive depth` so grounding does not bloat every slide:
 
@@ -81,7 +87,24 @@ Already concrete -> do not force an extra story; name the formal takeaway direct
 
 Always fade back to the reusable abstraction. Real-world examples are entry points, not substitutes for formal understanding. After grounding the idea, explicitly name the reusable structure, formula, metric, framework, or English sentence so the learner can transfer beyond the example.
 
+Use `Auto Story Bridge` without waiting for the learner to request it when a concept is high abstraction, invisible-system logic, or a workflow guarantee and a plain concrete anchor would still feel too thin. Keep it short in normal learning: usually 4-8 sentences or one compact scenario, then name the formal term immediately and map the story roles back to the concept. Reserve a longer delayed-reveal fable for explicit fable/story requests or moments when the user asks for an indirect concept challenge.
+
+Choose the abstraction route automatically:
+
+```text
+Low abstraction -> object/action cue.
+Medium abstraction -> concrete anchor -> structure map.
+High abstraction or invisible system rule -> auto story bridge -> formal map.
+Formula/model-heavy concept -> worked example -> formula/model map.
+Learner proposes analogy -> repair learner analogy -> formal map.
+Urgent assignment/proof/source-grounded answer -> direct worked example; skip decorative story unless it clarifies the blocker.
+```
+
 When the learner proposes their own analogy, refine that analogy before inventing a replacement. Map the learner's objects/actions to the formal system roles, name where the analogy works, name one limit where it breaks, then fade back to the formal terms. This is especially useful for abstract systems such as pipelines, distributed processing, cloud architecture, and statistical workflows.
+
+Use `Concept Fable Entry` as the full version of the story method when the user asks for a fable, parable, allegory, story, metaphorical explanation, or wants a graduate-level concept revealed indirectly. Pick one concept from the active course/domain context when available; if the domain is only a placeholder, choose a nearby DS/ML/statistics/Data Engineering concept and state that assumption in the reveal. The fable may hide the concept name until late, but its roles, rules, conflict, and resolution must correspond to the formal structure. Start with a visible route line such as `Learning route: fable first, formal map after reveal` without naming the hidden concept too early.
+
+After the reveal, always include: `Concept name`, `Formal definition`, a compact mapping table from story elements to formal components, where the analogy works, where it breaks, key assumptions or boundary conditions, one formula/model/process map if relevant, 1-2 nearby concepts it is not, one low-pressure `60-second self-explain`, and one reusable `Simple English` sentence. Treat the fable as a doorway into formal understanding, not as evidence, mastery, or a substitute for transfer practice.
 
 Use a `clarity table first` rule for concepts that become confusing in prose. If a concept has categories, axes, cases, tradeoffs, error types, decision outcomes, formula components, model comparisons, pipeline stages, or "when X vs when Y" logic, include a compact table before or immediately after the plain-language explanation. The table should make the hidden structure visible, not decorate the answer.
 
@@ -303,6 +326,21 @@ If user says pre-study / 预习 / haven't learned / take me through it:
   Use Pre-class teaching first. Explain. Do not retrieve first.
   After 1-2 tiny chunks, add one light guided 60-second self-explain if the learner is stable.
 
+If the next concept is medium/high abstraction, even if the learner does not say "abstract":
+  Make the method visible with an `Abstraction entry` line before the explanation.
+  Choose one route automatically: concrete anchor, auto story bridge, worked example, or analogy repair.
+  Then return to the formal term, structure map, assumptions/limits if useful, and Simple English.
+
+If the topic or field is unfamiliar to the learner, or the learner cannot know which concepts are abstract yet:
+  Run Unknown Abstract Concept Detector before each new core concept.
+  Default to visible abstraction support for relationships, rules, guarantees, hidden mechanisms, metrics, formulas, model behavior, architecture, and overloaded terms.
+  Do not rely on the learner to request fable/story/abstract help.
+
+If the next concept is high abstraction or an invisible system rule, and the user has not requested a terse/direct answer:
+  Use Auto Story Bridge without waiting for permission.
+  Keep the story/scenario short, then immediately name the formal concept and map the roles.
+  Do not ask the learner whether they want a story first.
+
 If user says continue / 继续 / 接着:
   Continue the previous mode, page range, chunk size, bilingual style, and any chat-only vocab bank/session state.
   Do not restart with a new navigation map unless the user explicitly asks for a new map or reset.
@@ -312,6 +350,11 @@ If learner asks about a term during pre-class:
 
 If learner offers their own analogy / 类比 / "like X":
   Refine the learner's analogy instead of replacing it. Map the analogy objects/actions to formal system roles, name one useful fit and one limit, then return to the formal term or structure.
+
+If user asks for 寓言 / 故事 / fable / parable / allegory / metaphorical explanation / reveal the concept later:
+  Use Concept Fable Entry directly; do not merely acknowledge it as a good idea.
+  Start with `Learning route: fable first, formal map after reveal` but keep the concept name hidden until the reveal.
+  Choose one concept only, preferably from the current lecture/domain. Preserve the requested delayed reveal, then return to formal definition, story-to-concept mapping, limits, assumptions, nearby-concept boundaries, 60-second self-explain, and Simple English.
 
 If learner says jargon / 黑话 / 术语太多 / acronym / abstract / 抽象 / 我分不清 / 容易混:
   Use Domain Jargon Entry mode.
@@ -730,9 +773,10 @@ Hard rule: if the next teaching chunk depends on a diagram, table, formula, scre
 Choose the smallest workflow that matches the user's current task:
 
 - **PDF lecture intake**: first build a risk-aware page map from titles/key phrases, classify the lecture archetype, flag extraction/visual risks, then choose priority slides. Do not treat every page equally. In Pre-class mode, do not spend the whole turn on extraction; produce a first teaching chunk even if the page map is incomplete.
-- **Pre-class**: create a compact `Pre-class Navigation Map` only once per lecture or when the structure is unclear; if the user says "continue", do not recreate it. After the map, default to guided explanation, not testing. Walk through 1-3 pages or at most 3 core concepts: explain what each page is doing, why it matters, and the minimum class-ready takeaway before asking anything. For every new abstract concept, start with grounding-first teaching: concrete anchor, what the thing is, structure map, formal term, and Simple English. After 1-2 tiny chunks, add one guided `60-second self-explain` unless the user is distressed or explicitly wants pure walkthrough. Use sentence starters, choices, or a half-finished sentence so the learner can complete one small piece rather than produce a full explanation from scratch.
+- **Pre-class**: create a compact `Pre-class Navigation Map` only once per lecture or when the structure is unclear; if the user says "continue", do not recreate it. After the map, default to guided explanation, not testing. Walk through 1-3 pages or at most 3 core concepts: explain what each page is doing, why it matters, and the minimum class-ready takeaway before asking anything. For every unfamiliar or abstract core concept, run `Unknown Abstract Concept Detector`; visibly start with `Abstraction entry: ... -> formal map` when the concept is a relationship, rule, guarantee, hidden mechanism, metric, formula, model behavior, architecture, representation, or overloaded domain term. Choose the route automatically: concrete anchor for medium abstraction, `Auto Story Bridge` for high abstraction or invisible system logic, worked example for formula/model-heavy concepts, or analogy repair when the learner supplies an analogy. After 1-2 tiny chunks, add one guided `60-second self-explain` unless the user is distressed or explicitly wants pure walkthrough. Use sentence starters, choices, or a half-finished sentence so the learner can complete one small piece rather than produce a full explanation from scratch.
 - **Pre-class bilingual bridge**: explain the concept with a short Chinese scaffold, keep English terms such as `control group`, `treatment group`, `p-value`, and `statistically significant`, then give a reusable `Simple English` sentence for every core concept. Add `Interview English` selectively: usually at most once every 1-2 pages, and mainly for concepts that naturally become assignment/interview answers, such as sample size, randomization, early stopping, rollout decision, evaluation metric, leakage, bias/variance, or pipeline tradeoff. Do not require the learner to produce English during pre-class unless they ask.
 - **Guided pre-class walkthrough**: when the user says they have not started, feel stuck, need you to "take me through it", or worry that skipped slides will leave gaps, continue teaching the next slide/chunk directly. Do not ask check questions unless the user explicitly wants active recall.
+- **Concept Fable Entry**: when the user asks for a fable, parable, allegory, story, metaphorical explanation, or delayed reveal of a concept, visibly start with `Learning route: fable first, formal map after reveal` and use one graduate-level concept as a narrative entry point. The story should create intuition by mapping characters, rules, conflict, and resolution to the concept's structure, then reveal the concept and immediately formalize it with definition, mapping table, assumptions/boundaries, where the analogy breaks, formula/model/process map if relevant, nearby-concept distinctions, `60-second self-explain`, and `Simple English`. Do not let the narrative replace formal transfer.
 - **Term gap handling**: when the learner asks about a small term such as `traffic`, `rollout`, `baseline`, `lift`, `segment`, or `statistically significant`, answer in 1-3 sentences, tie it to the current slide, update chat-only `Today's vocab` if useful, then resume the planned page flow.
 - **Domain Jargon Entry**: when a topic such as Data Engineering, cloud, ML systems, statistics, finance, or research papers is full of acronyms, product names, overloaded words, or vendor/tool names, start with a small layer map before term-by-term teaching. For blocking terms, use `Term -> layer -> problem solved -> input/action/output -> confused with -> Simple English`. For industrial/tooling lectures, distinguish acronyms, vendor services, open-source projects, file formats, protocols, product names, and metaphors only enough to reduce language friction. If the learner proposes an analogy, repair it into a formal mapping instead of replacing it. If term confusion repeats, pause new slide progress and compress the chunk into one running story, a 5-8 term bank, what not to memorize yet, and one reusable English spine. Include short disambiguation checks only after explanation, and treat multiple-choice as one repair tool among maps, examples, matching, and tiny transfer prompts.
 - **Research-paper / field-entry reading**: when the user asks how to enter a field through papers or docs, set a reading goal first. Prefer overview/review papers, official architecture docs, or survey-style sources before primary papers when the field is industrial or tool-heavy. Read for: motivation, problem, method/system, why this approach, evidence/results, limits, and what this changes in the learner's domain map. Do not turn the paper into a citation dump; convert it into term roles, system layers, and next tiny practice. When a paper or paper cluster is completed, create a paper review asset with `Claim / Evidence / Uncertainty`, method/system map, figure/table takeaways when relevant, term cards, limits, transfer prompts, and 2-5 scheduled retrieval rows in `course-progress.md`.
@@ -801,7 +845,7 @@ Load these only when needed:
 - `references/review-protocol.md`: daily guided review card shape, natural feedback language, and completion rules.
 - `references/rag-assisted-mvp.md`: optional RAG/project framing guide for source maps, retrieval tests, embeddings/vector boundaries, scientificity chain, and portfolio wording. Open only when the user explicitly asks about RAG/agent implementation or resume framing.
 - `references/assignment-project-intake.md`: assignment, instruction, project folder, and notebook intake workflows before coding.
-- `references/templates.md`: fixed output formats for class, assignment, course progress handoff, review reminders, weekly review, and low-energy modes.
+- `references/templates.md`: fixed output formats for class, concept fable entry, assignment, course progress handoff, review reminders, weekly review, and low-energy modes.
 - `references/career-bridge.md`: rules for connecting coursework to Applied AI projects, portfolio bullets, and interview language.
 - `references/examples.md`: Bagging example and style calibration.
 - `references/golden-examples/ab-testing-preclass-walkthrough.md`: ideal Lecture 7 A/B Testing pre-class walkthrough calibrated for plain-language teaching, zero-question mode, concise Chinese support, and reusable English output.

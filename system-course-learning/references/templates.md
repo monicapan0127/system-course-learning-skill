@@ -11,8 +11,12 @@ Default style:
 - Pre-class bilingual ratio: 1-3 short Chinese sentences per concept, English terms inside the explanation, then one reusable `Simple English` sentence immediately after.
 - Pre-class chunk budget: default to 1-3 pages, or 1 dense diagram/formula/concept; never exceed 3 core concepts in one response unless the user asks for complete notes.
 - For pre-class, prefer plain-language guided explanation over retrieval-first prompts or heading paraphrases.
-- For pre-class, use grounding-first teaching by default for new abstract concepts: concrete anchor, what the thing is, structure map, formal term, and Simple English.
+- For pre-class, use grounding-first teaching by default for new abstract concepts: concrete anchor or auto story bridge, what the thing is, structure map, formal term, and Simple English.
+- For unfamiliar fields or new concept names, run `Unknown Abstract Concept Detector`: if the concept is a relationship, rule, guarantee, hidden mechanism, metric, formula, model behavior, architecture, representation, or overloaded term, use visible abstraction support without waiting for the learner to ask.
+- For medium/high abstraction concepts, make the learning method visible with a short `Abstraction entry: ... -> formal map` line before the explanation.
+- For high abstraction or invisible system rules, use `Auto Story Bridge` proactively unless the user has asked for a terse/direct answer.
 - Examples are entry points, not endpoints. After a concrete case, fade back to the reusable structure, formula, metric, framework, or English sentence.
+- For user-requested fables, stories, parables, allegories, or metaphorical explanations, use one concept only, start with `Learning route: fable first, formal map after reveal`, and force a reveal-to-formal-map step after the story.
 - For jargon-dense fields, place terms on a small domain layer map before teaching definitions. Use term cards, confused-with boundaries, and tiny examples before any disambiguation checks.
 - For pre-class, prefer declarative explanation over question-heavy prose. Default to zero questions unless the user explicitly asks for active recall, quiz mode, or checking.
 - For pre-class, if the slide or outline contains important questions, answer them immediately instead of showing them as prompts.
@@ -21,7 +25,7 @@ Default style:
 
 ## Template Index
 
-- Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `PDF Render Fallback Note`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
+- Pre-class and visual evidence: `Pre-class Navigation Map`, `Pre-class PDF Startup`, `PDF Render Fallback Note`, `Visual Evidence Report`, `Adaptive Slide Explanation`, `Pre-class Plain-language Walkthrough`, `Concept Fable Entry`, `Continue Rule`, `Comfort-first Pre-class Walkthrough`.
 - Jargon and field entry: `Domain Jargon Map`, `Jargon Term Card`, `Disambiguation Repair`, `Research Paper Entry Pass`.
 - After-class and ownership: `Post-class Retrieval Card`, `AI Socratic Feedback`, `Mistake / Confusion Diagnosis`, `After-class Lecture Card`.
 - Assignment and project work: `Assignment Concept Map`, `Project Reading Note`, `Notebook / Code Intake`, `Rendered HTML Intake`, `Completed Assignment Review`, `Correctness Check Map`, `After-assignment Reverse Card`.
@@ -454,6 +458,14 @@ Use this when the user asks you to take them through a lecture, says they have n
 ```text
 ## Page X: [slide title / topic]
 
+Abstraction entry, if this is a medium/high abstraction concept:
+- Route: [concrete anchor / auto story bridge / worked example / analogy repair] -> formal map
+- Why this counts as abstract:
+- Unknown-concept signal: [new field / new term / hidden rule / formula / model behavior / overloaded word]
+
+Auto Story Bridge, if route is high abstraction or invisible system logic:
+-
+
 This page is really saying:
 -
 
@@ -506,6 +518,51 @@ Minimum to remember:
 
 Next:
 I will continue with pages X-Y.
+```
+
+## Concept Fable Entry
+
+Use this when the user asks for a graduate-level concept to be taught through a fable, parable, allegory, story, metaphorical explanation, or delayed reveal. Prefer one concept from the current lecture/domain. If no domain is available, choose a nearby DS/ML/statistics/Data Engineering concept and name that assumption after the reveal.
+
+```text
+Learning route: fable first, formal map after reveal.
+
+## A fable
+
+[Tell a short fable without naming the concept too early. The characters, rules, conflict, and resolution should correspond to the concept's actual structure.]
+
+The reveal:
+- The concept is:
+
+Formal definition:
+-
+
+Story-to-concept map:
+| Story element | Formal component | Why it matters |
+| --- | --- | --- |
+| | | |
+
+Where the analogy works:
+-
+
+Where the analogy breaks:
+-
+
+Key assumptions / boundary conditions:
+-
+
+Formula / model / process map, if relevant:
+-
+
+Nearby concepts this is not:
+- Concept A:
+- Concept B:
+
+60-second self-explain:
+- You do not need a perfect answer. Finish one: "This concept is mainly about ___"; "The fable represents it because ___"; "The analogy breaks when ___."
+
+Simple English:
+-
 ```
 
 ## Clarity Table Patterns
