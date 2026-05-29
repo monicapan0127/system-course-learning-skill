@@ -235,3 +235,24 @@ Skill change needed:
 Follow-up validation:
 - Verify installed `update-skill` and `system-course-learning` mention per-run project conversation/page behavior.
 - Do not mark Course Review Reminder fully configured until an actual run confirms whether Codex creates a new page.
+
+## 2026-05-29 Micro-answer review and completion boundary
+
+Date: 2026-05-29
+Context: Daily Guided Review asked for two short Simple English attempts. The learner answered with one sentence per card, then sent `复习完毕`.
+What happened:
+- The answers were directionally correct but covered phrase-level recall more than full mechanism recall.
+- Feedback correctly supplied complete reference answers and kept both concepts at `improving`.
+- Completion update needed to close the round without forcing more output while still avoiding an inflated `solid` status.
+Expected behavior:
+- A one-sentence Simple English attempt counts as valid retrieval evidence.
+- The feedback stage should diagnose the short answer, then provide a complete independent reference answer.
+- The completion stage may close a short-answer round conservatively as `improving` and schedule a short repair retrieval for missing mechanism or transfer evidence.
+- Automation memory should distinguish selected, answered, feedback given, completed/progress updated, and assisted/not closed-book.
+Diagnosis:
+- Behavior issue in review protocol boundaries, not a new skill or versioned workflow.
+- The workflow needed an evidence ladder: phrase recall can support `improving`, while `solid` needs mechanism-level or transfer-level evidence.
+Skill change needed:
+- Patch `system-course-learning` review instructions and review protocol reference.
+- Sync the project-level `review-protocol.md` used by the current Course Review Reminder.
+- Validate the skill and, if release is requested, sync installed/runtime and publish through the normal source-of-truth workflow.

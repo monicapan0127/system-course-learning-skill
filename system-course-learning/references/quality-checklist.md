@@ -143,11 +143,15 @@ Use this checklist to judge whether a System Course Learning output is actually 
 - If too many concepts are due, it keeps the rest scheduled and names the next highest due item instead of creating a giant catch-up list.
 - If no concepts are due, it says so and optionally names the next upcoming review date.
 - If a concept bundles more than 4 subtopics, it either shows today's sub-focus or splits future cards instead of treating one repaired subpart as whole-concept mastery.
+- For large concepts, today's sub-focus is a mechanism chain rather than another mini-wall of terms, for example `effect size -> sample size -> power`.
 
 ## Review Completion Check
 
 - It does not guess review quality when the learner only says `复习好了` or `review_done`.
 - If retrieval evidence is already available, it updates status from that evidence without asking another unnecessary question.
+- It treats a one-sentence `Simple English` attempt as valid Micro-Answer Review evidence, then distinguishes phrase recall from mechanism recall and transfer recall.
+- It does not mark `solid` from phrase recall alone; phrase recall can support `improving`, while `solid` requires mechanism-level or transfer-level evidence.
+- If a short-answer round already received feedback, completion can close the round conservatively as `improving` with a short repair retrieval instead of forcing more same-session output.
 - If quality is unclear, it asks one lightweight status question and then updates `course-progress.md`.
 - If the learner does not want to break status down, it defaults to `improving` and schedules the next practical retrieval.
 - If AI supplied a transfer example during feedback, the learner gets one nearby example prompt unless low-energy.
