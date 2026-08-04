@@ -15,6 +15,29 @@ Skill change needed:
 Follow-up validation:
 ```
 
+## 2026-07-08 Pre-class Navigation Map depth
+
+Date: 2026-07-08
+Context: During ECON511 Lecture 6 pre-class work from `6.pptx`, the first navigation map was too directory-like. The learner asked for the map to be more expanded, detailed, and logical, and asked to use China rather than Australia as the running example.
+What happened:
+- The workflow produced a useful but shallow map: it listed slide groups and major topics, but did not fully explain the lecture's reasoning chain or why one module leads to the next.
+- A later repair used a better chain, such as `GNE -> GDP -> GNI -> GNDI -> CA -> FA -> external wealth`, but that behavior was not yet explicit enough in the reusable skill rules.
+Expected behavior:
+- A `Pre-class Navigation Map` should be a logic map, not a table of contents.
+- It should show the lecture-level big question, a learner-relevant running concrete anchor, the master formula/process spine, module arcs, why each section leads to the next, priority slides, and the first tiny teaching chunk.
+- If the learner corrects the anchor case, such as asking for China instead of Australia, subsequent maps and explanations should adopt that anchor.
+Evidence:
+- User wording: `Navigation Mapk可以再展开一些，要详细要有逻辑` and earlier `举例从中国开始而不是澳洲`.
+Diagnosis:
+- Behavior/instruction issue in the pre-class intake and template layer.
+- The existing instruction said to create a compact navigation map but did not define the minimum logic depth needed for unfamiliar economics lectures.
+Skill change needed:
+- Add a `Pre-class Navigation Map Depth Rule` to `SKILL.md`.
+- Update the `Pre-class Navigation Map` template so future outputs include big question, running anchor, master spine, module arcs, priority path, and first tiny chunk.
+Follow-up validation:
+- Validate the installed skill.
+- Forward-test can be skipped for this narrow template/instruction patch; the real ECON511 example already supplies a concrete expected behavior.
+
 ## 2026-05-28 Unknown abstract concept detector
 
 Date: 2026-05-28
