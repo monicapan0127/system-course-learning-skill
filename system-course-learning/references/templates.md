@@ -10,6 +10,7 @@ Default style:
 - Keep clarity tables compact: usually 3-5 rows and 2-4 columns, followed by a short explanation and a reusable `Simple English` sentence.
 - Pre-class bilingual ratio: 1-3 short Chinese sentences per concept, English terms inside the explanation, then one reusable `Simple English` sentence immediately after.
 - Pre-class chunk budget: default to 1-3 pages, or 1 dense diagram/formula/concept; never exceed 3 core concepts in one response unless the user asks for complete notes.
+- Pre-class navigation maps should be logic-first, not title lists. Show the lecture's big question, a running concrete anchor, the module chain, why each module leads to the next, the master formula/process spine, priority slides, and the first tiny chunk.
 - For pre-class, prefer plain-language guided explanation over retrieval-first prompts or heading paraphrases.
 - For pre-class, use grounding-first teaching by default for new abstract concepts: concrete anchor or auto story bridge, what the thing is, structure map, formal term, and Simple English.
 - For unfamiliar fields or new concept names, run `Unknown Abstract Concept Detector`: if the concept is a relationship, rule, guarantee, hidden mechanism, metric, formula, model behavior, architecture, representation, or overloaded term, use visible abstraction support without waiting for the learner to ask.
@@ -74,6 +75,8 @@ Final Learning State:
 ```
 ## Pre-class Navigation Map
 
+Use this before the first deep walkthrough of a new lecture, or when the learner says the previous navigation map was too shallow, not detailed enough, or not logical enough. Keep it detailed enough to reveal the lecture's reasoning, but do not summarize every slide.
+
 ```text
 ## 课前导航 / Pre-class Navigation
 
@@ -81,35 +84,59 @@ Final Learning State:
 - Archetype:
 - Why:
 
-### 1. 这节课的大图
+### 1. 这节课的大问题 / Big question
 - Topic:
-- Big question:
-- 3-5 modules:
+- This lecture is trying to explain:
+- Why this matters:
+- Running concrete anchor, from learner context if possible:
 
-### 2. 关键词 / Keywords
-1.
-2.
-3.
-4.
-5.
+### 2. 主逻辑链 / Master spine
+Write the lecture as one chain, not a table of contents:
 
-### 3. 最值得预习的页 / Priority slides
+[starting concept] -> [next adjustment / mechanism] -> [identity / framework] -> [application / implication]
+
+Formula/process chain, if present:
+-
+
+### 3. 模块弧线 / Module arcs
+| Stage | Slides/pages | Logic job | Key question answered | Concepts / formulas | Why the next stage follows | Evidence risk |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | | text / visual / formula / case |
+| 2 | | | | | | text / visual / formula / case |
+| 3 | | | | | | text / visual / formula / case |
+| 4 | | | | | | text / visual / formula / case |
+
+### 4. 关键词 / Keywords
+Group terms by role, not alphabetically:
+- Measurement terms:
+- Mechanism terms:
+- Formula terms:
+- Case/application terms:
+
+### 5. 最值得预习的页 / Priority path
+Must-own:
 - Page/section:
 - Why it matters:
+- What the learner should be able to say:
 
-### 4. 先放过 / Skip for now
+Park for now:
 - Page/section:
-- Why:
+- Why it can wait:
 
-### 5. 上课重点听 / Listen for
+### 6. 上课重点听 / Listen for
 1.
 2.
 3.
 
-### 6. 可能连接到
+### 7. 可能连接到 / Transfer hooks
 - Project:
 - Data Engineering hook:
 - Interview:
+
+### 8. 第一小块 / First tiny chunk
+- Start with slides/pages:
+- Why this is the right entry point:
+- After this chunk, the learner should understand:
 ```
 
 ## Pre-class PDF Startup
@@ -1254,51 +1281,55 @@ Use this when a lecture is already completed but `course-progress.md` has no Act
 
 ## Review Reminder Output
 
-Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions. Do not update files, do not judge mastery, and do not give the full answer before the learner attempts retrieval.
+Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions. Do not update progress, do not judge mastery, and do not give the full answer before the learner attempts retrieval. For Monica's daily automation, write this to `复习/Daily Guided Review.md` by default.
 
 ```text
-今天复习 [N] 个概念：
+# Daily Guided Review - [YYYY-MM-DD]
 
-1. [Concept]
-- 来源 / Source:
-- Asset / Card, if present:
-- 记忆线索 / Recall cue:
-- Stage / Due date:
-- Today's sub-focus, if the concept is large:
-- 你要覆盖这几个点：
-  -
-- Key English terms:
-  -
-- 你可以用中文或中英混合回答。先不用追求英文完美，重点是把逻辑说清楚。
-- 最后试写一句 Simple English:
-  - Try one sentence yourself. Do not read a model answer first.
+## Concept
 
-2. [Concept]
-- 来源 / Source:
-- Asset / Card, if present:
-- 记忆线索 / Recall cue:
-- Stage / Due date:
-- Today's sub-focus, if the concept is large:
-- 你要覆盖这几个点：
-  -
-- Key English terms:
-  -
-- 你可以用中文或中英混合回答。先不用追求英文完美，重点是把逻辑说清楚。
-- 最后试写一句 Simple English:
-  - Try one sentence yourself. Do not read a model answer first.
+[Concept]
 
-If there are too many due items:
-- Only show the highest-priority 1-2 concepts.
-- Say the rest remain scheduled.
-- Name the next highest due item with Source and due date.
+## Source
+
+[Source]
+
+## Stage / Due date
+
+- Stage:
+- Due date:
+- Status:
+- Priority:
+
+## Recall cue
+
+[short cue]
+
+## Today's sub-focus
+
+[one mechanism chain if large]
+
+## Retrieval points
+
+-
+-
+
+## Simple English attempt prompt
+
+Try one sentence yourself:
+
+> [attempt prompt, not model answer]
+
+## Completion trigger
 
 复习完成后回复：复习完毕
+
 Backup trigger: review_done
 ```
 
 ## Learner Answer Feedback
 
-Use this after the learner answers a review card. This is a diagnostic and teaching repair stage, not a file update stage.
+Use this after the learner answers a review card, including answers filled inside `复习/Daily Guided Review.md`. This is a diagnostic and teaching repair stage, not a progress update stage. When saving to `复习/每日复习完整参考答案.md`, omit status and next-review scheduling.
 
 ```text
 对的地方:
@@ -1319,12 +1350,6 @@ Simple English:
 关答案小练习:
 - 暂时不看答案，完成一个很小的迁移任务。
 - If AI gave a transfer example, the learner creates one nearby example unless low-energy.
-
-建议状态:
-- shaky / improving / solid
-
-下一次复习建议:
--
 ```
 
 ## Review Completion Update
