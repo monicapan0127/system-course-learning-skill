@@ -86,7 +86,7 @@ Lecture 4 Machine Learning 1:
 ```
 
 ```text
-Lecture 7 A/B Testing:
+A/B Testing module:
 - Lecture type: Experimentation / Product Analytics Lecture
 - Deep roadmarks: A/B steps, sampling bias, hypothesis testing, power/sample size, before/during/after experiment analysis
 - Skip for now: generic distribution review unless needed

@@ -36,10 +36,10 @@ For calibration examples, also upload:
 examples/bagging-after-class.md
 examples/logistic-regression-assignment-reverse.md
 examples/weekly-spaced-review.md
-synthetic worked example
+examples/review-reminder-example.md
 ```
 
-Keep `sanitized issue notes` local unless you intentionally want the assistant to learn from real usage friction.
+Keep learner progress and raw usage friction outside uploaded files. Share only sanitized issue summaries or generic examples with another AI tool.
 
 ## Universal Starter Prompt
 
@@ -115,4 +115,4 @@ Do not treat missing extracted text as an empty or unimportant slide.
 - Use `bilingual-learning.md` when turning Chinese understanding into English answers.
 - Use `quality-checklist.md` to judge whether the answer is good.
 - Use `research-foundations.md` only when you need to explain why the workflow is designed this way.
-- Keep `sanitized issue notes` local unless you want the AI to help you review weekly friction.
+- Keep learner progress, automation memory, and raw usage friction outside uploaded files.

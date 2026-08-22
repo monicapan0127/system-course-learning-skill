@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 function usage() {
   console.error(
     "Usage: node render_pdf_pages.mjs <pdf-path> <pages> <output-dir> [scale]\n" +
-      "Example: node render_pdf_pages.mjs ../input.pdf 3,6-8 .tmp/lecture7 1.5"
+      "Example: node render_pdf_pages.mjs ../input.pdf 3,6-8 .tmp/rendered-pages 1.5"
   );
   process.exit(2);
 }

@@ -6,7 +6,11 @@ __pycache__/
 venv/
 *.pyc
 .tmp-visual-test/
+# Private learner state and maintenance notes
 course-progress.md
+learner-state/
+复习/
+private-maintenance-log.md
 system-course-learning-maintainer/
 codex-*.png
 course-review-reminder-setup.md

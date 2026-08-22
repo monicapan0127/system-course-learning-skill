@@ -40,7 +40,7 @@ Use this when the user may be unsure whether an output belongs in chat, the proj
 ```text
 Artifact Map:
 - Chat-only: live explanation, tiny Session State, Today's vocab, temporary retrieval prompts.
-- Project-level private files: course-progress.md, lecture/session review assets such as lecture-review-YYYY-MM-DD-[topic].md or an existing `复习/[topic] 复习资产.md`, paper review assets, and clean review artifacts.
+- Project-level private files: course-progress.md, learner-state/, lecture/session review assets such as lecture-review-YYYY-MM-DD-[topic].md, paper review assets, and clean review artifacts.
 - Reusable skill package: SKILL.md, references/, scripts/, agents/, reusable examples.
 - Do not mix: private course progress should not be saved inside the reusable skill package.
 ```
@@ -1281,7 +1281,7 @@ Use this when a lecture is already completed but `course-progress.md` has no Act
 
 ## Review Reminder Output
 
-Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions. Do not update progress, do not judge mastery, and do not give the full answer before the learner attempts retrieval. For Monica's daily automation, write this to `复习/Daily Guided Review.md` by default.
+Use this for manual checks or Codex automation. Keep it short; do not summarize lectures. Use guided retrieval cards, not bare questions. Do not update progress, do not judge mastery, and do not give the full answer before the learner attempts retrieval. For saved daily reviews, write this to the ignored `learner-state/daily-review.md` by default.
 
 ```text
 # Daily Guided Review - [YYYY-MM-DD]
@@ -1329,7 +1329,7 @@ Backup trigger: review_done
 
 ## Learner Answer Feedback
 
-Use this after the learner answers a review card, including answers filled inside `复习/Daily Guided Review.md`. This is a diagnostic and teaching repair stage, not a progress update stage. When saving to `复习/每日复习完整参考答案.md`, omit status and next-review scheduling.
+Use this after the learner answers a review card, including answers filled inside `learner-state/daily-review.md`. This is a diagnostic and teaching repair stage, not a progress update stage. When saving to `learner-state/reference-answer.md`, omit status and next-review scheduling.
 
 ```text
 对的地方:

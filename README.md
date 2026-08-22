@@ -1,6 +1,6 @@
 # System Course Learning Skill
 
-Current version: **v1.10 Source-Grounded Learning Boundary**
+Current version: **v1.11 Public Release Cleanup**
 This repository contains a personal Codex Skill for turning high-density Data Science, Machine Learning, Statistics, NLP, Deep Learning, programming, ETL, and Data Engineering coursework into sustainable learning assets and Applied AI career assets.
 
 The core learning chain is:
@@ -22,9 +22,18 @@ The skill is optimized for:
 - course-progress handoff, review reminders, and spaced retrieval scheduling
 - Applied AI / AI-native Data Science / Data Engineering career bridges
 - low-energy recovery when tired, rushed, or near a deadline
-- real iteration through `sanitized issue notes`
+- private feedback loops and versioned public improvements
 
 ## What's New
+
+### v1.11: Public Release Cleanup
+
+v1.11 makes the public repository safe to share as a portfolio artifact without bundling real course materials, learner state, or private conversation context.
+
+- removes real-course artifacts and project-specific maintenance logs from the public package
+- replaces the A/B testing calibration file with a clearly synthetic example
+- routes generated learner state to ignored local paths such as `course-progress.md` and `learner-state/`
+- documents the public/private boundary so future releases keep reusable instructions separate from personal learning records
 
 ### v1.10: Source-Grounded Learning Boundary
 
@@ -200,20 +209,16 @@ examples/
 |-- review-reminder-example.md
 `-- weekly-spaced-review.md
 
-synthetic worked example
 portable-ai-usage.md
 quality-checklist.md
-sanitized issue notes
 research-foundations.md
 ```
 
 The active Codex Skill instructions live under `system-course-learning/`. Supporting files help with quality checks, examples, research grounding, portable use in other AI tools, and real learning iteration.
 
-`course-progress.md` is intentionally treated as local learner state. Create it from `examples/course-progress-example.md` or let the skill update it during real use; avoid storing private progress inside `system-course-learning/`.
+`course-progress.md` and `learner-state/` are intentionally local learner state. Create `course-progress.md` from `examples/course-progress-example.md` or let the skill update it during real use; both paths are ignored so personal progress stays out of the public repository.
 
-`sanitized issue notes` is a real iteration log. It records friction and improvements found during actual course use, so the skill can evolve from evidence instead of abstract preferences.
-
-`synthetic worked example` is a real after-class artifact from an ML lecture. It shows how the workflow turns a dense lecture into retrieval prompts, corrected understanding, English output, and career connections.
+This public repository contains reusable instructions and synthetic examples only. Do not commit course slides, assignment briefs or submissions, screenshots, personal learning logs, raw chat transcripts, credentials, or generated learner answers. Record private friction in an ignored local note or turn it into a sanitized GitHub issue or commit summary.
 
 ## Local Use
 
@@ -248,7 +253,7 @@ system-course-learning/references/
 system-course-learning/scripts/
 ```
 
-Top-level files such as `README.md`, `examples/`, `quality-checklist.md`, `research-foundations.md`, `review-protocol.md`, `portable-ai-usage.md`, `synthetic worked example`, and `sanitized issue notes` are supporting or human-facing project files. They are useful for understanding, validation, and portable use, but Codex does not need them inside the installed skill folder.
+Top-level files such as `README.md`, `examples/`, `quality-checklist.md`, `research-foundations.md`, `review-protocol.md`, and `portable-ai-usage.md` are supporting or human-facing project files. They are useful for understanding, validation, and portable use, but Codex does not need them inside the installed skill folder.
 
 Install or sync the `system-course-learning` folder into:
 
@@ -318,7 +323,7 @@ Recommended daily flow:
 6. After a long learning session: say `学完了` so Codex updates `course-progress.md` and writes the next retrieval dates.
 7. After a review session: say `复习好了` so Codex updates from retrieval evidence when available, or asks one lightweight status question if quality is unclear.
 8. Weekly: use `做 weekly review` to triage 5-10 due, shaky, or high-value concepts instead of rereading all slides.
-9. Log workflow friction in `sanitized issue notes`; do not use it as the course-progress file.
+9. Keep workflow friction in an ignored local note, a sanitized GitHub issue, or a commit summary; do not mix it with learner progress.
 
 ## Course Progress And Reminders
 
@@ -410,9 +415,9 @@ One risk:
 
 The system should recover momentum, not create guilt.
 
-## Iteration Log
+## Private Feedback And Public Iteration
 
-Use `sanitized issue notes`, GitHub issues, or commits to track friction found during real use:
+Keep raw learning friction in an ignored local note. Use sanitized GitHub issues or commits for reusable changes:
 
 - too heavy
 - too generic

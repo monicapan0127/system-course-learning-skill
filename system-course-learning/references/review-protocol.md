@@ -6,14 +6,14 @@ This protocol keeps daily review short, bilingual, and useful for real learning.
 Daily Reminder Card -> learner retrieval -> diagnostic feedback -> complete reference answer -> learner repair -> evidence-based progress update -> archive
 ```
 
-For Monica's daily automation, use a fixed-file workflow by default:
+For saved daily reviews, use a private, gitignored learner-state directory:
 
 ```text
-复习/Daily Guided Review.md
+learner-state/daily-review.md
   -> learner fills the same file
-  -> AI writes 复习/每日复习完整参考答案.md
+  -> AI writes learner-state/reference-answer.md
   -> learner says 复习完毕 / review_done
-  -> AI updates course-progress.md and archives the round under 复习/每日复习归档/
+  -> AI updates course-progress.md and archives the round under learner-state/archive/
 ```
 
 The fixed files are live work surfaces, not permanent history. Archive only after the round is closed.
@@ -30,6 +30,7 @@ Rules:
 - When due date, status, priority, and stage tie, preserve the original `Review Schedule` order.
 - If too many concepts are due, show only 1-2 and say the rest remain scheduled.
 - If more due items exist, name the next highest-priority remaining item with its `Source`; do not list the whole backlog.
+- If automation memory is available, check the last 48 hours before final selection. Avoid concepts that were already selected, reviewed, or replaced in that recent window when at least 2 other due non-solid concepts are available. This prevents the daily automation from repeating yesterday's review just because `course-progress.md` was not updated after an assisted or notes-supported session.
 - Do not update learner/course progress files during the reminder stage. Automation memory bookkeeping may happen only as separate run logging.
 - Do not summarize lectures.
 - Do not open or summarize a full review asset during the reminder stage unless the automation prompt explicitly permits it. The selected `course-progress.md` row should contain enough compact cue data for today's card.
@@ -41,9 +42,9 @@ Rules:
 - If a concept bundles more than 4 subtopics, show a `Today's sub-focus` line or split it into future cards instead of treating the whole bundle as one mastery unit. Prefer one mechanism chain for the day, such as `effect size -> sample size -> power`, instead of asking for every subpart at once.
 - The `Simple English` line must be an attempt prompt, not a model answer.
 - If no concept is due, say no review is due and name the next upcoming due date if visible.
-- Scheduled automation should write or refresh `复习/Daily Guided Review.md` by default. Do not create a new top-level file each day.
-- If `复习/Daily Guided Review.md` already contains learner-filled bullets, blanks, or notes for the current card and no feedback has been generated, do not overwrite it. Switch to Stage 2 and treat the MD content as learner answer evidence.
-- During Stage 1, reset `复习/每日复习完整参考答案.md` to a short placeholder such as `等待你完成今日复习后生成。` so yesterday's answer cannot leak into today's retrieval.
+- Scheduled automation should write or refresh `learner-state/daily-review.md` by default. Do not create a new top-level file each day.
+- If `learner-state/daily-review.md` already contains learner-filled bullets, blanks, or notes for the current card and no feedback has been generated, do not overwrite it. Switch to Stage 2 and treat the Markdown content as learner answer evidence.
+- During Stage 1, reset `learner-state/reference-answer.md` to a short placeholder such as `等待你完成今日复习后生成。` so yesterday's answer cannot leak into today's retrieval.
 - Keep the learner-facing daily file low-noise: do not include `Answer instruction`, `Remaining due queue`, or a backlog list. The next due item may stay in chat or automation memory if needed, but not in the fixed daily file by default.
 
 Use this shape:
@@ -74,9 +75,9 @@ Backup trigger: review_done
 Default file targets:
 
 ```text
-Live prompt: 复习/Daily Guided Review.md
-Live reference answer: 复习/每日复习完整参考答案.md
-Archive after completion: 复习/每日复习归档/YYYY-MM-DD - [Concept].md
+Live prompt: learner-state/daily-review.md
+Live reference answer: learner-state/reference-answer.md
+Archive after completion: learner-state/archive/YYYY-MM-DD-[concept].md
 ```
 
 ## Stage 2: Learner Answer Feedback
@@ -85,7 +86,7 @@ Use this stage after the learner has answered a review prompt. This is not the s
 
 Rules:
 - Diagnose the learner's actual answer before updating any file.
-- If the learner filled answers directly inside `复习/Daily Guided Review.md`, treat those filled bullets, blanks, or notes as learner answer evidence. Do not require the learner to copy the answer into chat.
+- If the learner filled answers directly inside `learner-state/daily-review.md`, treat those filled bullets, blanks, or notes as learner answer evidence. Do not require the learner to copy the answer into chat.
 - Before writing feedback, run an internal Prompt Coverage Check against the original reminder card: list every required retrieval point, source cue, recall cue, and Simple English attempt prompt; mark each item as answered, partially answered, missing, or corrected.
 - Treat a very short answer or one filled-in `Simple English` sentence as valid retrieval evidence, not as a failure to participate. Use Micro-Answer Review: diagnose the sentence, give the complete reference answer, and keep the status conservative unless the mechanism is also explained.
 - Give a complete reference answer after the learner attempts retrieval. Do this automatically; do not wait for the learner to ask for `完整答案`.
@@ -101,7 +102,7 @@ Rules:
 - For product metric questions, supporting metrics must explain their diagnostic mechanism: what changed, where in the funnel or behavior chain the issue appears, and what possible cause it suggests.
 - For statistics or A/B testing questions, answer the exact decision sentence when the card asks for one, such as what to do when p-value is smaller than alpha and why.
 - Keep feedback concise, but make it complete enough to reuse for future review. Concise means no filler; it does not mean skipping required bullets.
-- When writing `复习/每日复习完整参考答案.md`, include only learner-useful answer material: `对的地方`, `还差一点的地方`, `完整参考答案`, `Simple English`, `你自己再改一句`, and `关答案小练习`. Do not include `建议状态` or `下一次复习建议` in that file. Keep status and next due date for `course-progress.md` during Stage 3.
+- When writing `learner-state/reference-answer.md`, include only learner-useful answer material: `对的地方`, `还差一点的地方`, `完整参考答案`, `Simple English`, `你自己再改一句`, and `关答案小练习`. Do not include `建议状态` or `下一次复习建议` in that file. Keep status and next due date for `course-progress.md` during Stage 3.
 
 If the learner challenges completeness:
 - Acknowledge the gap directly.
@@ -152,7 +153,7 @@ Rules:
 - For bundled concepts, do not mark the whole concept `solid` from one repaired subpart; either split the card or record a remaining sub-risk.
 - If the learner does not want to break status down, default to `improving` and schedule the next practical retrieval.
 - Record `Last reviewed`, update `Status`, advance `Stage`, and schedule the next due date only after the evidence check.
-- After updating progress, archive the completed round by combining the daily prompt, the learner's filled answer, the complete reference answer, and a short progress-update summary into `复习/每日复习归档/YYYY-MM-DD - [Concept].md`. Then the two fixed live files may be overwritten by the next daily run.
+- After updating progress, archive the completed round by combining the daily prompt, the learner's filled answer, the complete reference answer, and a short progress-update summary into `learner-state/archive/YYYY-MM-DD-[concept].md`. Then the two fixed live files may be overwritten by the next daily run.
 - Do not archive raw automation logs, long transcripts, automation memory, auth tokens, cache directories, or private app data.
 
 Status guide:
@@ -172,10 +173,10 @@ Scheduled reminders should be standalone fresh-thread runs when the automation s
 
 Keep artifacts separate:
 - `course-progress.md`: learner progress and review schedule.
-- `sanitized issue notes`: skill or automation failures.
+- ignored private maintenance note: raw skill or automation failures.
 - automation thread: today's review interaction.
-- Fixed live review files: `复习/Daily Guided Review.md` and `复习/每日复习完整参考答案.md`.
-- Clean review archive: after completion, compress the round into `Review goal -> learner answer -> diagnosis -> corrected answer -> learner repair -> status update`, saved under `复习/每日复习归档/`.
+- Fixed live review files: `learner-state/daily-review.md` and `learner-state/reference-answer.md`.
+- Clean review archive: after completion, compress the round into `Review goal -> learner answer -> diagnosis -> corrected answer -> learner repair -> status update`, saved under `learner-state/archive/`.
 
 Automation memory should distinguish `selected`, `answered`, `feedback given`, `completed/progress updated`, and `assisted/not closed-book`. Use those categories to avoid unhelpful 48-hour repetition without letting automation memory override `course-progress.md` mastery status.
 
